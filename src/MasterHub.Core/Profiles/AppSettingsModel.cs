@@ -7,7 +7,7 @@ public class AppSettingsModel
 {
     public bool StartWithWindows { get; set; } = false;
     public bool StartMinimizedToTray { get; set; } = true;
-    public string LanguageCode { get; set; } = "pl";
+    public string LanguageCode { get; set; } = "en";
     /// <summary>Boczny pasek nawigacji zwinięty do samych ikon (brak pola w starszym JSON = rozwinięty).</summary>
     public bool SidebarCollapsed { get; set; } = false;
     /// <summary>Globalny przełącznik Smart Profiles (automatyczne przełączanie profili wg aplikacji na pierwszym planie).</summary>
