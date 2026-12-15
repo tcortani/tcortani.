@@ -207,6 +207,7 @@ public partial class CanvasViewModel
             }
             if (isPressed && !string.IsNullOrWhiteSpace(knob.GamePressHotkey))
             {
+                if (!IsStarCitizenForeground()) return;
                 _systemControl.SendHotkey(knob.GamePressHotkey, HotkeySendMode.ForGames, 35);
                 return;
             }
