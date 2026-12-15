@@ -38,6 +38,8 @@ Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
 [Files]
 Source: "{#SourceDir}\MasterHub.Avalonia.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\masterhub-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\profiles\star-citizen-cockpit.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: ignoreversion; BeforeInstall: BackupProfile("star-citizen-cockpit.json")
+Source: "{#SourceDir}\profiles\personal-controls.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: ignoreversion; BeforeInstall: BackupProfile("personal-controls.json")
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 
@@ -48,4 +50,19 @@ Name: "{autodesktop}\MasterHub"; Filename: "{app}\MasterHub.Avalonia.exe"; Tasks
 [Run]
 Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterHub"; Flags: nowait postinstall skipifsilent
 
-; Uninstalling removes only the program files. Profiles and settings stay in %APPDATA%\MasterHub.
+; The Star Citizen profiles are installed into the current user profile. Uninstalling removes only program files; profiles and settings stay in %APPDATA%\MasterHub.
+
+[Code]
+procedure BackupProfile(FileName: String);
+var
+  ExistingPath, BackupDir, BackupPath: String;
+begin
+  ExistingPath := ExpandConstant('{userappdata}\MasterHub\profiles\') + FileName;
+  if not FileExists(ExistingPath) then exit;
+  BackupDir := ExpandConstant('{userappdata}\MasterHub\profiles\backup-before-setup');
+  if not ForceDirectories(BackupDir) then
+    RaiseException('Could not create profile backup folder: ' + BackupDir);
+  BackupPath := BackupDir + '\' + FileName + '.' + GetDateTimeString('yyyymmdd-hhnnss', '-', ':');
+  if not FileCopy(ExistingPath, BackupPath, False) then
+    RaiseException('Could not back up existing profile: ' + ExistingPath);
+end;
