@@ -124,6 +124,7 @@ public partial class CanvasViewModel
         ApplyVolumeOsdSetting(gestureSettings.VolumeOsdForFaders);   // T-17 g
         _baseStation = new BaseStationItemViewModel();
         _dial = new DialItemViewModel();
+        _dial.PropertyChanged += OnCommandBridgeDialPropertyChanged;
         if (_starCitizenTelemetry != null)
         {
             _starCitizenTelemetry.Updated += OnStarCitizenTelemetryUpdated;
