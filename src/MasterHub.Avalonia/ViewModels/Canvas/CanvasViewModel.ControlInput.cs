@@ -1,6 +1,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -34,6 +35,24 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 
 public partial class CanvasViewModel
 {
+    private readonly int?[] _lastStarCitizenFaderStep = new int?[5];
+    private readonly object _starCitizenInputLock = new();
+
+    private void SendStarCitizenKeybinds(string hotkey, int count)
+    {
+        if (string.IsNullOrWhiteSpace(hotkey) || count <= 0) return;
+        _ = Task.Run(() =>
+        {
+            lock (_starCitizenInputLock)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    if (!IsStarCitizenForeground()) break;
+                    _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 35);
+                }
+            }
+        });
+    }
 
     internal void OnSliderValueChanged(int sliderIndex, byte raw, int percent)
     {
@@ -47,12 +66,21 @@ public partial class CanvasViewModel
         // Game-profile faders are keybind step controllers, never Windows audio controls.
         if (slider.HasGameHotkeys)
         {
-            if (!_suppressAudioOnStartup && Math.Abs(percent - prevPercent) >= 10)
+            // Use position bands, not raw percent deltas: crossing 19% -> 20% is one step too.
+            if (slider.Index < 0 || slider.Index >= _lastStarCitizenFaderStep.Length) return;
+            int step = Math.Clamp(percent, 0, 100) / 10;
+            if (_suppressAudioOnStartup || !IsStarCitizenForeground())
             {
-                int steps = Math.Min(10, Math.Abs(percent / 10 - prevPercent / 10));
-                string hotkey = percent > prevPercent ? slider.GameStepUpHotkey : slider.GameStepDownHotkey;
-                if (IsStarCitizenForeground() && !string.IsNullOrWhiteSpace(hotkey))
-                    for (int i = 0; i < steps; i++) _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 35);
+                _lastStarCitizenFaderStep[slider.Index] = step;
+                return;
+            }
+            int? previousStep = _lastStarCitizenFaderStep[slider.Index];
+            _lastStarCitizenFaderStep[slider.Index] = step;
+            if (previousStep.HasValue)
+            {
+                int delta = step - previousStep.Value;
+                string hotkey = delta > 0 ? slider.GameStepUpHotkey : slider.GameStepDownHotkey;
+                SendStarCitizenKeybinds(hotkey, Math.Min(10, Math.Abs(delta)));
             }
             return;
         }
@@ -183,14 +211,16 @@ public partial class CanvasViewModel
             knob.Steps += delta;
             knob.LastDirection = delta > 0 ? "CW ▶" : "CCW ◀";
             knob.IsActivityActive = true;
-            string gameHotkey = delta > 0 ? knob.GameClockwiseHotkey : knob.GameCounterClockwiseHotkey;
-            if (!string.IsNullOrWhiteSpace(gameHotkey))
+            if (knob.HasGameHotkeys)
             {
-                if (!IsStarCitizenForeground()) return;
-                int steps = Math.Min(12, Math.Abs(delta));
-                for (int i = 0; i < steps; i++) _systemControl.SendHotkey(gameHotkey, HotkeySendMode.ForGames, 35);
+                if (IsStarCitizenForeground() && delta != 0)
+                {
+                    string gameHotkey = delta > 0 ? knob.GameClockwiseHotkey : knob.GameCounterClockwiseHotkey;
+                    SendStarCitizenKeybinds(gameHotkey, Math.Min(12, Math.Abs(delta)));
+                }
+                return; // Any game binding makes this knob game-only; never fall back to desktop actions.
             }
-            else ExecuteRollerAction(EffectiveRotateAction(knob.RotateAction, knob.RotateModes, knob.ModeIndex), delta);
+            ExecuteRollerAction(EffectiveRotateAction(knob.RotateAction, knob.RotateModes, knob.ModeIndex), delta);
         }
     }
 
@@ -200,15 +230,14 @@ public partial class CanvasViewModel
         {
             var knob = Knobs[knobIndex];
             knob.IsPressed = isPressed;
+            if (knob.HasGameHotkeys)
+            {
+                if (isPressed && IsStarCitizenForeground()) SendStarCitizenKeybinds(knob.GamePressHotkey, 1);
+                return; // Game-configured knobs never execute desktop press/mode actions.
+            }
             if (isPressed && knob.RotateAction == RollerActionType.Modes)
             {
                 knob.ModeIndex = NextMode(knob.RotateModes, knob.ModeIndex);   // T-17 i: a press moves to the next mode
-                return;
-            }
-            if (isPressed && !string.IsNullOrWhiteSpace(knob.GamePressHotkey))
-            {
-                if (!IsStarCitizenForeground()) return;
-                _systemControl.SendHotkey(knob.GamePressHotkey, HotkeySendMode.ForGames, 35);
                 return;
             }
             if (isPressed && knob.PressAction != DeckActionType.None)
