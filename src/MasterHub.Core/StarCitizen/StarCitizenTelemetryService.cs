@@ -237,7 +237,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
                 while (instruments.TryRead(out int inf, out int iw, out ulong iv, out float value, out byte[]? ib))
                 {
                     if (iw != 5) continue;
-                    switch (inf) { case 1: speed = value; break; case 2: hydrogen = value; break; case 3: quantumFuel = value; break; case 6: altitude = value; break; case 7: altitude = value; break; case 8: vertical = value; break; case 10: heading = value; break; }
+                    switch (inf) { case 1: speed = value; break; case 2: hydrogen = value; break; case 3: quantumFuel = value; break; case 7: altitude = value; break; case 8: vertical = value; break; case 10: heading = value; break; }
                 }
             }
         }
