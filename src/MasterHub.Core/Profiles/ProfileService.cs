@@ -220,6 +220,16 @@ public partial class ProfileService : IProfileService
                     {
                         _appSettings = JsonSerializer.Deserialize<AppSettingsModel>(appProp.GetRawText(), _jsonOptions) ?? new();
                     }
+
+                    // Older builds defaulted every new installation to Polish. If the user never explicitly
+                    // selected a language (no top-level Language preference), migrate that generated default
+                    // to English. An explicit language choice is preserved.
+                    if (!doc.RootElement.TryGetProperty("Language", out _) &&
+                        string.Equals(_appSettings.LanguageCode, "pl", StringComparison.OrdinalIgnoreCase))
+                    {
+                        _appSettings.LanguageCode = "en";
+                        SaveSettings();
+                    }
                 }
             }
             catch { /* a bad section keeps its defaults; the file itself is only set aside when it is not JSON at all */ }
