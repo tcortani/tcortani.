@@ -140,6 +140,9 @@ public class KeyAssignmentModel
 public class SliderAssignmentModel
 {
     public int Index { get; set; }
+    /// <summary>Optional Star Citizen step controls. Each 10% fader band sends one configured game key.</summary>
+    public string GameStepUpHotkey { get; set; } = "";
+    public string GameStepDownHotkey { get; set; } = "";
     public AudioTargetType TargetType { get; set; } = AudioTargetType.None;
     public string TargetProcessName { get; set; } = "";
     public string DisplayTarget { get; set; } = "⚪ Brak (Nieprzypisany)";
@@ -172,6 +175,10 @@ public enum KnobLedMode
 public class KnobAssignmentModel
 {
     public int Index { get; set; } // 0..2
+    /// <summary>Optional game-only keybinds sent on clockwise/counter-clockwise rotation and press.</summary>
+    public string GameClockwiseHotkey { get; set; } = "";
+    public string GameCounterClockwiseHotkey { get; set; } = "";
+    public string GamePressHotkey { get; set; } = "";
     public RollerActionType RotateAction { get; set; } = RollerActionType.None;
     public DeckActionType PressAction { get; set; } = DeckActionType.None;
     public string PressActionParameter { get; set; } = "";
