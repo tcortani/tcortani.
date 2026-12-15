@@ -39,9 +39,11 @@ public static partial class ButtonImageRenderer
         }
 
         string selected = (mode ?? "FLIGHT").ToUpperInvariant();
-        if (selected == "TACTICAL") DrawTactical(c, s);
-        else if (selected == "ENGINEERING") DrawEngineering(c, s);
+        if (selected == "COMBAT") DrawCombat(c, s);
         else if (selected == "NAVIGATION") DrawNavigation(c, s);
+        else if (selected == "GROUND") DrawGround(c, s);
+        else if (selected == "ENGINEERING") DrawEngineering(c, s);
+        else if (selected == "TACTICAL") DrawTactical(c, s);
         else DrawFlight(c, s);
 
         return EncodeDial(c, surface);
@@ -65,13 +67,35 @@ public static partial class ButtonImageRenderer
         DrawText(c, s.ShipName ?? s.ShipClass ?? "SHIP NOT IDENTIFIED", 120, 213, 8, BridgeMuted);
     }
 
+    private static void DrawCombat(SKCanvas c, StarCitizenTelemetrySnapshot s)
+    {
+        DrawText(c, "COMBAT", 120, 78, 20, BridgeText, bold: true);
+        DrawText(c, s.WeaponsReady.HasValue ? $"{s.WeaponsReady}/{s.WeaponsTotal}" : "—", 120, 119, 34, BridgeText, bold: true);
+        DrawText(c, "WEAPONS READY", 120, 137, 9, BridgeMuted);
+        DrawGaugeRow(c, "SHIELDS", Percent(s.ShieldLevel), s.ShieldLevel, 158);
+        DrawGaugeRow(c, "HULL", Percent(s.HullHealth), s.HullHealth, 184);
+        DrawPair(c, "DECOYS", Value(s.Decoys), "NOISE", Value(s.Noise), 211);
+    }
+
     private static void DrawTactical(SKCanvas c, StarCitizenTelemetrySnapshot s)
     {
-        DrawText(c, "TACTICAL", 120, 83, 20, BridgeText, bold: true);
-        DrawGaugeRow(c, "SHIELDS", Percent(s.ShieldLevel), s.ShieldLevel, 108);
-        DrawGaugeRow(c, "HULL", Percent(s.HullHealth), s.HullHealth, 139);
-        DrawPair(c, "WEAPONS READY", s.WeaponsReady.HasValue ? $"{s.WeaponsReady}/{s.WeaponsTotal}" : "—", "MASTER MODE", s.MasterMode ?? "—", 178);
-        DrawPair(c, "DECOYS", Value(s.Decoys), "NOISE", Value(s.Noise), 205);
+        DrawText(c, "TACTICAL", 120, 80, 20, BridgeText, bold: true);
+        DrawStatus(c, "WEAPONS", s.WeaponsOnline, 108);
+        DrawStatus(c, "SHIELDS", s.ShieldsOnline, 132);
+        DrawGaugeRow(c, "SHIELD LEVEL", Percent(s.ShieldLevel), s.ShieldLevel, 157);
+        DrawGaugeRow(c, "HULL", Percent(s.HullHealth), s.HullHealth, 184);
+        DrawPair(c, "MASTER", s.MasterMode ?? "—", "OPERATOR", s.OperatorMode ?? "—", 210);
+    }
+
+    private static void DrawGround(SKCanvas c, StarCitizenTelemetrySnapshot s)
+    {
+        DrawText(c, Value(s.SpeedMps, "0"), 120, 111, 36, BridgeText, bold: true);
+        DrawText(c, "m/s  •  GROUND SPEED", 120, 130, 10, BridgeMuted);
+        using var line = new SKPaint { IsAntialias = true, Color = BridgeMuted, StrokeWidth = 1 };
+        c.DrawLine(38, 145, 202, 145, line);
+        DrawPair(c, "RADAR ALT", Value(s.RadarAltitudeM, "0") + " m", "VERT SPEED", Value(s.VerticalSpeedMps, "0") + " m/s", 163);
+        DrawPair(c, "LANDING GEAR", Deployment(s.GearDeployed), "VTOL", Deployment(s.VtolDeployed), 190);
+        DrawText(c, s.ShipName ?? s.ShipClass ?? "VEHICLE NOT IDENTIFIED", 120, 213, 8, BridgeMuted);
     }
 
     private static void DrawEngineering(SKCanvas c, StarCitizenTelemetrySnapshot s)
@@ -130,6 +154,7 @@ public static partial class ButtonImageRenderer
         canvas.DrawText(text, x, y, align, font, paint);
     }
 
+    private static string Deployment(bool? deployed) => deployed == true ? "DEPLOYED" : deployed == false ? "RETRACTED" : "—";
     private static string Value(float? value, string format = "0.0") => value.HasValue ? value.Value.ToString(format, System.Globalization.CultureInfo.InvariantCulture) : "—";
     private static string Percent(float? value) => value.HasValue ? $"{(value.Value <= 1f ? value.Value * 100f : value.Value):0}%" : "—";
     private static string Short(string value, int max) => value.Length <= max ? value : value[..(max - 1)] + "…";
