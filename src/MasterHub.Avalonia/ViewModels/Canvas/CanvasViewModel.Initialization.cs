@@ -72,10 +72,10 @@ public partial class CanvasViewModel
         MasterHub.Core.Timers.ITimerService? timers = null,
         MasterHub.Core.Audio.ISoundboardService? soundboard = null,
         MasterHub.Core.Profiles.Auto.IPressCounter? pressCounter = null,
-        MasterHub.Core.Status.IStatusBoard? statusBoard = null)
+        MasterHub.Core.Status.IStatusBoard? statusBoard = null,\n        MasterHub.Core.StarCitizen.IStarCitizenTelemetryService? starCitizenTelemetry = null)
     {
         _pressCounter = pressCounter;
-        _statusBoard = statusBoard;
+        _statusBoard = statusBoard;\n        _starCitizenTelemetry = starCitizenTelemetry;
         _deviceService = deviceService ?? throw new ArgumentNullException(nameof(deviceService));
         _keyRenderer = keyRenderer ?? throw new ArgumentNullException(nameof(keyRenderer));
         _animatedKeyRenderer = animatedKeyRenderer ?? throw new ArgumentNullException(nameof(animatedKeyRenderer));
@@ -121,7 +121,7 @@ public partial class CanvasViewModel
         ApplyGestureTimes(gestureSettings.HoldDurationMs, gestureSettings.DoublePressIntervalMs);
         ApplyVolumeOsdSetting(gestureSettings.VolumeOsdForFaders);   // T-17 g
         _baseStation = new BaseStationItemViewModel();
-        _dial = new DialItemViewModel();
+        _dial = new DialItemViewModel();\n        if (_starCitizenTelemetry != null)\n        {\n            _starCitizenTelemetry.Updated += OnStarCitizenTelemetryUpdated;\n            _starCitizenTelemetry.Start();\n        }
 
         if (_streamDeckPluginHost != null)
         {
