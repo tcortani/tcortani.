@@ -129,6 +129,7 @@ public partial class CanvasViewModel
 
     private void OnSliderTargetChanged(SliderItemViewModel slider, string target)
     {
+        if (slider.Index >= 0 && slider.Index < _lastStarCitizenFaderSteps.Length) _lastStarCitizenFaderSteps[slider.Index] = null;
         ScheduleAutoSave();
     }
 
