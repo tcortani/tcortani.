@@ -60,10 +60,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
 {
     private const string Endpoint = "http://127.0.0.1:2942/sc.game.telemetry.v1.GameTelemetryService/TelemetryStream";
     private const int MaxFrameBytes = 1_000_000;
-    private readonly HttpClient _http = new(new SocketsHttpHandler { EnableMultipleHttp2Connections = true })
-    {
-        Timeout = Timeout.InfiniteTimeSpan
-    };
+    private readonly HttpClient _http;
     private readonly CancellationTokenSource _stop = new();
     private readonly object _gate = new();
     private StarCitizenTelemetrySnapshot _latest = StarCitizenTelemetrySnapshot.Unavailable("LOCAL API OFFLINE");
@@ -164,7 +161,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
             if (wire != 2 || nested == null) continue;
             switch (field)
             {
-                case 3: ParseVehicle(nested, ref shipName, ref shipClass, ref masterMode, ref speed, ref hydrogen, ref quantumFuel, ref altitude, ref vertical, ref heading, ref shields, ref hull, ref quantumState, ref destination, ref eta, ref gear, ref vtol, ref engines, ref weaponsOnline, ref shieldsOnline, ref coolers); break;
+                case 3: ParseVehicleFrame(nested, ref shipName, ref shipClass, ref masterMode, ref speed, ref hydrogen, ref quantumFuel, ref altitude, ref vertical, ref heading, ref shields, ref hull, ref quantumState, ref destination, ref eta, ref gear, ref vtol, ref engines, ref weaponsOnline, ref shieldsOnline, ref coolers); break;
                 case 4: ParseWeapons(nested, ref ready, ref total, ref decoys, ref noise, ref hasWeapons, ref hasDecoys, ref hasNoise); break;
                 case 6: operatorMode = ParseActor(nested); break;
                 case 9: gameMode = ParseGame(nested); break;
@@ -178,6 +175,23 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
             hasWeapons ? ready : null, hasWeapons ? total : null,
             hasDecoys ? decoys : null, hasNoise ? noise : null,
             quantumState, destination, eta, gear, vtol, engines, weaponsOnline, shieldsOnline, coolers, gameMode);
+    }
+
+    private static void ParseVehicleFrame(byte[] data, ref string? name, ref string? shipClass, ref string? mode,
+        ref float? speed, ref float? hydrogen, ref float? quantumFuel, ref float? altitude, ref float? vertical,
+        ref float? heading, ref float? shields, ref float? hull, ref string? quantumState, ref string? destination,
+        ref float? eta, ref bool? gear, ref bool? vtol, ref bool? engines, ref bool? weapons, ref bool? shieldOnline, ref bool? coolers)
+    {
+        // TelemetryStreamResponse.vehicle is a VehicleFrame; VehicleFrame.state (field 2)
+        // contains the actual VehicleState fields consumed by ParseVehicle.
+        var frame = new ProtoReader(data);
+        while (frame.TryRead(out int field, out int wire, out ulong scalar, out float number, out byte[]? nested))
+        {
+            if (field == 2 && wire == 2 && nested != null)
+                ParseVehicle(nested, ref name, ref shipClass, ref mode, ref speed, ref hydrogen, ref quantumFuel,
+                    ref altitude, ref vertical, ref heading, ref shields, ref hull, ref quantumState, ref destination,
+                    ref eta, ref gear, ref vtol, ref engines, ref weapons, ref shieldOnline, ref coolers);
+        }
     }
 
     private static void ParseVehicle(byte[] data, ref string? name, ref string? shipClass, ref string? mode,
