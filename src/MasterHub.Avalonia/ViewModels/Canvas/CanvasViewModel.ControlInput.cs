@@ -44,6 +44,19 @@ public partial class CanvasViewModel
         slider.RawValue = raw;
         slider.Percent = percent;
 
+        // Game-profile faders are keybind step controllers, never Windows audio controls.
+        if (slider.HasGameHotkeys)
+        {
+            if (!_suppressAudioOnStartup && Math.Abs(percent - prevPercent) >= 10)
+            {
+                int steps = Math.Min(10, Math.Abs(percent / 10 - prevPercent / 10));
+                string hotkey = percent > prevPercent ? slider.GameStepUpHotkey : slider.GameStepDownHotkey;
+                if (!string.IsNullOrWhiteSpace(hotkey))
+                    for (int i = 0; i < steps; i++) _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 35);
+            }
+            return;
+        }
+
         // Absolutnie NIE dotykaj audio Windows podczas startu programu i inicjalizacji urządzeń
         if (_suppressAudioOnStartup) return;
 
@@ -164,7 +177,13 @@ public partial class CanvasViewModel
             knob.Steps += delta;
             knob.LastDirection = delta > 0 ? "CW ▶" : "CCW ◀";
             knob.IsActivityActive = true;
-            ExecuteRollerAction(EffectiveRotateAction(knob.RotateAction, knob.RotateModes, knob.ModeIndex), delta);
+            string gameHotkey = delta > 0 ? knob.GameClockwiseHotkey : knob.GameCounterClockwiseHotkey;
+            if (!string.IsNullOrWhiteSpace(gameHotkey))
+            {
+                int steps = Math.Min(12, Math.Abs(delta));
+                for (int i = 0; i < steps; i++) _systemControl.SendHotkey(gameHotkey, HotkeySendMode.ForGames, 35);
+            }
+            else ExecuteRollerAction(EffectiveRotateAction(knob.RotateAction, knob.RotateModes, knob.ModeIndex), delta);
         }
     }
 
@@ -177,6 +196,11 @@ public partial class CanvasViewModel
             if (isPressed && knob.RotateAction == RollerActionType.Modes)
             {
                 knob.ModeIndex = NextMode(knob.RotateModes, knob.ModeIndex);   // T-17 i: a press moves to the next mode
+                return;
+            }
+            if (isPressed && !string.IsNullOrWhiteSpace(knob.GamePressHotkey))
+            {
+                _systemControl.SendHotkey(knob.GamePressHotkey, HotkeySendMode.ForGames, 35);
                 return;
             }
             if (isPressed && knob.PressAction != DeckActionType.None)
