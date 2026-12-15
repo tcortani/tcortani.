@@ -22,6 +22,16 @@
             </Grid>
         </Border>
 
+        <!-- Star Citizen step-key controls: one key event per crossed 10% band. -->
+        <Border Classes="inspectorSection" Padding="10" >
+            <StackPanel Spacing="6">
+                <TextBlock Text="Star Citizen — step controls" FontWeight="SemiBold" />
+                <TextBox Text="{Binding GameStepUpHotkey, Mode=TwoWay}" PlaceholderText="Increase keybind (e.g. RightBracket)" />
+                <TextBox Text="{Binding GameStepDownHotkey, Mode=TwoWay}" PlaceholderText="Decrease keybind (e.g. LeftBracket)" />
+                <TextBlock Text="When either field is set, this fader sends game keybinds in 10% steps and does not control Windows audio." Classes="dim" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
         <!-- Cel audio -->
         <StackPanel Spacing="4">
             <TextBlock Text="{loc:Loc Slider_AudioTargetLabel}" Classes="caption" />
