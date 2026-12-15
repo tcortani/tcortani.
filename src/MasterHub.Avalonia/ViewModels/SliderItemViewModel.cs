@@ -24,6 +24,9 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
     private string _targetProcessName = "";
     private string _colorHex = "#38BDF8";
     private byte _brightness = 100;
+    private string _gameIncreaseKeybind = "";
+    private string _gameDecreaseKeybind = "";
+    private int _gameStepCount = 10;
     private readonly Action<string> _onLanguageChanged;
 
     public SliderItemViewModel()
@@ -155,6 +158,28 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
     }
 
     public string BrightnessDisplay => $"{Brightness}%";
+
+    /// <summary>Star Citizen keybind sent when the fader crosses one step upward.</summary>
+    public string GameIncreaseKeybind
+    {
+        get => _gameIncreaseKeybind;
+        set { if (SetField(ref _gameIncreaseKeybind, value ?? "")) TargetChangedCallback?.Invoke(this, SelectedTarget); }
+    }
+
+    /// <summary>Star Citizen keybind sent when the fader crosses one step downward.</summary>
+    public string GameDecreaseKeybind
+    {
+        get => _gameDecreaseKeybind;
+        set { if (SetField(ref _gameDecreaseKeybind, value ?? "")) TargetChangedCallback?.Invoke(this, SelectedTarget); }
+    }
+
+    public int GameStepCount
+    {
+        get => _gameStepCount;
+        set { if (SetField(ref _gameStepCount, Math.Clamp(value, 2, 20))) TargetChangedCallback?.Invoke(this, SelectedTarget); }
+    }
+
+    public bool HasGameBinding => !string.IsNullOrWhiteSpace(GameIncreaseKeybind) || !string.IsNullOrWhiteSpace(GameDecreaseKeybind);
 
     public IBrush ColorBrush
     {
