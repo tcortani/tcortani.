@@ -117,9 +117,9 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
     /// <summary>T-17 i: the inspector shows the modes field only for a "Modes" control.</summary>
     public bool IsModesAction => RotateAction == RollerActionType.Modes;
 
-    public string GameClockwiseHotkey { get => _gameClockwiseHotkey; set { if (SetField(ref _gameClockwiseHotkey, value ?? "")) ActionChangedCallback?.Invoke(this); } }
-    public string GameCounterClockwiseHotkey { get => _gameCounterClockwiseHotkey; set { if (SetField(ref _gameCounterClockwiseHotkey, value ?? "")) ActionChangedCallback?.Invoke(this); } }
-    public string GamePressHotkey { get => _gamePressHotkey; set { if (SetField(ref _gamePressHotkey, value ?? "")) ActionChangedCallback?.Invoke(this); } }
+    public string GameClockwiseHotkey { get => _gameClockwiseHotkey; set { if (SetField(ref _gameClockwiseHotkey, value ?? "")) { OnPropertyChanged(nameof(HasGameHotkeys)); OnPropertyChanged(nameof(HasAction)); ActionChangedCallback?.Invoke(this); } } }
+    public string GameCounterClockwiseHotkey { get => _gameCounterClockwiseHotkey; set { if (SetField(ref _gameCounterClockwiseHotkey, value ?? "")) { OnPropertyChanged(nameof(HasGameHotkeys)); OnPropertyChanged(nameof(HasAction)); ActionChangedCallback?.Invoke(this); } } }
+    public string GamePressHotkey { get => _gamePressHotkey; set { if (SetField(ref _gamePressHotkey, value ?? "")) { OnPropertyChanged(nameof(HasGameHotkeys)); OnPropertyChanged(nameof(HasAction)); ActionChangedCallback?.Invoke(this); } } }
     public bool HasGameHotkeys => !string.IsNullOrWhiteSpace(GameClockwiseHotkey) || !string.IsNullOrWhiteSpace(GameCounterClockwiseHotkey) || !string.IsNullOrWhiteSpace(GamePressHotkey);
 
     /// <summary>The mode in use (not saved: a restart begins with the first mode).</summary>
@@ -248,7 +248,7 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
         set => SetField(ref _speed, value);
     }
 
-    public bool HasAction => _rotateAction != RollerActionType.None || _pressAction != DeckActionType.None;
+    public bool HasAction => _rotateAction != RollerActionType.None || _pressAction != DeckActionType.None || HasGameHotkeys;
 
     public string RotateActionDisplayName
     {
@@ -322,6 +322,9 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
     {
         RotateAction = RollerActionType.None;
         PressAction = DeckActionType.None;
+        GameClockwiseHotkey = "";
+        GameCounterClockwiseHotkey = "";
+        GamePressHotkey = "";
     }
 
     public void ResetSteps()
