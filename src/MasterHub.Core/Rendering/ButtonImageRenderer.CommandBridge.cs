@@ -109,10 +109,11 @@ public static partial class ButtonImageRenderer
     {
         muted.TextAlign = SKTextAlign.Left; muted.TextSize = 9; c.DrawText(label, 38, y, muted);
         white.TextAlign = SKTextAlign.Right; white.TextSize = 11; c.DrawText(value, 202, y, white);
+        float? fraction = raw.HasValue ? (raw.Value > 1f ? raw.Value / 100f : raw.Value) : null;
         using var bg = new SKPaint { IsAntialias = true, Color = new SKColor(36, 54, 72), Style = SKPaintStyle.Stroke, StrokeWidth = 5, StrokeCap = SKStrokeCap.Round };
-        using var fg = new SKPaint { IsAntialias = true, Color = raw.HasValue && raw.Value < 0.25f ? amber.Color : green.Color, Style = SKPaintStyle.Stroke, StrokeWidth = 5, StrokeCap = SKStrokeCap.Round };
+        using var fg = new SKPaint { IsAntialias = true, Color = fraction.HasValue && fraction.Value < 0.25f ? amber.Color : green.Color, Style = SKPaintStyle.Stroke, StrokeWidth = 5, StrokeCap = SKStrokeCap.Round };
         c.DrawLine(39, y + 10, 201, y + 10, bg);
-        if (raw.HasValue) { float fraction = raw.Value > 1f ? raw.Value / 100f : raw.Value; c.DrawLine(39, y + 10, 39 + 162 * Math.Clamp(fraction, 0f, 1f), y + 10, fg); }
+        if (fraction.HasValue) c.DrawLine(39, y + 10, 39 + 162 * Math.Clamp(fraction.Value, 0f, 1f), y + 10, fg);
         muted.TextAlign = SKTextAlign.Center; white.TextAlign = SKTextAlign.Center;
     }
 
