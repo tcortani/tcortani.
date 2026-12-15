@@ -263,7 +263,7 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
         set => SetField(ref _speed, value);
     }
 
-    public bool HasAction => _rotateAction != RollerActionType.None || _pressAction != DeckActionType.None;
+    public bool HasAction => _rotateAction != RollerActionType.None || _pressAction != DeckActionType.None || HasGameBindings;
 
     public string RotateActionDisplayName
     {
@@ -337,6 +337,9 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
     {
         RotateAction = RollerActionType.None;
         PressAction = DeckActionType.None;
+        GameClockwiseKeybind = "";
+        GameCounterClockwiseKeybind = "";
+        GamePressKeybind = "";
     }
 
     public void ResetSteps()
