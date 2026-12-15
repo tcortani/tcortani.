@@ -62,7 +62,7 @@ begin
   BackupDir := ExpandConstant('{userappdata}\MasterHub\profiles\backup-before-setup');
   if not ForceDirectories(BackupDir) then
     RaiseException('Could not create profile backup folder: ' + BackupDir);
-  BackupPath := BackupDir + '\' + FileName + '.' + GetDateTimeString('yyyymmdd-hhnnss', '-', ':');
+  BackupPath := BackupDir + '\' + FileName + '.' + GetDateTimeString('yyyymmdd-hhnnss', '-', '-');
   if not FileCopy(ExistingPath, BackupPath, False) then
     RaiseException('Could not back up existing profile: ' + ExistingPath);
 end;
