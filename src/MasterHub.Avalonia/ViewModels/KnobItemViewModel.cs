@@ -96,6 +96,9 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
     }
 
     private string _rotateModes = "";
+    private string _gameClockwiseHotkey = "";
+    private string _gameCounterClockwiseHotkey = "";
+    private string _gamePressHotkey = "";
 
     /// <summary>T-17 i: the turn jobs when RotateAction is Modes ("MasterVolume, ScrollVertical, MediaTrack").</summary>
     public string RotateModes
@@ -113,6 +116,11 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
 
     /// <summary>T-17 i: the inspector shows the modes field only for a "Modes" control.</summary>
     public bool IsModesAction => RotateAction == RollerActionType.Modes;
+
+    public string GameClockwiseHotkey { get => _gameClockwiseHotkey; set { if (SetField(ref _gameClockwiseHotkey, value ?? "")) ActionChangedCallback?.Invoke(this); } }
+    public string GameCounterClockwiseHotkey { get => _gameCounterClockwiseHotkey; set { if (SetField(ref _gameCounterClockwiseHotkey, value ?? "")) ActionChangedCallback?.Invoke(this); } }
+    public string GamePressHotkey { get => _gamePressHotkey; set { if (SetField(ref _gamePressHotkey, value ?? "")) ActionChangedCallback?.Invoke(this); } }
+    public bool HasGameHotkeys => !string.IsNullOrWhiteSpace(GameClockwiseHotkey) || !string.IsNullOrWhiteSpace(GameCounterClockwiseHotkey) || !string.IsNullOrWhiteSpace(GamePressHotkey);
 
     /// <summary>The mode in use (not saved: a restart begins with the first mode).</summary>
     public int ModeIndex { get; set; }
