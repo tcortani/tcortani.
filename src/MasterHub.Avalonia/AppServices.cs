@@ -38,6 +38,7 @@ public partial class App
         services.AddSingleton<MasterHub.Core.Profiles.Packages.IMediaStore>(_ => new MasterHub.Core.Profiles.Packages.MediaStore());
         services.AddSingleton<MasterHub.Core.Profiles.Packages.ProfilePackageService>();
         services.AddSingleton<MasterHub.Core.Profiles.Templates.IProfileTemplateService, MasterHub.Core.Profiles.Templates.ProfileTemplateService>();
+        services.AddSingleton<MasterHub.Core.StarCitizen.IStarCitizenTelemetryService, MasterHub.Core.StarCitizen.StarCitizenTelemetryService>();
         services.AddSingleton(sp => new MasterHub.Core.LiveValues.LiveTokenStore(sp.GetRequiredService<ISecretProtectionService>()));
         services.AddSingleton<MasterHub.Core.LiveValues.ILiveValueService>(sp => new MasterHub.Core.LiveValues.LiveValueService(
             sp.GetRequiredService<MasterHub.Core.LiveValues.LiveTokenStore>(), null,
