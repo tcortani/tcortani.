@@ -140,6 +140,10 @@ public class KeyAssignmentModel
 public class SliderAssignmentModel
 {
     public int Index { get; set; }
+    /// <summary>Star Citizen fader step controls. Empty bindings leave the fader in its normal desktop/audio mode.</summary>
+    public string GameIncreaseKeybind { get; set; } = "";
+    public string GameDecreaseKeybind { get; set; } = "";
+    public int GameStepCount { get; set; } = 10;
     public AudioTargetType TargetType { get; set; } = AudioTargetType.None;
     public string TargetProcessName { get; set; } = "";
     public string DisplayTarget { get; set; } = "⚪ Brak (Nieprzypisany)";
@@ -172,6 +176,10 @@ public enum KnobLedMode
 public class KnobAssignmentModel
 {
     public int Index { get; set; } // 0..2
+    /// <summary>Optional Star Citizen keybinds; when any is configured, game bindings replace desktop actions for this knob.</summary>
+    public string GameClockwiseKeybind { get; set; } = "";
+    public string GameCounterClockwiseKeybind { get; set; } = "";
+    public string GamePressKeybind { get; set; } = "";
     public RollerActionType RotateAction { get; set; } = RollerActionType.None;
     public DeckActionType PressAction { get; set; } = DeckActionType.None;
     public string PressActionParameter { get; set; } = "";
