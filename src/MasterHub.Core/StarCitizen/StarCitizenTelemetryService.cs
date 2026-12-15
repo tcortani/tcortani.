@@ -227,8 +227,8 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
                 var state = new ProtoReader(b);
                 while (state.TryRead(out int sf, out int sw, out ulong sv, out float sn, out byte[]? sb))
                 {
-                    if (sw == 0 && sf == 2) gear = sv == 3;
-                    if (sw == 0 && sf == 3) vtol = sv == 3;
+                    if (sw == 0 && sf == 2) gear = sv switch { 1 => false, 3 => true, _ => null };
+                    if (sw == 0 && sf == 3) vtol = sv switch { 1 => false, 3 => true, _ => null };
                 }
             }
             else if (w == 2 && b != null && f == 3)
