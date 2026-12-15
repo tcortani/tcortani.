@@ -54,8 +54,8 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
         }
     }
 
-    public string GameStepUpHotkey { get => _gameStepUpHotkey; set { if (SetField(ref _gameStepUpHotkey, value ?? "")) TargetChangedCallback?.Invoke(this, "GameHotkey"); } }
-    public string GameStepDownHotkey { get => _gameStepDownHotkey; set { if (SetField(ref _gameStepDownHotkey, value ?? "")) TargetChangedCallback?.Invoke(this, "GameHotkey"); } }
+    public string GameStepUpHotkey { get => _gameStepUpHotkey; set { if (SetField(ref _gameStepUpHotkey, value ?? "")) { OnPropertyChanged(nameof(HasGameHotkeys)); OnPropertyChanged(nameof(HasTarget)); TargetChangedCallback?.Invoke(this, "GameHotkey"); } } }
+    public string GameStepDownHotkey { get => _gameStepDownHotkey; set { if (SetField(ref _gameStepDownHotkey, value ?? "")) { OnPropertyChanged(nameof(HasGameHotkeys)); OnPropertyChanged(nameof(HasTarget)); TargetChangedCallback?.Invoke(this, "GameHotkey"); } } }
     public bool HasGameHotkeys => !string.IsNullOrWhiteSpace(GameStepUpHotkey) || !string.IsNullOrWhiteSpace(GameStepDownHotkey);
 
     public Action<SliderItemViewModel, string>? TargetChangedCallback { get; set; }
@@ -231,7 +231,7 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
 
     public AudioTargetType TargetType => _targetType;
     public string TargetProcessName => _targetProcessName;
-    public bool HasTarget => _targetType != AudioTargetType.None;
+    public bool HasTarget => _targetType != AudioTargetType.None || HasGameHotkeys;
 
     public void SetTarget(AudioTargetType type, string processName, string displayTarget)
     {
@@ -253,6 +253,8 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
 
     public void ClearTarget()
     {
+        GameStepUpHotkey = "";
+        GameStepDownHotkey = "";
         SetTarget(AudioTargetType.None, "", LocalizationService.Instance.GetString("Slider_Unassigned", "⚪ Brak (Nieprzypisany)"));
     }
 
