@@ -51,7 +51,7 @@ public partial class CanvasViewModel
             {
                 int steps = Math.Min(10, Math.Abs(percent / 10 - prevPercent / 10));
                 string hotkey = percent > prevPercent ? slider.GameStepUpHotkey : slider.GameStepDownHotkey;
-                if (!string.IsNullOrWhiteSpace(hotkey))
+                if (IsStarCitizenForeground() && !string.IsNullOrWhiteSpace(hotkey))
                     for (int i = 0; i < steps; i++) _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 35);
             }
             return;
@@ -106,6 +106,12 @@ public partial class CanvasViewModel
         {
             System.Diagnostics.Debug.WriteLine($"[CanvasViewModel] Błąd regulacji głośności: {ex.Message}");
         }
+    }
+
+    private bool IsStarCitizenForeground()
+    {
+        var process = ForegroundProcessName();
+        return !string.IsNullOrWhiteSpace(process) && process.Contains("StarCitizen", StringComparison.OrdinalIgnoreCase);
     }
 
     private void ExecuteRollerAction(RollerActionType action, int direction)
@@ -180,6 +186,7 @@ public partial class CanvasViewModel
             string gameHotkey = delta > 0 ? knob.GameClockwiseHotkey : knob.GameCounterClockwiseHotkey;
             if (!string.IsNullOrWhiteSpace(gameHotkey))
             {
+                if (!IsStarCitizenForeground()) return;
                 int steps = Math.Min(12, Math.Abs(delta));
                 for (int i = 0; i < steps; i++) _systemControl.SendHotkey(gameHotkey, HotkeySendMode.ForGames, 35);
             }
