@@ -34,6 +34,8 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 
 public partial class CanvasViewModel
 {
+    // A game fader's first hardware report is a baseline, never a command.
+    private readonly bool[] _gameFaderHasBaseline = new bool[5];
 
     internal void OnSliderValueChanged(int sliderIndex, byte raw, int percent)
     {
@@ -47,12 +49,26 @@ public partial class CanvasViewModel
         // Game-profile faders are keybind step controllers, never Windows audio controls.
         if (slider.HasGameHotkeys)
         {
-            if (!_suppressAudioOnStartup && Math.Abs(percent - prevPercent) >= 10)
+            // Ignore the first report after startup/profile changes to avoid a jump from a
+            // placeholder UI value to the physical fader's actual position.
+            if (!_gameFaderHasBaseline[sliderIndex])
             {
-                int steps = Math.Min(10, Math.Abs(percent / 10 - prevPercent / 10));
+                _gameFaderHasBaseline[sliderIndex] = true;
+                return;
+            }
+
+            if (!_suppressAudioOnStartup && percent != prevPercent)
+            {
+                int previousBand = Math.Clamp(prevPercent / 10, 0, 10);
+                int currentBand = Math.Clamp(percent / 10, 0, 10);
+                int steps = Math.Min(10, Math.Abs(currentBand - previousBand));
                 string hotkey = percent > prevPercent ? slider.GameStepUpHotkey : slider.GameStepDownHotkey;
-                if (IsStarCitizenForeground() && !string.IsNullOrWhiteSpace(hotkey))
-                    for (int i = 0; i < steps; i++) _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 35);
+                if (steps > 0 && IsStarCitizenForeground() && !string.IsNullOrWhiteSpace(hotkey))
+                {
+                    // Synchronous ordered sends prevent overlapping key-down/key-up sequences.
+                    for (int i = 0; i < steps; i++)
+                        _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 35);
+                }
             }
             return;
         }
