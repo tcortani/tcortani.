@@ -53,6 +53,16 @@
             </Border>
         </StackPanel>
 
+        <Border Classes="inspectorSection" Padding="10">
+            <StackPanel Spacing="6">
+                <TextBlock Text="Star Citizen — game keybinds" FontWeight="SemiBold" />
+                <TextBox Text="{Binding GameClockwiseHotkey, Mode=TwoWay}" PlaceholderText="Clockwise keybind" />
+                <TextBox Text="{Binding GameCounterClockwiseHotkey, Mode=TwoWay}" PlaceholderText="Counter-clockwise keybind" />
+                <TextBox Text="{Binding GamePressHotkey, Mode=TwoWay}" PlaceholderText="Press keybind (optional)" />
+                <TextBlock Text="Configured game keys take priority over the standard desktop rotate/press action." Classes="dim" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
         <!-- Podświetlenie LED Ring: Tryb, Kolor, Jasność -->
         <Border Classes="inspectorSection">
             <StackPanel Spacing="10">
