@@ -333,6 +333,9 @@ public partial class CanvasViewModel
                 {
                     var targetSlider = Sliders[s.Index];
                     targetSlider.SelectedTarget = s.DisplayTarget;
+                    targetSlider.GameIncreaseKeybind = s.GameIncreaseKeybind ?? "";
+                    targetSlider.GameDecreaseKeybind = s.GameDecreaseKeybind ?? "";
+                    targetSlider.GameStepCount = Math.Clamp(s.GameStepCount, 2, 20);
                     targetSlider.ColorHex = string.IsNullOrEmpty(s.ColorHex) ? "#38BDF8" : s.ColorHex;
                     targetSlider.Brightness = (byte)Math.Clamp(s.Brightness, 0, 100);
                 }
@@ -356,6 +359,9 @@ public partial class CanvasViewModel
                     if (k.Index >= 0 && k.Index < Knobs.Count)
                     {
                         var targetKnob = Knobs[k.Index];
+                        targetKnob.GameClockwiseKeybind = k.GameClockwiseKeybind ?? "";
+                        targetKnob.GameCounterClockwiseKeybind = k.GameCounterClockwiseKeybind ?? "";
+                        targetKnob.GamePressKeybind = k.GamePressKeybind ?? "";
                         targetKnob.RotateAction = k.RotateAction;
                         targetKnob.RotateModes = k.RotateModes ?? "";
                         targetKnob.PressAction = k.PressAction;
