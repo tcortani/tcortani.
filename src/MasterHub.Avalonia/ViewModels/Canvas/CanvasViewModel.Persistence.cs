@@ -70,6 +70,8 @@ public partial class CanvasViewModel
                 profile.Sliders.Add(new SliderAssignmentModel
                 {
                     Index = slider.Index,
+                    GameStepUpHotkey = slider.GameStepUpHotkey,
+                    GameStepDownHotkey = slider.GameStepDownHotkey,
                     TargetType = slider.TargetType,
                     TargetProcessName = slider.TargetProcessName,
                     DisplayTarget = slider.SelectedTarget,
@@ -99,6 +101,9 @@ public partial class CanvasViewModel
                 profile.Knobs.Add(new KnobAssignmentModel
                 {
                     Index = knob.Index,
+                    GameClockwiseHotkey = knob.GameClockwiseHotkey,
+                    GameCounterClockwiseHotkey = knob.GameCounterClockwiseHotkey,
+                    GamePressHotkey = knob.GamePressHotkey,
                     RotateAction = knob.RotateAction,
                     RotateModes = knob.RotateModes,
                     PressAction = knob.PressAction,
