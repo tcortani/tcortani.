@@ -10,7 +10,7 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 public partial class CanvasViewModel
 {
     private readonly IStarCitizenTelemetryService? _starCitizenTelemetry;
-    private readonly string[] _commandBridgeModes = { "FLIGHT", "TACTICAL", "ENGINEERING", "NAVIGATION" };
+    private readonly string[] _commandBridgeModes = { "FLIGHT", "COMBAT", "NAVIGATION", "GROUND", "ENGINEERING", "TACTICAL" };
     private int _commandBridgeModeIndex;
     private DateTimeOffset _lastCommandBridgeRender = DateTimeOffset.MinValue;
 
