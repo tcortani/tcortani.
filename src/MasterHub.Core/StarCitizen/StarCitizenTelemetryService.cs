@@ -70,7 +70,13 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
     private Task? _worker;
     private bool _disposed;
 
-    public StarCitizenTelemetryService()\n    {\n        AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);\n        _http = new HttpClient(new SocketsHttpHandler { EnableMultipleHttp2Connections = true }) { Timeout = Timeout.InfiniteTimeSpan };\n    }\n\n    public StarCitizenTelemetrySnapshot Latest { get { lock (_gate) return _latest; } }
+    public StarCitizenTelemetryService()
+    {
+        AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);
+        _http = new HttpClient(new SocketsHttpHandler { EnableMultipleHttp2Connections = true }) { Timeout = Timeout.InfiniteTimeSpan };
+    }
+
+    public StarCitizenTelemetrySnapshot Latest { get { lock (_gate) return _latest; } }
     public event Action<StarCitizenTelemetrySnapshot>? Updated;
 
     public void Start()
@@ -78,7 +84,6 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
         lock (_gate)
         {
             if (_disposed || _worker != null) return;
-            AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);
             _worker = Task.Run(() => RunAsync(_stop.Token));
         }
     }
