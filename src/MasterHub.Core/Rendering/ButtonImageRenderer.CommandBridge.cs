@@ -112,7 +112,7 @@ public static partial class ButtonImageRenderer
         using var bg = new SKPaint { IsAntialias = true, Color = new SKColor(36, 54, 72), Style = SKPaintStyle.Stroke, StrokeWidth = 5, StrokeCap = SKStrokeCap.Round };
         using var fg = new SKPaint { IsAntialias = true, Color = raw.HasValue && raw.Value < 0.25f ? amber.Color : green.Color, Style = SKPaintStyle.Stroke, StrokeWidth = 5, StrokeCap = SKStrokeCap.Round };
         c.DrawLine(39, y + 10, 201, y + 10, bg);
-        if (raw.HasValue) c.DrawLine(39, y + 10, 39 + 162 * Math.Clamp(raw.Value, 0f, 1f), y + 10, fg);
+        if (raw.HasValue) { float fraction = raw.Value > 1f ? raw.Value / 100f : raw.Value; c.DrawLine(39, y + 10, 39 + 162 * Math.Clamp(fraction, 0f, 1f), y + 10, fg); }
         muted.TextAlign = SKTextAlign.Center; white.TextAlign = SKTextAlign.Center;
     }
 
