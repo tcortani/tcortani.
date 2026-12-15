@@ -1,6 +1,8 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
+using System.Threading.Tasks;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -34,6 +36,44 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 
 public partial class CanvasViewModel
 {
+    private readonly int?[] _lastStarCitizenFaderSteps = new int?[5];
+    private readonly object _starCitizenInputLock = new();
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
+    private static bool IsStarCitizenForeground()
+    {
+        IntPtr window = GetForegroundWindow();
+        if (window == IntPtr.Zero) return false;
+        _ = GetWindowThreadProcessId(window, out uint processId);
+        if (processId == 0) return false;
+        try
+        {
+            using var process = Process.GetProcessById((int)processId);
+            return string.Equals(process.ProcessName, "StarCitizen", StringComparison.OrdinalIgnoreCase);
+        }
+        catch { return false; }
+    }
+
+    private void SendStarCitizenKeybinds(string keybind, int count)
+    {
+        if (string.IsNullOrWhiteSpace(keybind) || count <= 0) return;
+        _ = Task.Run(() =>
+        {
+            lock (_starCitizenInputLock)
+            {
+                for (int i = 0; i < count; i++)
+                {
+                    if (!IsStarCitizenForeground()) break;
+                    _systemControl.SendHotkey(keybind, HotkeySendMode.ForGames, 30);
+                }
+            }
+        });
+    }
 
     internal void OnSliderValueChanged(int sliderIndex, byte raw, int percent)
     {
@@ -44,7 +84,27 @@ public partial class CanvasViewModel
         slider.RawValue = raw;
         slider.Percent = percent;
 
-        // Absolutnie NIE dotykaj audio Windows podczas startu programu i inicjalizacji urządzeń
+        // Star Citizen faders are discrete keybind controllers, never Windows audio sliders.
+        if (slider.HasGameBinding)
+        {
+            int stepCount = Math.Clamp(slider.GameStepCount, 2, 20);
+            int step = Math.Clamp(percent, 0, 100) * stepCount / 100;
+            if (_suppressAudioOnStartup || !IsStarCitizenForeground())
+            {
+                if (slider.Index >= 0 && slider.Index < _lastStarCitizenFaderSteps.Length) _lastStarCitizenFaderSteps[slider.Index] = step;
+                return;
+            }
+            if (slider.Index < 0 || slider.Index >= _lastStarCitizenFaderSteps.Length) return;
+            int? previousStep = _lastStarCitizenFaderSteps[slider.Index];
+            _lastStarCitizenFaderSteps[slider.Index] = step;
+            if (previousStep == null) return;
+            int difference = step - previousStep.Value;
+            if (difference > 0) SendStarCitizenKeybinds(slider.GameIncreaseKeybind, Math.Min(difference, stepCount));
+            else if (difference < 0) SendStarCitizenKeybinds(slider.GameDecreaseKeybind, Math.Min(-difference, stepCount));
+            return;
+        }
+
+        // Never touch Windows audio during startup or device initialization.
         if (_suppressAudioOnStartup) return;
 
         // T-08: with a draft on the deck a fader must not move the real volume
@@ -164,6 +224,15 @@ public partial class CanvasViewModel
             knob.Steps += delta;
             knob.LastDirection = delta > 0 ? "CW ▶" : "CCW ◀";
             knob.IsActivityActive = true;
+            if (knob.HasGameBindings)
+            {
+                if (IsStarCitizenForeground() && delta != 0)
+                {
+                    string keybind = delta > 0 ? knob.GameClockwiseKeybind : knob.GameCounterClockwiseKeybind;
+                    SendStarCitizenKeybinds(keybind, Math.Min(Math.Abs(delta), 20));
+                }
+                return; // a game-configured knob never falls back to desktop actions
+            }
             ExecuteRollerAction(EffectiveRotateAction(knob.RotateAction, knob.RotateModes, knob.ModeIndex), delta);
         }
     }
@@ -174,6 +243,11 @@ public partial class CanvasViewModel
         {
             var knob = Knobs[knobIndex];
             knob.IsPressed = isPressed;
+            if (knob.HasGameBindings)
+            {
+                if (isPressed && IsStarCitizenForeground()) SendStarCitizenKeybinds(knob.GamePressKeybind, 1);
+                return; // game-configured knob presses never trigger desktop actions
+            }
             if (isPressed && knob.RotateAction == RollerActionType.Modes)
             {
                 knob.ModeIndex = NextMode(knob.RotateModes, knob.ModeIndex);   // T-17 i: a press moves to the next mode
