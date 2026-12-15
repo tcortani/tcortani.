@@ -38,7 +38,7 @@ Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
 [Files]
 Source: "{#SourceDir}\MasterHub.Avalonia.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\masterhub-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#SourceDir}\profiles\star-citizen-cockpit.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: ignoreversion uninsneveruninstall; BeforeInstall: BackupProfile
+Source: "{#SourceDir}\profiles\star-citizen-cockpit.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: ignoreversion uninsneveruninstall
 Source: "{#SourceDir}\profiles\personal-controls.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: ignoreversion uninsneveruninstall; BeforeInstall: BackupProfile
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
@@ -53,17 +53,25 @@ Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterHub"; Flags:
 ; The Star Citizen profiles are installed into the current user profile. Uninstalling removes only program files; profiles and settings stay in %APPDATA%\MasterHub.
 
 [Code]
-procedure BackupProfile;
+procedure BackupOneProfile(const FileName: String);
 var
-  FileName, ExistingPath, BackupDir, BackupPath: String;
+  ExistingPath, BackupDir, BackupPath: String;
 begin
-  FileName := ExtractFileName(CurrentFileName);
-  ExistingPath := ExpandConstant('{userappdata}\MasterHub\profiles\') + FileName;
+  ExistingPath := ExpandConstant('{userappdata}\\MasterHub\\profiles\\') + FileName;
   if not FileExists(ExistingPath) then exit;
-  BackupDir := ExpandConstant('{userappdata}\MasterHub\profiles\backup-before-setup');
+  BackupDir := ExpandConstant('{userappdata}\\MasterHub\\profiles\\backup-before-setup');
   if not ForceDirectories(BackupDir) then
     RaiseException('Could not create profile backup folder: ' + BackupDir);
-  BackupPath := BackupDir + '\' + FileName + '.' + GetDateTimeString('yyyymmdd-hhnnss', '-', '-');
+  BackupPath := BackupDir + '\\' + FileName + '.' + GetDateTimeString('yyyymmdd-hhnnss', '-', '-');
   if not FileCopy(ExistingPath, BackupPath, False) then
     RaiseException('Could not back up existing profile: ' + ExistingPath);
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssInstall then
+  begin
+    BackupOneProfile('star-citizen-cockpit.json');
+    BackupOneProfile('personal-controls.json');
+  end;
 end;
