@@ -47,6 +47,7 @@ public partial class CanvasViewModel
         _deviceService.KnobPressed -= OnKnobPressed;
         _deviceService.DialRotated -= OnDialRotated;
         _deviceService.DialPressed -= OnDialPressed;
+        if (Dial != null) Dial.PropertyChanged -= OnCommandBridgeDialPropertyChanged;
         _deviceService.StandbyStateChanged -= OnStandbyStateChanged;
         _deviceService.BaseOrientationChanged -= OnBaseOrientationChanged;
         _deviceService.EffectiveRotationChanged -= OnEffectiveRotationChanged;
