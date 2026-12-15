@@ -14,7 +14,7 @@ public class LocalizationService : ILocalizationService
     private static readonly Lazy<LocalizationService> _lazyInstance = new(() => new LocalizationService());
     public static LocalizationService Instance => _lazyInstance.Value;
 
-    private string _currentLanguageCode = "pl";
+    private string _currentLanguageCode = "en";
     private readonly Dictionary<string, Dictionary<string, string>> _translations = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<LanguageOption> _supportedLanguages = new()
     {
