@@ -79,7 +79,8 @@ public partial class CanvasViewModel
         _voicemodService.SoundsLoaded -= OnVoicemodSoundsLoaded;
         _keyInteractionEngine.KeyTriggered -= OnKeyTriggered;
         _keyInteractionEngine.GestureTriggered -= OnGestureTriggered;
-        if (_liveValues != null) _liveValues.ReadingChanged -= OnLiveReadingChanged;\n        if (_starCitizenTelemetry != null) _starCitizenTelemetry.Updated -= OnStarCitizenTelemetryUpdated;
+        if (_liveValues != null) _liveValues.ReadingChanged -= OnLiveReadingChanged;
+        if (_starCitizenTelemetry != null) _starCitizenTelemetry.Updated -= OnStarCitizenTelemetryUpdated;
         if (_statusLights != null) _statusLights.Changed -= OnStatusLightChanged;
         _keyInteractionEngine.Dispose();
 
