@@ -16,7 +16,9 @@ using MasterHub.Core.Localization;
 using MasterHub.Core.Models;
 using MasterHub.Core.Monitoring;
 using MasterHub.Core.Profiles;
+using MasterHub.Core.Profiles.Packages;
 using MasterHub.Core.Rendering;
+using MasterHub.Core.Rendering.Icons;
 
 namespace MasterHub.Avalonia.ViewModels;
 
@@ -249,11 +251,28 @@ public partial class KeyItemViewModel
         }
     }
 
+    private static string ResolveProfileIconPath(string? path, string? tintHex)
+    {
+        var icon = IconRef.Parse(path);
+        if (icon is not { Kind: IconRefKind.Lucide }) return path ?? "";
+
+        try
+        {
+            var store = App.Services?.GetService<IMediaStore>() ?? new MediaStore();
+            return IconFiles.Save(IconLibrary.Shared, store, icon.Value.Value, tintHex ?? "#FFFFFF") ?? path ?? "";
+        }
+        catch
+        {
+            return path ?? "";
+        }
+    }
+
     public string ImagePath
     {
         get => _imagePath;
         set
         {
+            value = ResolveProfileIconPath(value, TextColorHex);
             if (SetField(ref _imagePath, value))
             {
                 SetRenderedJpeg(null);
