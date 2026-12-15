@@ -332,7 +332,8 @@ public partial class CanvasViewModel
                 if (s.Index >= 0 && s.Index < Sliders.Count)
                 {
                     var targetSlider = Sliders[s.Index];
-                    targetSlider.SelectedTarget = s.DisplayTarget;
+                    _gameFaderHasBaseline[s.Index] = false;
+                    targetSlider.SetTarget(s.TargetType, s.TargetProcessName ?? "", s.DisplayTarget ?? "");
                     targetSlider.GameStepUpHotkey = s.GameStepUpHotkey ?? "";
                     targetSlider.GameStepDownHotkey = s.GameStepDownHotkey ?? "";
                     targetSlider.ColorHex = string.IsNullOrEmpty(s.ColorHex) ? "#38BDF8" : s.ColorHex;
