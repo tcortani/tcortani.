@@ -24,6 +24,9 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
     private RollerActionType _rotateAction = RollerActionType.None;
     private DeckActionType _pressAction = DeckActionType.None;
     private string _pressActionParameter = "";
+    private string _gameClockwiseKeybind = "";
+    private string _gameCounterClockwiseKeybind = "";
+    private string _gamePressKeybind = "";
     private KnobLedMode _ledMode = KnobLedMode.Static;
     private string _colorHex = "#00E5A3";
     private byte _brightness = 100;
@@ -157,6 +160,26 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
             }
         }
     }
+
+    public string GameClockwiseKeybind
+    {
+        get => _gameClockwiseKeybind;
+        set { if (SetField(ref _gameClockwiseKeybind, value ?? "")) ActionChangedCallback?.Invoke(this); }
+    }
+
+    public string GameCounterClockwiseKeybind
+    {
+        get => _gameCounterClockwiseKeybind;
+        set { if (SetField(ref _gameCounterClockwiseKeybind, value ?? "")) ActionChangedCallback?.Invoke(this); }
+    }
+
+    public string GamePressKeybind
+    {
+        get => _gamePressKeybind;
+        set { if (SetField(ref _gamePressKeybind, value ?? "")) ActionChangedCallback?.Invoke(this); }
+    }
+
+    public bool HasGameBindings => !string.IsNullOrWhiteSpace(GameClockwiseKeybind) || !string.IsNullOrWhiteSpace(GameCounterClockwiseKeybind) || !string.IsNullOrWhiteSpace(GamePressKeybind);
 
     public KnobLedMode LedMode
     {
