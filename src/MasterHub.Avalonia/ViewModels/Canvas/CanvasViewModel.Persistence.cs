@@ -73,6 +73,9 @@ public partial class CanvasViewModel
                     TargetType = slider.TargetType,
                     TargetProcessName = slider.TargetProcessName,
                     DisplayTarget = slider.SelectedTarget,
+                    GameIncreaseKeybind = slider.GameIncreaseKeybind,
+                    GameDecreaseKeybind = slider.GameDecreaseKeybind,
+                    GameStepCount = slider.GameStepCount,
                     ColorHex = slider.ColorHex,
                     Brightness = slider.Brightness
                 });
@@ -99,6 +102,9 @@ public partial class CanvasViewModel
                 profile.Knobs.Add(new KnobAssignmentModel
                 {
                     Index = knob.Index,
+                    GameClockwiseKeybind = knob.GameClockwiseKeybind,
+                    GameCounterClockwiseKeybind = knob.GameCounterClockwiseKeybind,
+                    GamePressKeybind = knob.GamePressKeybind,
                     RotateAction = knob.RotateAction,
                     RotateModes = knob.RotateModes,
                     PressAction = knob.PressAction,
