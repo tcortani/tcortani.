@@ -1,4 +1,5 @@
-using System;\nusing System.Diagnostics;
+using System;
+using System.Diagnostics;
 using Avalonia.Threading;
 using MasterHub.Core.Rendering;
 using MasterHub.Core.StarCitizen;
