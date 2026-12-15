@@ -28,6 +28,19 @@
             <TextBox Text="{Binding SelectedTarget}" PlaceholderText="{loc:Loc Slider_AudioTargetPlaceholder}" />
         </StackPanel>
 
+        <!-- Star Citizen discrete ship-system control. Any configured keybind makes this fader game-only. -->
+        <Border Classes="inspectorSection">
+            <StackPanel Spacing="7">
+                <TextBlock Text="Star Citizen — ship system steps" FontWeight="SemiBold" />
+                <TextBlock Text="Enter the in-game keybinds for increasing and decreasing this system. The fader sends one key press for each crossed position step; it does not emulate an analog axis." Classes="caption" TextWrapping="Wrap" />
+                <TextBlock Text="Increase keybind" Classes="caption" />
+                <TextBox Text="{Binding GameIncreaseKeybind, Mode=TwoWay}" PlaceholderText="Example: Alt+1" />
+                <TextBlock Text="Decrease keybind" Classes="caption" />
+                <TextBox Text="{Binding GameDecreaseKeybind, Mode=TwoWay}" PlaceholderText="Example: Alt+2" />
+                <TextBlock Text="10 discrete steps by default. When either game keybind is configured, this fader will not change Windows audio." Classes="dim" TextWrapping="Wrap" />
+            </StackPanel>
+        </Border>
+
         <!-- Poziom suwaka (Odczyt fizyczny ze sprzętu) -->
         <Grid ColumnDefinitions="*,Auto" Margin="0,4,0,0">
             <TextBlock Grid.Column="0" Text="{loc:Loc Slider_PhysicalPosition}" Classes="caption" VerticalAlignment="Center" />
