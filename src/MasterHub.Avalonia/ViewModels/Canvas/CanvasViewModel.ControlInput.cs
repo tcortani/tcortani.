@@ -195,6 +195,11 @@ public partial class CanvasViewModel
             Dial.Steps += delta;
             Dial.LastDirection = delta > 0 ? "CW ▶" : "CCW ◀";
             Dial.IsActivityActive = true;
+            if (string.Equals(Dial.DisplayWidget, "CommandBridge", StringComparison.OrdinalIgnoreCase))
+            {
+                CycleCommandBridgeMode(delta);
+                return;
+            }
             ExecuteRollerAction(EffectiveRotateAction(Dial.RotateAction, Dial.RotateModes, Dial.ModeIndex), delta);
         }
     }
