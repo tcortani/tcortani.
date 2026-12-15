@@ -53,6 +53,20 @@
             </Border>
         </StackPanel>
 
+        <!-- Star Citizen contextual controls -->
+        <Border Classes="inspectorSection">
+            <StackPanel Spacing="7">
+                <TextBlock Text="Star Citizen — contextual controls" FontWeight="SemiBold" />
+                <TextBlock Text="Configure separate keybinds for clockwise, counterclockwise and press. If any field is set, this knob becomes game-only and will not trigger desktop actions." Classes="caption" TextWrapping="Wrap" />
+                <TextBlock Text="Clockwise" Classes="caption" />
+                <TextBox Text="{Binding GameClockwiseKeybind, Mode=TwoWay}" PlaceholderText="Example: Alt+1" />
+                <TextBlock Text="Counterclockwise" Classes="caption" />
+                <TextBox Text="{Binding GameCounterClockwiseKeybind, Mode=TwoWay}" PlaceholderText="Example: Alt+2" />
+                <TextBlock Text="Press" Classes="caption" />
+                <TextBox Text="{Binding GamePressKeybind, Mode=TwoWay}" PlaceholderText="Example: F" />
+            </StackPanel>
+        </Border>
+
         <!-- Podświetlenie LED Ring: Tryb, Kolor, Jasność -->
         <Border Classes="inspectorSection">
             <StackPanel Spacing="10">
