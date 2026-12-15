@@ -70,7 +70,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
     private Task? _worker;
     private bool _disposed;
 
-    public StarCitizenTelemetrySnapshot Latest { get { lock (_gate) return _latest; } }
+    public StarCitizenTelemetryService()\n    {\n        AppContext.SetSwitch("System.Net.Http.SocketsHttpHandler.Http2UnencryptedSupport", true);\n        _http = new HttpClient(new SocketsHttpHandler { EnableMultipleHttp2Connections = true }) { Timeout = Timeout.InfiniteTimeSpan };\n    }\n\n    public StarCitizenTelemetrySnapshot Latest { get { lock (_gate) return _latest; } }
     public event Action<StarCitizenTelemetrySnapshot>? Updated;
 
     public void Start()
@@ -96,7 +96,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
                     Content = new ByteArrayContent(new byte[5]) // empty protobuf request, with the gRPC message envelope
                 };
                 request.Content.Headers.ContentType = new MediaTypeHeaderValue("application/grpc");
-                request.Headers.TE.Add(new TransferCodingHeaderValue("trailers"));
+                request.Headers.TryAddWithoutValidation("TE", "trailers");
                 using var response = await _http.SendAsync(request, HttpCompletionOption.ResponseHeadersRead, cancellationToken).ConfigureAwait(false);
                 if (!response.IsSuccessStatusCode)
                     throw new HttpRequestException($"Local telemetry service returned {(int)response.StatusCode}.");
@@ -228,7 +228,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
     {
         var r = new ProtoReader(data);
         while (r.TryRead(out int f, out int w, out ulong v, out float n, out byte[]? b))
-            if (w == 0) { if (f == 2) engines = v != 0; else if (f == 3) weapons = v != 0; else if (f == 4) coolers = v != 0; else if (f == 7 || f == 8 || f == 9) shields = v != 0; }
+            if (w == 0) { if (f == 2) engines = v != 0; else if (f == 3) weapons = v != 0; else if (f == 4) coolers = v != 0; else if (f == 8 || f == 9) shields = v != 0; }
     }
 
     private static float? ParseShield(byte[] data)
