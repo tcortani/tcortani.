@@ -207,7 +207,9 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
         {
             if (_targetType == AudioTargetType.None)
             {
-                return LocalizationService.Instance.GetString("Slider_Unassigned", "⚪ Brak (Nieprzypisany)");
+                return HasGameHotkeys && !string.IsNullOrWhiteSpace(_selectedTarget)
+                    ? _selectedTarget
+                    : LocalizationService.Instance.GetString("Slider_Unassigned", "⚪ Brak (Nieprzypisany)");
             }
             if (_targetType == AudioTargetType.MasterPlayback)
             {
