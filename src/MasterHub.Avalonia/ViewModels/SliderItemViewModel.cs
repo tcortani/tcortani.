@@ -233,7 +233,7 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
 
     public AudioTargetType TargetType => _targetType;
     public string TargetProcessName => _targetProcessName;
-    public bool HasTarget => _targetType != AudioTargetType.None;
+    public bool HasTarget => _targetType != AudioTargetType.None || HasGameHotkeys;
 
     public void SetTarget(AudioTargetType type, string processName, string displayTarget)
     {
@@ -255,6 +255,8 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
 
     public void ClearTarget()
     {
+        GameStepUpHotkey = "";
+        GameStepDownHotkey = "";
         SetTarget(AudioTargetType.None, "", LocalizationService.Instance.GetString("Slider_Unassigned", "⚪ Brak (Nieprzypisany)"));
     }
 
