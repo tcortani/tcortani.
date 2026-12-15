@@ -22,6 +22,8 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
     private string _selectedTarget = "";
     private AudioTargetType _targetType = AudioTargetType.None;
     private string _targetProcessName = "";
+    private string _gameStepUpHotkey = "";
+    private string _gameStepDownHotkey = "";
     private string _colorHex = "#38BDF8";
     private byte _brightness = 100;
     private readonly Action<string> _onLanguageChanged;
@@ -51,6 +53,10 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
             Brightness = 100;
         }
     }
+
+    public string GameStepUpHotkey { get => _gameStepUpHotkey; set { if (SetField(ref _gameStepUpHotkey, value ?? "")) TargetChangedCallback?.Invoke(this, "GameHotkey"); } }
+    public string GameStepDownHotkey { get => _gameStepDownHotkey; set { if (SetField(ref _gameStepDownHotkey, value ?? "")) TargetChangedCallback?.Invoke(this, "GameHotkey"); } }
+    public bool HasGameHotkeys => !string.IsNullOrWhiteSpace(GameStepUpHotkey) || !string.IsNullOrWhiteSpace(GameStepDownHotkey);
 
     public Action<SliderItemViewModel, string>? TargetChangedCallback { get; set; }
     public Action<SliderItemViewModel, string>? ColorChangedCallback { get; set; }
