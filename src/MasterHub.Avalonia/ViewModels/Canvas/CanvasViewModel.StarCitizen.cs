@@ -1,5 +1,6 @@
 using System;
 using System.Diagnostics;
+using System.ComponentModel;
 using Avalonia.Threading;
 using MasterHub.Core.Rendering;
 using MasterHub.Core.StarCitizen;
@@ -12,6 +13,12 @@ public partial class CanvasViewModel
     private readonly string[] _commandBridgeModes = { "FLIGHT", "TACTICAL", "ENGINEERING", "NAVIGATION" };
     private int _commandBridgeModeIndex;
     private DateTimeOffset _lastCommandBridgeRender = DateTimeOffset.MinValue;
+
+    private void OnCommandBridgeDialPropertyChanged(object? sender, PropertyChangedEventArgs e)
+    {
+        if (!string.IsNullOrEmpty(e.PropertyName) && e.PropertyName != nameof(DialItemViewModel.DisplayWidget)) return;
+        Dispatcher.UIThread.Post(() => RenderCommandBridge(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable(), force: true));
+    }
 
     private void OnStarCitizenTelemetryUpdated(StarCitizenTelemetrySnapshot snapshot)
     {
