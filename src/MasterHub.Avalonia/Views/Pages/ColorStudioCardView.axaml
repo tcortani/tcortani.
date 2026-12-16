@@ -1,0 +1,81 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MasterHub.Avalonia.ViewModels"
+             xmlns:ctl="using:MasterHub.Avalonia.Views.Controls"
+             x:Class="MasterHub.Avalonia.Views.Pages.ColorStudioCardView"
+             x:DataType="vm:ColorStudioViewModel">
+    <Border Classes="glassCard" Padding="18">
+        <StackPanel Spacing="14">
+            <Grid ColumnDefinitions="*,Auto">
+                <StackPanel Grid.Column="0" Spacing="3">
+                    <TextBlock Text="Color Studio" Classes="h3" />
+                    <TextBlock Text="{Binding ActiveProfileName, StringFormat='Profile: {0}'}" Classes="caption" />
+                </StackPanel>
+                <Border Grid.Column="1" Width="42" Height="42" CornerRadius="10"
+                        Background="{Binding PreviewBrush}" BorderBrush="{StaticResource BorderSubtleBrush}" BorderThickness="1" />
+            </Grid>
+
+            <Border Classes="statusBadgeCard" Padding="12">
+                <StackPanel Spacing="8">
+                    <TextBlock Text="Star Citizen colour schemes" FontWeight="SemiBold" FontSize="12"
+                               IsVisible="{Binding IsStarCitizenProfile}" />
+                    <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsStarCitizenProfile}" ColumnSpacing="8">
+                        <ComboBox Grid.Column="0" ItemsSource="{Binding Presets}"
+                                  SelectedValue="{Binding SelectedPresetId, Mode=TwoWay}"
+                                  SelectedValueBinding="{Binding Id}" />
+                        <Button Grid.Column="1" Classes="accentBtn" Content="Apply preset"
+                                Command="{Binding ApplyPresetCommand}" Padding="12,7" />
+                    </Grid>
+                    <TextBlock Text="Choose a profile first, then select a preset. Existing labels, icons and actions are preserved."
+                               Classes="dim" FontSize="10.5" TextWrapping="Wrap"
+                               IsVisible="{Binding IsStarCitizenProfile}" />
+                </StackPanel>
+            </Border>
+
+            <StackPanel Spacing="6">
+                <TextBlock Text="Edit an individual module" Classes="caption" />
+                <ComboBox ItemsSource="{Binding Targets}" SelectedItem="{Binding SelectedTarget, Mode=TwoWay}" />
+            </StackPanel>
+
+            <Border Classes="statusBadgeCard" Padding="12">
+                <StackPanel Spacing="12">
+                    <TextBlock Text="RGB rotary dials" FontWeight="SemiBold" FontSize="12" />
+                    <Grid ColumnDefinitions="*,*,*" ColumnSpacing="8">
+                        <ctl:RotaryColorDialView Grid.Column="0" ChannelLabel="RED" AccentColor="#E34B4B"
+                                                 Value="{Binding Red, Mode=TwoWay}" />
+                        <ctl:RotaryColorDialView Grid.Column="1" ChannelLabel="GREEN" AccentColor="#40C47A"
+                                                 Value="{Binding Green, Mode=TwoWay}" />
+                        <ctl:RotaryColorDialView Grid.Column="2" ChannelLabel="BLUE" AccentColor="#4A90E2"
+                                                 Value="{Binding Blue, Mode=TwoWay}" />
+                    </Grid>
+                    <Grid ColumnDefinitions="*,Auto">
+                        <TextBlock Text="Live colour preview" Classes="caption" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding PreviewColorHex}" FontSize="12"
+                                   FontWeight="Bold" FontFamily="Consolas" VerticalAlignment="Center" />
+                    </Grid>
+                    <TextBlock Text="The selected module updates live. Each module keeps its own colour in the active profile."
+                               Classes="dim" FontSize="10.5" TextWrapping="Wrap" />
+                </StackPanel>
+            </Border>
+
+            <Divider />
+            <StackPanel Spacing="8">
+                <TextBlock Text="Save a custom colour scheme" FontWeight="SemiBold" FontSize="12" />
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <TextBox Grid.Column="0" Text="{Binding NewSchemeName, Mode=TwoWay}" Watermark="Name this scheme" />
+                    <Button Grid.Column="1" Content="Save" Classes="actionBtn"
+                            Command="{Binding SaveCustomSchemeCommand}" Padding="14,7" />
+                </Grid>
+                <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                    <ComboBox Grid.Column="0" ItemsSource="{Binding SavedSchemeNames}"
+                              SelectedItem="{Binding SelectedSavedSchemeName, Mode=TwoWay}"
+                              PlaceholderText="Saved schemes" />
+                    <Button Grid.Column="1" Content="Apply saved" Classes="actionBtn"
+                            Command="{Binding ApplySavedSchemeCommand}" Padding="14,7"
+                            IsEnabled="{Binding SelectedSavedSchemeName}" />
+                </Grid>
+                <TextBlock Text="{Binding StatusMessage}" Classes="caption" TextWrapping="Wrap" />
+            </StackPanel>
+        </StackPanel>
+    </Border>
+</UserControl>
