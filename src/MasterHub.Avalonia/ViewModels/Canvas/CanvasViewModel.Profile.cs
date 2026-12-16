@@ -402,6 +402,7 @@ public partial class CanvasViewModel
 
             _hasLoadedProfile = true;
             _loadedProfileId = profile.Id;
+            OnPropertyChanged(nameof(LoadedProfileId));
             PushAllHardwareState();
             NotifyNavProperties();
         }
