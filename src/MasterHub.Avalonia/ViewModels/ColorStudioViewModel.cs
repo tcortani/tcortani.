@@ -30,6 +30,7 @@ public partial class ColorStudioViewModel : ObservableObject, IDisposable
     private int _blue;
     private string _previewColorHex = "#28A9D6";
     private string _selectedPresetId = "default";
+    private ProfileColorSchemeService.PresetOption? _selectedPresetOption;
     private string _newSchemeName = "";
     private string? _selectedSavedSchemeName;
     private string _activeProfileName = "";
@@ -65,7 +66,17 @@ public partial class ColorStudioViewModel : ObservableObject, IDisposable
     }
 
     public IBrush PreviewBrush => Brush.Parse(PreviewColorHex);
-    public string SelectedPresetId { get => _selectedPresetId; set => SetProperty(ref _selectedPresetId, value); }
+    public string SelectedPresetId { get => _selectedPresetId; private set => SetProperty(ref _selectedPresetId, value); }
+    public ProfileColorSchemeService.PresetOption? SelectedPresetOption
+    {
+        get => _selectedPresetOption;
+        set
+        {
+            if (SetProperty(ref _selectedPresetOption, value) && value != null)
+                SelectedPresetId = value.Id;
+        }
+    }
+    public bool HasSavedSchemes => SavedSchemeNames.Count > 0;
     public string NewSchemeName { get => _newSchemeName; set => SetProperty(ref _newSchemeName, value); }
     public string? SelectedSavedSchemeName { get => _selectedSavedSchemeName; set => SetProperty(ref _selectedSavedSchemeName, value); }
     public string ActiveProfileName { get => _activeProfileName; private set => SetProperty(ref _activeProfileName, value); }
@@ -107,9 +118,11 @@ public partial class ColorStudioViewModel : ObservableObject, IDisposable
             IsStarCitizenProfile = profile.Id.Equals("star-citizen-cockpit", StringComparison.OrdinalIgnoreCase) ||
                                    profile.Id.Equals("personal-controls", StringComparison.OrdinalIgnoreCase);
             SelectedPresetId = string.IsNullOrWhiteSpace(profile.ColorSchemeId) ? "default" : profile.ColorSchemeId;
+            SelectedPresetOption = Presets.FirstOrDefault(x => x.Id == SelectedPresetId) ?? Presets[0];
             SavedSchemeNames.Clear();
             foreach (var scheme in profile.SavedColorSchemes ?? new())
                 SavedSchemeNames.Add(scheme.Name);
+            OnPropertyChanged(nameof(HasSavedSchemes));
             if (SelectedSavedSchemeName == null || !SavedSchemeNames.Contains(SelectedSavedSchemeName))
                 SelectedSavedSchemeName = SavedSchemeNames.FirstOrDefault();
         }
