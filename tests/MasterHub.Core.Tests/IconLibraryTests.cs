@@ -2,6 +2,7 @@ using System;
 using System.IO;
 using System.Linq;
 using System.Text;
+using MasterHub.Core.Actions;
 using MasterHub.Core.Profiles.Packages;
 using MasterHub.Core.Rendering.Icons;
 using SkiaSharp;
@@ -137,6 +138,29 @@ public class IconLibraryTests
         var lib = new IconLibrary("good|a,b|<path d=\"M0 0h24\" />\nbad|x|<script>alert(1)</script>\nlink|x|<use href=\"http://x\" />\nBad Name|x|<path />");
 
         Assert.Equal(new[] { "good" }, lib.All.Select(e => e.Name));
+    }
+
+    [Fact]
+    public void CustomKeyRenderer_ResolvesBundledLucideIconReferences()
+    {
+        byte[] jpeg = ButtonImageRenderer.RenderCustomKeyJpeg(
+            DeckActionType.Hotkey, 1, null, "INTERACT", "#5B431F", "#FFF0D1",
+            "lucide:hand", subtitleColorHex: "#FFE8C6", imageFitMode: "Contain");
+
+        using SKBitmap bitmap = SKBitmap.Decode(jpeg)!;
+        Assert.NotNull(bitmap);
+        Assert.Equal(ButtonImageRenderer.ButtonWidth, bitmap.Width);
+        Assert.Equal(ButtonImageRenderer.ButtonHeight, bitmap.Height);
+
+        int brightPixelsAboveLabel = 0;
+        for (int y = 0; y < 82; y++)
+        for (int x = 0; x < bitmap.Width; x++)
+        {
+            SKColor pixel = bitmap.GetPixel(x, y);
+            if (pixel.Red > 210 && pixel.Green > 210 && pixel.Blue > 210) brightPixelsAboveLabel++;
+        }
+
+        Assert.True(brightPixelsAboveLabel > 10, "The Lucide icon reference was not rendered onto the key image.");
     }
 
     [Fact]
