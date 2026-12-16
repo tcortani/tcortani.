@@ -1,6 +1,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
+using System.Runtime.InteropServices;
 using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
@@ -34,6 +35,54 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 
 public partial class CanvasViewModel
 {
+    // Five Star Citizen faders use ten detents (0..10). The first hardware sample
+    // establishes a baseline; subsequent detent crossings emit one configured key.
+    private readonly int?[] _starCitizenFaderSteps = new int?[5];
+
+    [DllImport("user32.dll")]
+    private static extern IntPtr GetForegroundWindow();
+
+    [DllImport("user32.dll")]
+    private static extern uint GetWindowThreadProcessId(IntPtr hWnd, out uint processId);
+
+    private static bool IsStarCitizenForeground()
+    {
+        try
+        {
+            IntPtr window = GetForegroundWindow();
+            if (window == IntPtr.Zero) return false;
+            GetWindowThreadProcessId(window, out uint processId);
+            if (processId == 0) return false;
+            using var process = Process.GetProcessById((int)processId);
+            return string.Equals(process.ProcessName, "StarCitizen", StringComparison.OrdinalIgnoreCase);
+        }
+        catch { return false; }
+    }
+
+    private void HandleStarCitizenFader(SliderItemViewModel slider, int percent)
+    {
+        string[] parts = slider.TargetProcessName.Split('|');
+        if (parts.Length != 4 || !parts[0].Equals("SC", StringComparison.OrdinalIgnoreCase)) return;
+
+        int nextStep = Math.Clamp((int)Math.Round(Math.Clamp(percent, 0, 100) / 10.0), 0, 10);
+        if (!IsStarCitizenForeground())
+        {
+            _starCitizenFaderSteps[slider.Index] = nextStep;
+            return;
+        }
+
+        int? previous = _starCitizenFaderSteps[slider.Index];
+        _starCitizenFaderSteps[slider.Index] = nextStep;
+        if (previous == null || previous.Value == nextStep) return;
+
+        string hotkey = nextStep > previous.Value ? parts[2] : parts[3];
+        int count = Math.Abs(nextStep - previous.Value);
+        for (int i = 0; i < count; i++)
+        {
+            // Scan-code mode is required by games that read keyboard input directly.
+            _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 50);
+        }
+    }
 
     internal void OnSliderValueChanged(int sliderIndex, byte raw, int percent)
     {
@@ -75,7 +124,11 @@ public partial class CanvasViewModel
                     _audioService.SetMasterRecordingVolume(vol);
                     break;
                 case AudioTargetType.Process:
-                    if (!string.IsNullOrWhiteSpace(slider.TargetProcessName))
+                    if (slider.TargetProcessName.StartsWith("SC|", StringComparison.OrdinalIgnoreCase))
+                    {
+                        HandleStarCitizenFader(slider, percent);
+                    }
+                    else if (!string.IsNullOrWhiteSpace(slider.TargetProcessName))
                     {
                         _audioService.SetProcessVolume(slider.TargetProcessName, vol);
                     }
