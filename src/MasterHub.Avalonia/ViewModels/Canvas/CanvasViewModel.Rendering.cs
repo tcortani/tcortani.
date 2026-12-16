@@ -97,9 +97,10 @@ public partial class CanvasViewModel
         try
         {
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
+            string effectiveImagePath = !string.IsNullOrWhiteSpace(key.LiveImagePath) ? key.LiveImagePath : key.ImagePath;
             string effectiveMedia = (isStateActive && key.HasActiveImage)
                 ? key.ActiveImagePath
-                : key.ImagePath;
+                : effectiveImagePath;
 
             string effectiveFit = (isStateActive && key.HasActiveImage)
                 ? key.ActiveImageFitMode
