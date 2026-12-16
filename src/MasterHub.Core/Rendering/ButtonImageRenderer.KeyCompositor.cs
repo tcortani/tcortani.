@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.IO;
 using System.Linq;
 using MasterHub.Core.Actions;
+using MasterHub.Core.Rendering.Icons;
 using SkiaSharp;
 
 namespace MasterHub.Core.Rendering;
@@ -500,7 +501,25 @@ public static partial class ButtonImageRenderer
     /// </summary>
     private static SKBitmap? LoadKeyPicture(string? path, bool isMotionPicture, int renderW, int renderH, string fit, int scale, int offsetX, int offsetY)
     {
-        if (string.IsNullOrWhiteSpace(path) || !File.Exists(path)) return null;
+        if (string.IsNullOrWhiteSpace(path)) return null;
+
+        // Profile icon references (for example, "lucide:hand") are library identifiers, not file paths.
+        // Resolve them before the ordinary file-existence check so built-in profile icons are actually drawn.
+        if (path.StartsWith(IconRef.LucidePrefix, StringComparison.OrdinalIgnoreCase))
+        {
+            try
+            {
+                string iconName = path[IconRef.LucidePrefix.Length..].Trim();
+                return IconLibrary.Shared.Render(iconName, "#FFFFFF", Math.Max(renderW, renderH), paddingPercent: 12);
+            }
+            catch (Exception ex)
+            {
+                MasterHub.Core.Diagnostics.AppLog.Write($"Built-in key icon '{path}' could not be rendered: {ex.GetType().Name}");
+                return null;
+            }
+        }
+
+        if (!File.Exists(path)) return null;
         try
         {
             if (isMotionPicture) return MediaFrameExtractor.GetFirstFrameBitmap(path, fit, scale, offsetX, offsetY);
