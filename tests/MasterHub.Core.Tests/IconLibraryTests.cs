@@ -153,7 +153,7 @@ public class IconLibraryTests
         Assert.Equal(ButtonImageRenderer.ButtonHeight, bitmap.Height);
 
         int brightPixelsAboveLabel = 0;
-        for (int y = 0; y < 82; y++)
+        for (int y = 0; y < 50; y++)
         for (int x = 0; x < bitmap.Width; x++)
         {
             SKColor pixel = bitmap.GetPixel(x, y);
