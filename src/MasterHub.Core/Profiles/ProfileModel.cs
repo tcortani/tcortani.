@@ -350,6 +350,12 @@ public class ProfileModel
     /// </summary>
     public bool AutoMade { get; set; } = false;
     public string LedColorHex { get; set; } = "#000000";
+    /// <summary>Selected built-in or saved custom colour scheme. Older profiles default to their existing colours.</summary>
+    public string ColorSchemeId { get; set; } = "default";
+    /// <summary>Snapshot of the profile's original colours, captured before its first preset change.</summary>
+    public Dictionary<string, string>? OriginalColorMap { get; set; }
+    /// <summary>User-saved colour schemes, kept independently of the currently selected preset.</summary>
+    public List<ProfileColorSchemeModel> SavedColorSchemes { get; set; } = new();
     public int BaseBrightness { get; set; } = 0;
     /// <summary>Edge-light effect of the base for this profile (T-18); Static = the plain colour, as before.</summary>
     public Devices.LedEffect BaseLedMode { get; set; } = Devices.LedEffect.Static;
