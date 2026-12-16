@@ -1,0 +1,49 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="using:MasterHub.Avalonia.ViewModels.Pages"
+             xmlns:loc="using:MasterHub.Avalonia.Localization"
+             x:Class="MasterHub.Avalonia.Views.Pages.ProfileCreationWizardView"
+             x:DataType="vm:ProfilesPageViewModel"
+             IsVisible="{Binding IsCreationWizardOpen}">
+    <Grid Background="{StaticResource ScrimBrush}">
+        <Border Classes="glassCard" Background="{StaticResource PanelBgBrush}" Padding="22"
+                Width="560" MaxHeight="620" HorizontalAlignment="Center" VerticalAlignment="Center">
+            <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="14">
+                <Grid ColumnDefinitions="*,Auto">
+                    <StackPanel Spacing="3">
+                        <TextBlock Text="Create a profile" Classes="h2" />
+                        <TextBlock Text="Choose what this profile is for. You can change its buttons and images later." Classes="dim" TextWrapping="Wrap" />
+                    </StackPanel>
+                    <Button Grid.Column="1" Content="✕" Classes="actionBtn" Command="{Binding CancelCreationWizardCommand}" />
+                </Grid>
+
+                <StackPanel Grid.Row="1" Spacing="8">
+                    <TextBlock Text="1. What is this profile for?" FontWeight="SemiBold" />
+                    <RadioButton GroupName="ProfileKind" Content="Game — starts with a general game action bar" IsChecked="{Binding WizardProfileKind, Mode=TwoWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Game}" />
+                    <RadioButton GroupName="ProfileKind" Content="Desktop — starts with everyday computer controls" IsChecked="{Binding WizardProfileKind, Mode=TwoWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Desktop}" />
+                    <RadioButton GroupName="ProfileKind" Content="Family — starts blank so each person can build their own layout" IsChecked="{Binding WizardProfileKind, Mode=TwoWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Family}" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="2" Spacing="6">
+                    <TextBlock Text="2. Give it a name" FontWeight="SemiBold" />
+                    <TextBox Text="{Binding WizardProfileName, Mode=TwoWay}" PlaceholderText="For example: Star Citizen, Dad, Kids, Homework" />
+                </StackPanel>
+
+                <StackPanel Grid.Row="3" Spacing="6">
+                    <TextBlock Text="3. Optional: link it to an app" FontWeight="SemiBold" />
+                    <CheckBox IsChecked="{Binding WizardLinkApp, Mode=TwoWay}" Content="Choose an app after creating the profile (automatic switching)" />
+                    <TextBlock Text="You can skip this and activate the profile manually at any time." Classes="dim" TextWrapping="Wrap" />
+                </StackPanel>
+
+                <Border Grid.Row="4" Classes="statusBadgeCard" Padding="10">
+                    <TextBlock Text="Family note: separate profiles organize layouts; they do not create private Windows accounts. Use separate Windows sign-ins when family members need separate files and settings." FontSize="11" TextWrapping="Wrap" />
+                </Border>
+
+                <StackPanel Grid.Row="5" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                    <Button Content="Cancel" Classes="actionBtn" Command="{Binding CancelCreationWizardCommand}" />
+                    <Button Content="Create profile" Classes="accentBtn" Command="{Binding CreateFromWizardCommand}" />
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</UserControl>
