@@ -9,13 +9,13 @@
 
 [Setup]
 AppId={{6F0B1B7B-5E0C-4C57-9B52-7A4D3E2C9A11}
-AppName=MasterHub
+AppName=MasterControl
 AppVersion={#AppVersion}
 AppPublisher=Dreyark
 AppPublisherURL=https://github.com/Dreyark/MasterHub
 AppSupportURL=https://github.com/Dreyark/MasterHub/issues
-DefaultDirName={autopf}\MasterHub
-DefaultGroupName=MasterHub
+DefaultDirName={autopf}\MasterControl
+DefaultGroupName=MasterControl
 DisableProgramGroupPage=yes
 ; Installs for the current user only (no administrator prompt); the person can pick "all users" in the dialog.
 PrivilegesRequired=lowest
@@ -30,7 +30,7 @@ CloseApplications=yes
 RestartApplications=no
 UninstallDisplayIcon={app}\MasterHub.Avalonia.exe
 OutputDir=..\installer-out
-OutputBaseFilename=MasterHub-Setup-{#AppVersion}
+OutputBaseFilename=MasterControl-Setup-{#AppVersion}
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
@@ -44,11 +44,11 @@ Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\MasterHub"; Filename: "{app}\MasterHub.Avalonia.exe"
-Name: "{autodesktop}\MasterHub"; Filename: "{app}\MasterHub.Avalonia.exe"; Tasks: desktopicon
+Name: "{autoprograms}\MasterControl"; Filename: "{app}\MasterHub.Avalonia.exe"
+Name: "{autodesktop}\MasterControl"; Filename: "{app}\MasterHub.Avalonia.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterHub"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterControl"; Flags: nowait postinstall skipifsilent
 
 ; The Star Citizen profiles are installed into the current user profile. Uninstalling removes only program files; profiles and settings stay in %APPDATA%\MasterHub.
 
