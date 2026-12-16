@@ -61,7 +61,7 @@
             <StackPanel Spacing="8">
                 <TextBlock Text="Save a custom colour scheme" FontWeight="SemiBold" FontSize="12" />
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
-                    <TextBox Grid.Column="0" Text="{Binding NewSchemeName, Mode=TwoWay}" Watermark="Name this scheme" />
+                    <TextBox Grid.Column="0" Text="{Binding NewSchemeName, Mode=TwoWay}" PlaceholderText="Name this scheme" />
                     <Button Grid.Column="1" Content="Save" Classes="actionBtn"
                             Command="{Binding SaveCustomSchemeCommand}" Padding="14,7" />
                 </Grid>
