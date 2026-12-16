@@ -104,11 +104,16 @@ public static class HardwareWatchdog
             if (procPath.EndsWith("dotnet.exe", StringComparison.OrdinalIgnoreCase) ||
                 procPath.EndsWith("dotnet", StringComparison.OrdinalIgnoreCase))
             {
+                // Assembly.Location is empty for assemblies bundled into a single-file app.
+                // AppContext.BaseDirectory remains valid for both single-file and framework-dependent runs.
+                string assemblyDirectory = AppContext.BaseDirectory;
                 string dllPath = typeof(HardwareWatchdog).Assembly.Location;
-                string avaloniaDll = Path.Combine(Path.GetDirectoryName(dllPath) ?? "", "MasterHub.Avalonia.dll");
-                psi.Arguments = File.Exists(avaloniaDll)
-                    ? $"\"{avaloniaDll}\" --watchdog {currentPid}"
-                    : $"\"{dllPath}\" --watchdog {currentPid}";
+                if (string.IsNullOrWhiteSpace(dllPath))
+                    dllPath = Path.Combine(assemblyDirectory, "MasterHub.Core.dll");
+
+                string avaloniaDll = Path.Combine(assemblyDirectory, "MasterHub.Avalonia.dll");
+                string watchdogAssembly = File.Exists(avaloniaDll) ? avaloniaDll : dllPath;
+                psi.Arguments = $"\"{watchdogAssembly}\" --watchdog {currentPid}";
             }
             else
             {
