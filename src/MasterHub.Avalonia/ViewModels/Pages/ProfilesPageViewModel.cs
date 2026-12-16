@@ -1,6 +1,7 @@
 using System;
 using System.Collections.ObjectModel;
 using System.Linq;
+using Avalonia.Media;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MasterHub.Core.Apps;
@@ -29,8 +30,11 @@ public partial class ProfileItemViewModel : ObservableObject
     public ProfileModel Profile { get; }
     public string Id => Profile.Id;
     public string Name => Profile.Name;
-    /// <summary>Use a spacecraft emblem for the Star Citizen ship-controls profile card.</summary>
-    public bool IsShipControls => string.Equals(Id, "star-citizen-cockpit", StringComparison.OrdinalIgnoreCase);
+    /// <summary>Distinct profile-card emblem: spacecraft for Ship Controls, people for other profiles.</summary>
+    public StreamGeometry ProfileIcon => StreamGeometry.Parse(
+        string.Equals(Id, "star-citizen-cockpit", StringComparison.OrdinalIgnoreCase)
+            ? "M12 2.5 14.4 8l6.1 4.1v3.2l-6.8-1.8-1.2 7h-1l-1.2-7-6.8 1.8v-3.2L9.6 8 12 2.5z"
+            : "M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zM8 11c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zM8 13c-2.33 0-7 1.17-7 3.5V19h14v-2.5C15 14.17 10.33 13 8 13zM16 13c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z");
 
     [ObservableProperty]
     private bool _isActive;
