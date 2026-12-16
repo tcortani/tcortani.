@@ -53,6 +53,14 @@ public static class ProfileColorSchemeService
         return colors;
     }
 
+    public static void EnsureOriginalColorMap(ProfileModel profile)
+    {
+        if (profile == null) throw new ArgumentNullException(nameof(profile));
+        if (profile.OriginalColorMap == null &&
+            (string.IsNullOrWhiteSpace(profile.ColorSchemeId) || profile.ColorSchemeId.Equals("default", StringComparison.OrdinalIgnoreCase)))
+            profile.OriginalColorMap = CaptureColors(profile);
+    }
+
     public static void ApplyPreset(ProfileModel profile, string presetId)
     {
         if (profile == null) throw new ArgumentNullException(nameof(profile));
@@ -70,7 +78,7 @@ public static class ProfileColorSchemeService
             throw new ArgumentOutOfRangeException(nameof(presetId), presetId, "Unknown colour preset.");
 
         // Capture the existing profile look exactly once. Switching presets never overwrites this baseline.
-        profile.OriginalColorMap ??= CaptureColors(profile);
+        EnsureOriginalColorMap(profile);
         var colors = CaptureColors(profile);
         bool personal = profile.Id.Equals("personal-controls", StringComparison.OrdinalIgnoreCase) ||
                         profile.Name.Contains("Personal", StringComparison.OrdinalIgnoreCase);
