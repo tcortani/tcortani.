@@ -22,6 +22,8 @@ public class IconLibraryTests
         Assert.NotNull(Library.Find("house"));
         Assert.NotNull(Library.Find("mic"));
         Assert.NotNull(Library.Find("PLAY"));   // case does not matter
+        Assert.NotNull(Library.Find("plane-landing"));
+        Assert.NotNull(Library.Find("plane-takeoff"));
     }
 
     [Fact]
