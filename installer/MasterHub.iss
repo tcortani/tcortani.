@@ -46,8 +46,8 @@ Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 
 [Icons]
-Name: "{autoprograms}\MasterControl"; Filename: "{app}\MasterHub.Avalonia.exe"
-Name: "{autodesktop}\MasterControl"; Filename: "{app}\MasterHub.Avalonia.exe"; Tasks: desktopicon
+Name: "{autoprograms}\Master Control"; Filename: "{app}\MasterHub.Avalonia.exe"
+Name: "{autodesktop}\Master Control"; Filename: "{app}\MasterHub.Avalonia.exe"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start Master Control"; Flags: nowait postinstall skipifsilent
