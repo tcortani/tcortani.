@@ -14,7 +14,10 @@ public sealed class ProfileColorSchemeModel
 /// <summary>Built-in Star Citizen palettes and lossless custom colour snapshots.</summary>
 public static class ProfileColorSchemeService
 {
-    public sealed record PresetOption(string Id, string Name);
+    public sealed record PresetOption(string Id, string Name)
+    {
+        public override string ToString() => Name;
+    }
 
     public static IReadOnlyList<PresetOption> Presets { get; } = new[]
     {
