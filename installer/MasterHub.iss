@@ -14,7 +14,7 @@ AppVersion={#AppVersion}
 AppPublisher=Master Control
 AppPublisherURL=https://github.com/tcortani/MasterHub
 AppSupportURL=https://github.com/tcortani/MasterHub/issues
-DefaultDirName={autopf}\MasterControl
+DefaultDirName={autopf}\Master Control
 DefaultGroupName=Master Control
 DisableProgramGroupPage=yes
 ; Installs for the current user only (no administrator prompt); the person can pick "all users" in the dialog.
