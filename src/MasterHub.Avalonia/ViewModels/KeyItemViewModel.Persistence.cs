@@ -37,6 +37,7 @@ public partial class KeyItemViewModel
         _activeSubtitleColorHex = "";
         _imagePath = "";
         _activeImagePath = "";
+        _liveImagePath = null;
         _imageFitMode = "Cover";
         _imageScale = 100;
         _imageOffsetX = 0;
