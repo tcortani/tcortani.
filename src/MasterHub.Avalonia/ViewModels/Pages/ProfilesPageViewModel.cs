@@ -29,6 +29,8 @@ public partial class ProfileItemViewModel : ObservableObject
     public ProfileModel Profile { get; }
     public string Id => Profile.Id;
     public string Name => Profile.Name;
+    /// <summary>Use a spacecraft emblem for the Star Citizen ship-controls profile card.</summary>
+    public bool IsShipControls => string.Equals(Id, "star-citizen-cockpit", StringComparison.OrdinalIgnoreCase);
 
     [ObservableProperty]
     private bool _isActive;
