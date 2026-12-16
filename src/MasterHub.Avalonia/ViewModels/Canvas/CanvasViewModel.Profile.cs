@@ -26,6 +26,7 @@ using MasterHub.Core.Monitoring;
 using MasterHub.Core.Profiles;
 using MasterHub.Core.Razer;
 using MasterHub.Core.Rendering;
+using MasterHub.Core.StarCitizen;
 using MasterHub.Core.SystemControl;
 using MasterHub.Core.Wooting;
 using MasterHub.Core.Localization;
