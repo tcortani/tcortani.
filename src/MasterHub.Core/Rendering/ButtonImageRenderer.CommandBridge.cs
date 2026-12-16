@@ -21,8 +21,9 @@ public static partial class ButtonImageRenderer
         var c = surface.Canvas;
         c.Clear(BridgeBackground);
         // The hardware dial is a small circular LCD. Clip every HUD element to its round active area.
-        using var screenMask = new SKPath();
-        screenMask.AddCircle(DialWidth / 2f, DialHeight / 2f, Math.Min(DialWidth, DialHeight) / 2f - 2f);
+        var screenMaskBuilder = new SKPathBuilder();
+        screenMaskBuilder.AddCircle(DialWidth / 2f, DialHeight / 2f, Math.Min(DialWidth, DialHeight) / 2f - 2f);
+        using var screenMask = screenMaskBuilder.Detach();
         c.ClipPath(screenMask, SKClipOperation.Intersect, antialias: true);
         using var thin = new SKPaint { IsAntialias = true, Color = new SKColor(39, 66, 91), Style = SKPaintStyle.Stroke, StrokeWidth = 1 };
         using var accent = new SKPaint { IsAntialias = true, Color = BridgeAccent, Style = SKPaintStyle.Stroke, StrokeWidth = 4, StrokeCap = SKStrokeCap.Round };
