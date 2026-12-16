@@ -298,6 +298,7 @@ public partial class CanvasViewModel
         }
 
         UpdateMonitoringDemand();   // nowy widok decka = nowy zestaw wyświetlanych metryk
+        UpdateShipStateIcons(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable());
     }
 
     public void ApplyProfile(ProfileModel? profile, bool saveCurrent = true)
