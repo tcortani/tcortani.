@@ -2,7 +2,9 @@ name: CI
 
 on:
   push:
-    branches: [master]
+    branches:
+      - master
+      - feature/star-citizen-studio-overhaul
   pull_request:
 
 jobs:
