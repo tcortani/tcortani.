@@ -12,6 +12,7 @@ public static partial class ButtonImageRenderer
     private static readonly SKColor BridgeAccent = new(52, 190, 213);
     private static readonly SKColor BridgeGreen = new(65, 213, 160);
     private static readonly SKColor BridgeAmber = new(240, 174, 77);
+    private static readonly SKColor BridgeRed = new(255, 76, 91);
 
     /// <summary>Renders the real, read-only Star Citizen snapshot on the 240 px Command Bridge dial.</summary>
     public static byte[] RenderCommandBridgeDial(StarCitizenTelemetrySnapshot s, string mode)
@@ -25,9 +26,11 @@ public static partial class ButtonImageRenderer
         c.DrawCircle(120, 120, 115, thin);
         c.DrawCircle(120, 120, 108, thin);
         c.DrawArc(new SKRect(17, 17, 223, 223), 135, 270, false, accent);
+        DrawSystemRing(c, s);
         DrawText(c, "MASTERHUB / STAR CITIZEN", 120, 31, 10, BridgeText, bold: true);
         DrawText(c, (mode ?? "FLIGHT").ToUpperInvariant(), 120, 48, 9, BridgeMuted);
         c.DrawCircle(205, 31, 3.5f, liveDot);
+        DrawSystemLegend(c, s);
 
         bool live = s.Status == StarCitizenTelemetryStatus.Live;
         if (!live)
@@ -120,6 +123,38 @@ public static partial class ButtonImageRenderer
         DrawText(c, s.QuantumEtaSeconds.HasValue ? $"ETA  {s.QuantumEtaSeconds.Value:0}s" : "ETA  —", 120, 220, 8, BridgeMuted);
     }
 
+    private static void DrawSystemRing(SKCanvas c, StarCitizenTelemetrySnapshot s)
+    {
+        var bounds = new SKRect(9, 9, 231, 231);
+        using var track = new SKPaint { IsAntialias = true, Color = new SKColor(28, 47, 64), Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round };
+        using var shield = new SKPaint { IsAntialias = true, Color = LevelColor(s.ShieldLevel, s.ShieldsOnline), Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round };
+        using var engines = new SKPaint { IsAntialias = true, Color = StatusColor(s.EnginesOnline), Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round };
+        using var weapons = new SKPaint { IsAntialias = true, Color = StatusColor(s.WeaponsOnline), Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round };
+        c.DrawArc(bounds, 140, 40, false, track);
+        c.DrawArc(bounds, 260, 40, false, track);
+        c.DrawArc(bounds, 20, 40, false, track);
+        c.DrawArc(bounds, 140, 40, false, shield);
+        c.DrawArc(bounds, 260, 40, false, engines);
+        c.DrawArc(bounds, 20, 40, false, weapons);
+    }
+
+    private static void DrawSystemLegend(SKCanvas c, StarCitizenTelemetrySnapshot s)
+    {
+        DrawText(c, "SHD", 48, 65, 8, LevelColor(s.ShieldLevel, s.ShieldsOnline), bold: true);
+        DrawText(c, "ENG", 120, 65, 8, StatusColor(s.EnginesOnline), bold: true);
+        DrawText(c, "WPN", 192, 65, 8, StatusColor(s.WeaponsOnline), bold: true);
+    }
+
+    private static SKColor StatusColor(bool? online) => online == true ? BridgeAccent : online == false ? BridgeRed : BridgeAmber;
+
+    private static SKColor LevelColor(float? value, bool? online = null)
+    {
+        if (online == false) return BridgeRed;
+        if (!value.HasValue) return online == true ? BridgeAccent : BridgeAmber;
+        float fraction = value.Value > 1f ? value.Value / 100f : value.Value;
+        return fraction < 0.15f ? BridgeRed : fraction < 0.40f ? BridgeAmber : BridgeAccent;
+    }
+
     private static void DrawPair(SKCanvas c, string leftLabel, string leftValue, string rightLabel, string rightValue, float y)
     {
         DrawText(c, leftLabel, 70, y, 8, BridgeMuted);
@@ -132,7 +167,7 @@ public static partial class ButtonImageRenderer
     {
         DrawText(c, label, 42, y, 11, BridgeMuted, SKTextAlign.Left);
         DrawText(c, value == true ? "ONLINE" : value == false ? "OFFLINE" : "—", 198, y, 10,
-            value == true ? BridgeGreen : value == false ? BridgeAmber : BridgeMuted, SKTextAlign.Right, bold: true);
+            StatusColor(value), SKTextAlign.Right, bold: true);
     }
 
     private static void DrawGaugeRow(SKCanvas c, string label, string value, float? raw, float y)
@@ -141,7 +176,7 @@ public static partial class ButtonImageRenderer
         DrawText(c, value, 202, y, 11, BridgeText, SKTextAlign.Right, bold: true);
         float? fraction = raw.HasValue ? (raw.Value > 1f ? raw.Value / 100f : raw.Value) : null;
         using var bg = new SKPaint { IsAntialias = true, Color = new SKColor(36, 54, 72), Style = SKPaintStyle.Stroke, StrokeWidth = 5, StrokeCap = SKStrokeCap.Round };
-        using var fg = new SKPaint { IsAntialias = true, Color = fraction.HasValue && fraction.Value < 0.25f ? BridgeAmber : BridgeGreen, Style = SKPaintStyle.Stroke, StrokeWidth = 5, StrokeCap = SKStrokeCap.Round };
+        using var fg = new SKPaint { IsAntialias = true, Color = LevelColor(raw), Style = SKPaintStyle.Stroke, StrokeWidth = 5, StrokeCap = SKStrokeCap.Round };
         c.DrawLine(39, y + 10, 201, y + 10, bg);
         if (fraction.HasValue) c.DrawLine(39, y + 10, 39 + 162 * Math.Clamp(fraction.Value, 0f, 1f), y + 10, fg);
     }
