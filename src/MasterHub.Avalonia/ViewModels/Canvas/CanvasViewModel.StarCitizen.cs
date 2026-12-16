@@ -22,7 +22,36 @@ public partial class CanvasViewModel
 
     private void OnStarCitizenTelemetryUpdated(StarCitizenTelemetrySnapshot snapshot)
     {
-        Dispatcher.UIThread.Post(() => RenderCommandBridge(snapshot, force: false));
+        Dispatcher.UIThread.Post(() =>
+        {
+            UpdateShipStateIcons(snapshot);
+            RenderCommandBridge(snapshot, force: false);
+        });
+    }
+
+    // Only use explicit, live telemetry booleans. Unknown/offline values restore the profile artwork.
+    // This is a transient render override: it never changes the saved key assignment or the button layout.
+    private void UpdateShipStateIcons(StarCitizenTelemetrySnapshot snapshot)
+    {
+        bool shipProfile = string.Equals(_profileService.GetActiveProfile().Id, "star-citizen-cockpit", StringComparison.OrdinalIgnoreCase);
+        string? gearIcon = shipProfile && snapshot.Status == StarCitizenTelemetryStatus.Live
+            ? snapshot.GearDeployed switch { true => "lucide:plane-landing", false => "lucide:plane-takeoff", _ => null }
+            : null;
+        string? vtolIcon = shipProfile && snapshot.Status == StarCitizenTelemetryStatus.Live
+            ? snapshot.VtolDeployed switch { true => "lucide:plane-takeoff", false => "lucide:plane", _ => null }
+            : null;
+
+        SetTelemetryIcon(4, gearIcon);
+        SetTelemetryIcon(5, vtolIcon);
+    }
+
+    private void SetTelemetryIcon(int keyIndex, string? imagePath)
+    {
+        if (keyIndex < 0 || keyIndex >= Keys.Count) return;
+        var key = Keys[keyIndex];
+        if (string.Equals(key.TelemetryImagePath, imagePath, StringComparison.Ordinal)) return;
+        key.TelemetryImagePath = imagePath;
+        RenderKeyVisual(key, sendToHardware: true);
     }
 
     private void CycleCommandBridgeMode(int direction)

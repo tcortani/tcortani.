@@ -249,6 +249,21 @@ public partial class KeyItemViewModel
         }
     }
 
+    // Transient telemetry-driven image override. Never persisted into a profile.
+    private string? _telemetryImagePath;
+    public string? TelemetryImagePath
+    {
+        get => _telemetryImagePath;
+        set
+        {
+            if (SetField(ref _telemetryImagePath, value))
+            {
+                OnPropertyChanged(nameof(CurrentDisplayBitmap));
+                OnPropertyChanged(nameof(HasAnyImage));
+            }
+        }
+    }
+
     public string ImagePath
     {
         get => _imagePath;

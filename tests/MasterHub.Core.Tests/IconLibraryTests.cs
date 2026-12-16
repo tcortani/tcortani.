@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using MasterHub.Core.Actions;
 using MasterHub.Core.Profiles.Packages;
+using MasterHub.Core.Rendering;
 using MasterHub.Core.Rendering.Icons;
 using SkiaSharp;
 using Xunit;
@@ -21,6 +22,8 @@ public class IconLibraryTests
         Assert.NotNull(Library.Find("house"));
         Assert.NotNull(Library.Find("mic"));
         Assert.NotNull(Library.Find("PLAY"));   // case does not matter
+        Assert.NotNull(Library.Find("plane-landing"));
+        Assert.NotNull(Library.Find("plane-takeoff"));
     }
 
     [Fact]

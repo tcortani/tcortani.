@@ -298,6 +298,7 @@ public partial class CanvasViewModel
         }
 
         UpdateMonitoringDemand();   // nowy widok decka = nowy zestaw wyświetlanych metryk
+        UpdateShipStateIcons(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable());
     }
 
     public void ApplyProfile(ProfileModel? profile, bool saveCurrent = true)
@@ -332,7 +333,9 @@ public partial class CanvasViewModel
                 if (s.Index >= 0 && s.Index < Sliders.Count)
                 {
                     var targetSlider = Sliders[s.Index];
-                    targetSlider.SelectedTarget = s.DisplayTarget;
+                    // Restore the typed target and raw process payload. SelectedTarget only restores its display label;
+                    // using it alone discards the SC|...|increase|decrease fader mapping on every profile load.
+                    targetSlider.SetTarget(s.TargetType, s.TargetProcessName ?? "", s.DisplayTarget ?? "");
                     targetSlider.ColorHex = string.IsNullOrEmpty(s.ColorHex) ? "#38BDF8" : s.ColorHex;
                     targetSlider.Brightness = (byte)Math.Clamp(s.Brightness, 0, 100);
                 }
