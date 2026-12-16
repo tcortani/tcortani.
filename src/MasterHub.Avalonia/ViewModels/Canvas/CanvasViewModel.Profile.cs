@@ -304,6 +304,7 @@ public partial class CanvasViewModel
     {
         if (profile == null) return;
 
+        ProfileColorSchemeService.EnsureOriginalColorMap(profile);
         ClearEditHistory(); // undo does not cross a profile switch
         _lightsOverride = false; // lights set from the CLI last until the profile changes
 
