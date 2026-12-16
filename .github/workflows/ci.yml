@@ -6,6 +6,10 @@ on:
       - master
       - feature/star-citizen-studio-overhaul
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
 
 jobs:
   build-test:
