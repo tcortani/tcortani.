@@ -19,9 +19,11 @@
 
                 <StackPanel Grid.Row="1" Spacing="8">
                     <TextBlock Text="1. What is this profile for?" FontWeight="SemiBold" />
-                    <RadioButton GroupName="ProfileKind" Content="Game — starts with a general game action bar" IsChecked="{Binding WizardProfileKind, Mode=TwoWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Game}" />
-                    <RadioButton GroupName="ProfileKind" Content="Desktop — starts with everyday computer controls" IsChecked="{Binding WizardProfileKind, Mode=TwoWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Desktop}" />
-                    <RadioButton GroupName="ProfileKind" Content="Family — starts blank so each person can build their own layout" IsChecked="{Binding WizardProfileKind, Mode=TwoWay, Converter={x:Static ObjectConverters.Equal}, ConverterParameter=Family}" />
+                    <ComboBox SelectedIndex="{Binding WizardProfileKindIndex, Mode=TwoWay}">
+                        <ComboBoxItem Content="Game — general game action bar" />
+                        <ComboBoxItem Content="Desktop — everyday computer controls" />
+                        <ComboBoxItem Content="Family — blank layout for a household member" />
+                    </ComboBox>
                 </StackPanel>
 
                 <StackPanel Grid.Row="2" Spacing="6">
