@@ -77,6 +77,7 @@ public partial class ProfilesPageViewModel : ObservableObject
     private readonly ISmartProfileService? _smart;
     private readonly MasterHub.Core.Profiles.Auto.IAutoProfileService? _auto;
     private readonly MasterHub.Core.Profiles.Packages.ProfilePackageService? _packages;
+    private readonly MasterHub.Core.Profiles.Templates.IProfileTemplateService? _templateService;
 
     public ObservableCollection<ProfileItemViewModel> Profiles { get; } = new();
 
@@ -115,6 +116,7 @@ public partial class ProfilesPageViewModel : ObservableObject
         _confirmDialog = confirmDialog ?? new AutoConfirmDialogService();
         _smart = smartProfiles;
         _packages = packages;
+        _templateService = templates;
         Picker = new AppPickerViewModel(installedApps, iconExtractor);
         Picker.Picked += LinkApp;
 
