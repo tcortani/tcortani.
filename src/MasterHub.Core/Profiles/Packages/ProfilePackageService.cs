@@ -272,7 +272,12 @@ public sealed partial class ProfilePackageService
 
     // ── helpers ─────────────────────────────────────────────────────────────────────────────
 
-    private static readonly JsonSerializerOptions JsonOptions = new() { WriteIndented = true, PropertyNameCaseInsensitive = true };
+    private static readonly JsonSerializerOptions JsonOptions = new()
+    {
+        WriteIndented = true,
+        PropertyNameCaseInsensitive = true,
+        Converters = { new System.Text.Json.Serialization.JsonStringEnumConverter() }
+    };
 
     /// <summary>Reads an entry but never more than <paramref name="limit"/> bytes, and counts the real size (the header may lie).</summary>
     private static byte[] ReadLimited(ZipArchiveEntry entry, long limit, ref long unpackedTotal)
