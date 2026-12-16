@@ -2,6 +2,7 @@ using System;
 using System.Diagnostics;
 using System.ComponentModel;
 using Avalonia.Threading;
+using MasterHub.Core.Models;
 using MasterHub.Core.Rendering;
 using MasterHub.Core.StarCitizen;
 
@@ -22,7 +23,26 @@ public partial class CanvasViewModel
 
     private void OnStarCitizenTelemetryUpdated(StarCitizenTelemetrySnapshot snapshot)
     {
-        Dispatcher.UIThread.Post(() => RenderCommandBridge(snapshot, force: false));
+        Dispatcher.UIThread.Post(() =>
+        {
+            ApplyStarCitizenLiveKeyIcons(snapshot);
+            RenderCommandBridge(snapshot, force: false);
+        });
+    }
+
+    private void ApplyStarCitizenLiveKeyIcons(StarCitizenTelemetrySnapshot snapshot)
+    {
+        foreach (var key in Keys)
+        {
+            string? icon = key.StateMode == KeyStateMode.LiveFeedback &&
+                key.ImagePath.StartsWith("lucide:", StringComparison.OrdinalIgnoreCase)
+                    ? StarCitizenKeyIconResolver.Resolve(key.CustomSubtitle, snapshot)
+                    : null;
+
+            if (string.Equals(key.LiveImagePath, icon, StringComparison.Ordinal)) continue;
+            key.LiveImagePath = icon;
+            RenderKeyVisual(key, sendToHardware: true);
+        }
     }
 
     private void CycleCommandBridgeMode(int direction)
