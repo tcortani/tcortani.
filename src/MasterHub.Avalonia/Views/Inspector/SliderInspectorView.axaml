@@ -30,7 +30,10 @@
 
         <!-- Edytowalne pary klawiszy dla pięciu profili Star Citizen -->
         <StackPanel Spacing="6" IsVisible="{Binding IsStarCitizenFader}">
-            <TextBlock Text="STAR CITIZEN · {Binding StarCitizenControlName}" Classes="caption" />
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="STAR CITIZEN" Classes="caption" />
+                <TextBlock Text="{Binding StarCitizenControlName}" Classes="caption" FontWeight="Bold" />
+            </StackPanel>
             <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
                 <StackPanel Grid.Column="0" Spacing="3">
                     <TextBlock Text="Increase" Classes="caption" />
