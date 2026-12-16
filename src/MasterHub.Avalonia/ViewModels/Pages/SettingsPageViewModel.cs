@@ -6,6 +6,7 @@ using Avalonia.Threading;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using MasterHub.Avalonia.Services;
+using MasterHub.Avalonia.ViewModels;
 using MasterHub.Avalonia.ViewModels.Canvas;
 using MasterHub.Core.Integrations.Discord;
 using MasterHub.Core.Integrations.HomeAssistant;
@@ -35,6 +36,7 @@ public partial class SettingsPageViewModel : ObservableObject, IDisposable
     private readonly IStartupService _startupService;
 
     public CanvasViewModel Canvas => _canvas;
+    public ColorStudioViewModel ColorStudio { get; }
 
     public IReadOnlyList<MasterHub.Core.Localization.LanguageOption> AvailableLanguages => LocalizationService.Instance.SupportedLanguages;
 
@@ -801,6 +803,7 @@ public partial class SettingsPageViewModel : ObservableObject, IDisposable
         _voicemodService = voicemodService ?? throw new ArgumentNullException(nameof(voicemodService));
         _homeAssistantService = homeAssistantService ?? throw new ArgumentNullException(nameof(homeAssistantService));
         _profileService = profileService ?? throw new ArgumentNullException(nameof(profileService));
+        ColorStudio = new ColorStudioViewModel(_canvas, _profileService);
         _systemControl = systemControl ?? throw new ArgumentNullException(nameof(systemControl));
         _startupService = startupService ?? throw new ArgumentNullException(nameof(startupService));
         Backups = new BackupsCardViewModel(profileService, confirmDialog);
@@ -1998,6 +2001,7 @@ public partial class SettingsPageViewModel : ObservableObject, IDisposable
 
     public void Dispose()
     {
+        ColorStudio.Dispose();
         _discordService.ConnectionStateChanged -= OnDiscordStateChanged;
         _discordService.VoiceStateChanged -= OnDiscordVoiceChanged;
         _obsService.ConnectionStateChanged -= OnObsStateChanged;
