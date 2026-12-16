@@ -19,7 +19,7 @@
     <ProjectReference Include="..\MasterHub.Cli\MasterHub.Cli.csproj" ReferenceOutputAssembly="false" />
   </ItemGroup>
 
-  <Target Name="CopyCliNextToTheApp" AfterTargets="Build">
+  <Target Name="CopyCliNextToTheApp" AfterTargets="Build" Condition="'$(PublishSingleFile)' != 'true'">
     <PropertyGroup>
       <CliOut>$(MSBuildThisFileDirectory)..\MasterHub.Cli\bin\$(Configuration)\$(TargetFramework)\</CliOut>
     </PropertyGroup>
