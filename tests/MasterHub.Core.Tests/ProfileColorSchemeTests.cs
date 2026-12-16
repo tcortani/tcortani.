@@ -62,4 +62,22 @@ public class ProfileColorSchemeTests
         Assert.Equal("unchanged", profile.Pages[0].Keys[0].ActionParameter);
         Assert.Equal("custom:My colours", profile.ColorSchemeId);
     }
+    [Fact]
+    public void DefaultPreset_RestoresThePaletteCapturedWhenTheProfileLoads()
+    {
+        var profile = ProfileModel.CreateEmpty("Star Citizen - Ship Controls");
+        profile.Id = "star-citizen-cockpit";
+        profile.LedColorHex = "#28A9D6";
+        profile.Pages[0].Keys[0].BackgroundColorHex = "#142B43";
+
+        ProfileColorSchemeService.EnsureOriginalColorMap(profile);
+        profile.LedColorHex = "#FF00FF";
+        profile.Pages[0].Keys[0].BackgroundColorHex = "#FFFFFF";
+
+        ProfileColorSchemeService.ApplyPreset(profile, "default");
+
+        Assert.Equal("#28A9D6", profile.LedColorHex);
+        Assert.Equal("#142B43", profile.Pages[0].Keys[0].BackgroundColorHex);
+    }
+
 }
