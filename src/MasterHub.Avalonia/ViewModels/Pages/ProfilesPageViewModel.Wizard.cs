@@ -10,14 +10,14 @@ public partial class ProfilesPageViewModel
 {
     [ObservableProperty] private bool _isCreationWizardOpen;
     [ObservableProperty] private string _wizardProfileName = "";
-    [ObservableProperty] private string _wizardProfileKind = "Game";
+    [ObservableProperty] private int _wizardProfileKindIndex;
     [ObservableProperty] private bool _wizardLinkApp;
 
     [RelayCommand]
     private void OpenCreationWizard()
     {
         WizardProfileName = "";
-        WizardProfileKind = "Game";
+        WizardProfileKindIndex = 0;
         WizardLinkApp = false;
         IsCreationWizardOpen = true;
     }
@@ -28,7 +28,7 @@ public partial class ProfilesPageViewModel
     [RelayCommand]
     private void CreateFromWizard()
     {
-        string kind = WizardProfileKind;
+        string kind = WizardProfileKindIndex switch { 1 => "Desktop", 2 => "Family", _ => "Game" };
         string name = string.IsNullOrWhiteSpace(WizardProfileName)
             ? kind switch
             {
