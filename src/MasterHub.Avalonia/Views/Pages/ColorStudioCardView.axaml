@@ -21,8 +21,7 @@
                                IsVisible="{Binding IsStarCitizenProfile}" />
                     <Grid ColumnDefinitions="*,Auto" IsVisible="{Binding IsStarCitizenProfile}" ColumnSpacing="8">
                         <ComboBox Grid.Column="0" ItemsSource="{Binding Presets}"
-                                  SelectedValue="{Binding SelectedPresetId, Mode=TwoWay}"
-                                  SelectedValueBinding="{Binding Id}" />
+                                  SelectedItem="{Binding SelectedPresetOption, Mode=TwoWay}" />
                         <Button Grid.Column="1" Classes="accentBtn" Content="Apply preset"
                                 Command="{Binding ApplyPresetCommand}" Padding="12,7" />
                     </Grid>
@@ -58,7 +57,7 @@
                 </StackPanel>
             </Border>
 
-            <Divider />
+            <Border Height="1" Background="{StaticResource BorderSubtleBrush}" />
             <StackPanel Spacing="8">
                 <TextBlock Text="Save a custom colour scheme" FontWeight="SemiBold" FontSize="12" />
                 <Grid ColumnDefinitions="*,Auto" ColumnSpacing="8">
@@ -72,7 +71,7 @@
                               PlaceholderText="Saved schemes" />
                     <Button Grid.Column="1" Content="Apply saved" Classes="actionBtn"
                             Command="{Binding ApplySavedSchemeCommand}" Padding="14,7"
-                            IsEnabled="{Binding SelectedSavedSchemeName}" />
+                            IsEnabled="{Binding HasSavedSchemes}" />
                 </Grid>
                 <TextBlock Text="{Binding StatusMessage}" Classes="caption" TextWrapping="Wrap" />
             </StackPanel>
