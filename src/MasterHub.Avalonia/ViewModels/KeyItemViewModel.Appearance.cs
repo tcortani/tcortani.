@@ -249,6 +249,14 @@ public partial class KeyItemViewModel
         }
     }
 
+    /// <summary>Transient telemetry-driven icon override. Never serialized into the profile.</summary>
+    private string? _liveImagePath;
+    public string? LiveImagePath
+    {
+        get => _liveImagePath;
+        set => SetField(ref _liveImagePath, value);
+    }
+
     public string ImagePath
     {
         get => _imagePath;
