@@ -38,8 +38,10 @@ Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
 [Files]
 Source: "{#SourceDir}\MasterHub.Avalonia.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\masterhub-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
-Source: "{#SourceDir}\profiles\star-citizen-cockpit.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: ignoreversion uninsneveruninstall
-Source: "{#SourceDir}\profiles\personal-controls.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: ignoreversion uninsneveruninstall
+; Seed the built-in defaults only when the profile does not exist. Never overwrite a user's edited profile on update.
+; The clean-install workflow archives the old %APPDATA%\MasterHub folder first, so a clean install still gets fresh defaults.
+Source: "{#SourceDir}\profiles\star-citizen-cockpit.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "{#SourceDir}\profiles\personal-controls.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 
@@ -50,7 +52,8 @@ Name: "{autodesktop}\MasterControl"; Filename: "{app}\MasterHub.Avalonia.exe"; T
 [Run]
 Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterControl"; Flags: nowait postinstall skipifsilent
 
-; The Star Citizen profiles are installed into the current user profile. Uninstalling removes only program files; profiles and settings stay in %APPDATA%\MasterHub.
+; The installer updates program files but preserves %APPDATA%\MasterHub profiles and settings.
+; Uninstalling removes only program files; profiles and settings stay in %APPDATA%\MasterHub.
 
 [Code]
 procedure BackupOneProfile(const FileName: String);
