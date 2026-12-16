@@ -54,6 +54,9 @@
                 </StackPanel>
             </Border>
 
+            <!-- Profile-aware RGB Color Studio -->
+            <pages:ColorStudioCardView DataContext="{Binding ColorStudio}" />
+
             <!-- Karta 2: Zasilanie i Uśpienie -->
             <Border Classes="glassCard" Padding="18">
                 <StackPanel Spacing="12">
