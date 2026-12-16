@@ -1,6 +1,7 @@
 using System;
 using Avalonia;
 using Avalonia.Controls;
+using Avalonia.Controls.Shapes;
 using Avalonia.Input;
 using Avalonia.Layout;
 using Avalonia.Media;
@@ -21,6 +22,7 @@ public sealed class RotaryColorDialView : UserControl
     private readonly Border _needle;
     private readonly TextBlock _valueText;
     private readonly TextBlock _label;
+    private bool _isDragging;
 
     public int Value { get => GetValue(ValueProperty); set => SetValue(ValueProperty, Math.Clamp(value, 0, 255)); }
     public string ChannelLabel { get => GetValue(ChannelLabelProperty); set => SetValue(ChannelLabelProperty, value); }
@@ -116,6 +118,7 @@ public sealed class RotaryColorDialView : UserControl
 
     private void OnPointerPressed(object? sender, PointerPressedEventArgs e)
     {
+        _isDragging = true;
         e.Pointer.Capture(_face);
         SetValueFromPointer(e.GetPosition(_face));
         e.Handled = true;
@@ -123,14 +126,15 @@ public sealed class RotaryColorDialView : UserControl
 
     private void OnPointerMoved(object? sender, PointerEventArgs e)
     {
-        if (e.Pointer.Captured != _face) return;
+        if (!_isDragging) return;
         SetValueFromPointer(e.GetPosition(_face));
         e.Handled = true;
     }
 
     private void OnPointerReleased(object? sender, PointerReleasedEventArgs e)
     {
-        if (e.Pointer.Captured == _face) e.Pointer.Capture(null);
+        _isDragging = false;
+        e.Pointer.Capture(null);
         e.Handled = true;
     }
 
