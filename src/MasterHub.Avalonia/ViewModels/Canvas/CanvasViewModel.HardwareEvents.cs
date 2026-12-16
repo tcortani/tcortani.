@@ -129,6 +129,12 @@ public partial class CanvasViewModel
 
     private void OnSliderTargetChanged(SliderItemViewModel slider, string target)
     {
+        // Profile changes reset the detent baseline so switching back to the cockpit
+        // never replays movements made while another profile was active.
+        if (slider.Index >= 0 && slider.Index < _starCitizenFaderSteps.Length)
+        {
+            _starCitizenFaderSteps[slider.Index] = null;
+        }
         ScheduleAutoSave();
     }
 
