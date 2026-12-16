@@ -408,10 +408,10 @@ public partial class CanvasViewModel
                 }
             }
 
-            if (key.HasActiveImage || !string.IsNullOrWhiteSpace(key.ActiveCustomTitle) || !string.IsNullOrWhiteSpace(key.ActiveBackgroundColorHex) || key.IsActiveToggleState)
-            {
-                RenderKeyVisual(key, sendToHardware: true);
-            }
+            // The Key Deck can replace a software image with its onboard pressed/released
+            // appearance when a physical key event occurs. Always redraw the assigned key
+            // after updating IsPressed so ordinary custom-image keys are restored too.
+            RenderKeyVisual(key, sendToHardware: true);
 
             OnHoldConfirmKey(key, isPressed);   // T-03: bar on a power key while it is held
             if (HandleMutePress(key, isPressed)) return;   // T-17 f: push-to-talk / push-to-mute
