@@ -9,7 +9,7 @@
         xmlns:controls="using:MasterHub.Avalonia.Views.Controls"
         x:Class="MasterHub.Avalonia.MainWindow"
         x:DataType="vm:MainViewModel"
-        Title="Cooler Master MasterHub"
+        Title="MasterControl"
         Width="1440" Height="900"
         MinWidth="1180" MinHeight="740"
         WindowStartupLocation="CenterScreen"
