@@ -38,12 +38,12 @@
                 <StackPanel Grid.Column="0" Spacing="3">
                     <TextBlock Text="Increase" Classes="caption" />
                     <TextBox Text="{Binding StarCitizenIncreaseHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Watermark="F6" />
+                             PlaceholderText="F6" />
                 </StackPanel>
                 <StackPanel Grid.Column="1" Spacing="3">
                     <TextBlock Text="Decrease" Classes="caption" />
                     <TextBox Text="{Binding StarCitizenDecreaseHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
-                             Watermark="Alt+F6" />
+                             PlaceholderText="Alt+F6" />
                 </StackPanel>
             </Grid>
         </StackPanel>
