@@ -64,9 +64,9 @@ public partial class CanvasViewModel
 
             var key = Keys[keyIndex];
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
-            string effectiveMedia = (isStateActive && key.HasActiveImage)
-                ? key.ActiveImagePath
-                : key.ImagePath;
+            string effectiveMedia = !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                ? key.TelemetryImagePath
+                : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath;
 
             if (!MediaValidationService.IsAnimatedOrVideo(effectiveMedia)) return;
 
@@ -145,12 +145,12 @@ public partial class CanvasViewModel
                     effectiveSubtitle,
                     key.RenderBackgroundHex,
                     key.RenderTextColorHex,
-                    key.ImagePath,
+                    !string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.TelemetryImagePath : key.ImagePath,
                     key.FontFamily,
                     key.FontSize,
                     key.IsPressed,
-                    key.ActiveImagePath,
-                    key.IsActiveToggleState,
+                    string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.ActiveImagePath : "",
+                    string.IsNullOrWhiteSpace(key.TelemetryImagePath) && key.IsActiveToggleState,
                     key.RenderSubtitleColorHex,
                     key.IsBold,
                     key.IsItalic,
