@@ -4,6 +4,7 @@ using System.Linq;
 using System.Text;
 using MasterHub.Core.Actions;
 using MasterHub.Core.Profiles.Packages;
+using MasterHub.Core.Rendering;
 using MasterHub.Core.Rendering.Icons;
 using SkiaSharp;
 using Xunit;
