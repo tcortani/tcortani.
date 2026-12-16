@@ -9,13 +9,13 @@
 
 [Setup]
 AppId={{6F0B1B7B-5E0C-4C57-9B52-7A4D3E2C9A11}
-AppName=MasterControl
+AppName=Master Control
 AppVersion={#AppVersion}
-AppPublisher=Dreyark
-AppPublisherURL=https://github.com/Dreyark/MasterHub
-AppSupportURL=https://github.com/Dreyark/MasterHub/issues
+AppPublisher=Master Control
+AppPublisherURL=https://github.com/tcortani/MasterHub
+AppSupportURL=https://github.com/tcortani/MasterHub/issues
 DefaultDirName={autopf}\MasterControl
-DefaultGroupName=MasterControl
+DefaultGroupName=Master Control
 DisableProgramGroupPage=yes
 ; Installs for the current user only (no administrator prompt); the person can pick "all users" in the dialog.
 PrivilegesRequired=lowest
@@ -30,7 +30,7 @@ CloseApplications=yes
 RestartApplications=no
 UninstallDisplayIcon={app}\MasterHub.Avalonia.exe
 OutputDir=..\installer-out
-OutputBaseFilename=MasterControl-Setup-{#AppVersion}
+OutputBaseFilename=Master-Control-Setup-{#AppVersion}
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
@@ -50,7 +50,7 @@ Name: "{autoprograms}\MasterControl"; Filename: "{app}\MasterHub.Avalonia.exe"
 Name: "{autodesktop}\MasterControl"; Filename: "{app}\MasterHub.Avalonia.exe"; Tasks: desktopicon
 
 [Run]
-Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start MasterControl"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\MasterHub.Avalonia.exe"; Description: "Start Master Control"; Flags: nowait postinstall skipifsilent
 
 ; The installer updates program files but preserves %APPDATA%\MasterHub profiles and settings.
 ; Uninstalling removes only program files; profiles and settings stay in %APPDATA%\MasterHub.
