@@ -10,6 +10,11 @@ $profileLoadSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/
 $coordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenProfileCoordinator.cs") -Raw
 $roleCoordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenRoleSelectionCoordinator.cs") -Raw
 $appSettingsSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/AppSettingsModel.cs") -Raw
+$starCitizenViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.StarCitizen.cs") -Raw
+$slidersViewSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Canvas/SlidersModuleView.axaml") -Raw
+$keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
+$smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
+$installerProfileSource = Get-Content (Join-Path $root "INSTALL-PROFILES.ps1") -Raw
 $defaultSettings = Get-Content (Join-Path $root "settings.default.json") -Raw | ConvertFrom-Json
 if ($defaultSettings.ActiveProfileId -ne "windows-controls" -or
     $defaultSettings.AppSettings.HomeProfileId -ne "star-citizen-cockpit" -or
@@ -18,11 +23,6 @@ if ($defaultSettings.ActiveProfileId -ne "windows-controls" -or
     $smartProfileViewModelSource -notmatch "DesktopFallbackProfileId") {
     throw "Home, desktop fallback, and active profile IDs must be distinct and persisted."
 }
-$starCitizenViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.StarCitizen.cs") -Raw
-$slidersViewSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Canvas/SlidersModuleView.axaml") -Raw
-$keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
-$smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
-$installerProfileSource = Get-Content (Join-Path $root "INSTALL-PROFILES.ps1") -Raw
 if (-not $installerProfileSource.Contains("MasterControlArtworkColorizer") -or
     -not $installerProfileSource.Contains('Recolor($image.FullName, 0, 168, 255)') -or
     -not $installerProfileSource.Contains('Recolor($image.FullName, 255, 170, 0)') -or
