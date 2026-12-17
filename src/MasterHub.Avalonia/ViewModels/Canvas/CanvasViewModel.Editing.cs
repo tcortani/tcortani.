@@ -202,11 +202,13 @@ public partial class CanvasViewModel
     {
         SaveCurrentStateToActiveProfile(); // flush the rest of the Studio's state first
         var profile = _profileService.GetActiveProfile();
+        string before = JsonSerializer.Serialize(profile);
         EnsurePagesInitialized(profile);
         profile.Folders ??= new List<KeyFolderModel>();
 
         StoreViewKeys(profile, models);
         _profileService.SaveProfile(profile);
+        RecordProfileChange(profile.Id, before, JsonSerializer.Serialize(profile));
         LoadCurrentViewKeys(profile);
         NotifyEditState();
     }
