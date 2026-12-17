@@ -10,6 +10,14 @@ $profileLoadSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/
 $coordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenProfileCoordinator.cs") -Raw
 $roleCoordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenRoleSelectionCoordinator.cs") -Raw
 $appSettingsSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/AppSettingsModel.cs") -Raw
+$defaultSettings = Get-Content (Join-Path $root "settings.default.json") -Raw | ConvertFrom-Json
+if ($defaultSettings.ActiveProfileId -ne "windows-controls" -or
+    $defaultSettings.AppSettings.HomeProfileId -ne "star-citizen-cockpit" -or
+    $defaultSettings.AppSettings.DesktopFallbackProfileId -ne "windows-controls" -or
+    $appSettingsSource -notmatch "HomeProfileId" -or $appSettingsSource -notmatch "DesktopFallbackProfileId" -or
+    $smartProfileViewModelSource -notmatch "DesktopFallbackProfileId") {
+    throw "Home, desktop fallback, and active profile IDs must be distinct and persisted."
+}
 $starCitizenViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.StarCitizen.cs") -Raw
 $slidersViewSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Canvas/SlidersModuleView.axaml") -Raw
 $keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
