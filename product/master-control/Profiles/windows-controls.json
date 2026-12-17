@@ -2,7 +2,7 @@
   "SchemaVersion": 1,
   "Id": "windows-controls",
   "Name": "Windows Controls",
-  "IsDefault": true,
+  "IsDefault": false,
   "AutoMade": false,
   "LedColorHex": "#28A9D6",
   "BaseBrightness": 65,
