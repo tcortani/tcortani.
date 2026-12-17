@@ -380,7 +380,7 @@ public partial class CanvasViewModel
         if (!IsDialConnected) return;
         try
         {
-            var jpeg = ButtonImageRenderer.RenderProfileSelectorDial(profile.Name, profile.Id, index, total);
+            var jpeg = ButtonImageRenderer.RenderProfileSelectorDial(profile.Name, profile.Id, index, total, profile.LedColorHex);
             _ = _deviceService.SetDialImageAsync(jpeg);
         }
         catch (Exception ex)
@@ -438,7 +438,8 @@ public partial class CanvasViewModel
                 snapshot,
                 _commandBridgeModes[_commandBridgeModeIndex],
                 RoleSelection.ActiveJob?.Name,
-                RoleSelection.ActiveStation?.Name);
+                RoleSelection.ActiveStation?.Name,
+                _profileService.GetActiveProfile().LedColorHex);
             _ = _deviceService.SetDialImageAsync(jpeg);
         }
         catch (Exception ex)
