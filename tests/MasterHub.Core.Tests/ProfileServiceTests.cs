@@ -137,6 +137,8 @@ public sealed class ProfileServiceTests : IDisposable
         svc.SaveProfile(windows);
         svc.SetDefaultProfile(ship.Id);
         svc.SetActiveProfile(ship.Id);
+        svc.SetActiveProfile(personal.Id, persist: false);
+        Assert.Equal(personal.Id, svc.GetActiveProfile().Id);
 
         var reopened = Create();
 
