@@ -9,9 +9,8 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 
 /// <summary>
 /// Key editing ergonomics (T-06): copy / cut / paste / clear, drag to move or swap, "paste look" and undo / redo.
-/// Every edit is a change of the saved keys of the current view (page or folder), recorded as a snapshot first, so undo
-/// is exact. The history is per view and per profile (it is cleared when either changes). The operations run one after
-/// another on the UI thread, so rapid repeated pastes cannot lose each other.
+/// Undo/redo records complete profile snapshots, so key, page, folder, fader, knob, dial and lighting edits share
+/// one ordered history. History is isolated per profile and cleared when the active profile changes.
 /// </summary>
 public partial class CanvasViewModel
 {
@@ -176,8 +175,6 @@ public partial class CanvasViewModel
         NotifyEditState();
     }
 
-    private string Snapshot() => JsonSerializer.Serialize(BuildKeyAssignments());
-
     private void Edit(Action<List<KeyAssignmentModel>> mutate, int? selectIndex = null)
     {
         EnsureHistoryView();
@@ -189,12 +186,6 @@ public partial class CanvasViewModel
 
         ApplyKeyModels(models);
         if (selectIndex is int i && i >= 0 && i < Keys.Count) SelectKey(Keys[i]);
-    }
-
-    private void Restore(string snapshot)
-    {
-        var models = JsonSerializer.Deserialize<List<KeyAssignmentModel>>(snapshot);
-        if (models != null) ApplyKeyModels(models);
     }
 
     /// <summary>Writes keys into the current view of the active profile and reloads the keys from it.</summary>
