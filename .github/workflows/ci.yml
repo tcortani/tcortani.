@@ -5,8 +5,10 @@ on:
     branches:
       - master
       - feature/star-citizen-studio-overhaul
-      - v2/unified-product-foundation
   pull_request:
+    branches:
+      - master
+      - feature/star-citizen-studio-overhaul
   workflow_dispatch:
 
 permissions:
