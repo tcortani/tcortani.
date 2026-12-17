@@ -95,8 +95,101 @@ try {
     Expand-Archive -LiteralPath $artworkArchive -DestinationPath $extractRoot -Force
     $artworkRoot = Join-Path $extractRoot "Master-Control-Artwork"
     if (-not (Test-Path $artworkRoot)) { throw "Artwork archive does not contain Master-Control-Artwork/." }
-    $assetCount = @(Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse).Count
-    if ($assetCount -ne 30) { throw "Expected 30 Star Citizen artwork images in archive; found $assetCount." }
+    $assetImages = @(Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse)
+    if ($assetImages.Count -ne 30) { throw "Expected 30 Star Citizen artwork images in archive; found $($assetImages.Count)." }
+    $checksumManifest = Join-Path $artworkRoot "SHA256SUMS.txt"
+    if (-not (Test-Path $checksumManifest)) { throw "Artwork archive is missing SHA256SUMS.txt." }
+    $expectedHashes = @{}
+    foreach ($line in Get-Content -LiteralPath $checksumManifest) {
+        if ($line -notmatch '^(?<hash>[0-9a-fA-F]{64})\s+(?<path>.+)
+
+    $shipArtwork = Join-Path $artworkRoot "Ship_Controls"
+    $personalArtwork = Join-Path $artworkRoot "Personal_Controls"
+    $shipImages = @(Get-ChildItem -Path $shipArtwork -Filter "*.png" -File)
+    $personalImages = @(Get-ChildItem -Path $personalArtwork -Filter "*.png" -File)
+    if ($shipImages.Count -ne 15 -or $personalImages.Count -ne 15) {
+        throw "Expected 15 Ship Controls and 15 Personal Controls artwork images."
+    }
+    foreach ($image in $shipImages) {
+        [MasterControlArtworkColorizer]::Recolor($image.FullName, 0, 168, 255)
+    }
+    foreach ($image in $personalImages) {
+        [MasterControlArtworkColorizer]::Recolor($image.FullName, 255, 170, 0)
+    }
+
+    # The installed files are intentionally recolored; refresh their manifest after
+    # validating the original archive so the installed copy remains self-verifying.
+    $installedHashes = foreach ($image in (Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse | Sort-Object FullName)) {
+        $relativePath = ($image.FullName.Substring($artworkRoot.Length) -replace '^[\\/]+', '') -replace '\\', '/'
+        $hash = (Get-FileHash -LiteralPath $image.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+        "$hash  $relativePath"
+    }
+    [System.IO.File]::WriteAllLines($checksumManifest, [string[]]$installedHashes, [System.Text.UTF8Encoding]::new($false))
+} catch {
+    if (Test-Path $extractRoot) { Remove-Item -LiteralPath $extractRoot -Recurse -Force }
+    throw
+}
+
+if ($CleanInstall -and (Test-Path $dataRoot)) {
+    $backup = Join-Path $env:APPDATA ("MasterHub-backup-before-clean-install-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
+    Move-Item -LiteralPath $dataRoot -Destination $backup
+    Write-Host "Previous MasterHub data archived (not imported): $backup"
+}
+
+New-Item -ItemType Directory -Path $destination -Force | Out-Null
+foreach ($file in $files) {
+    $target = Join-Path $destination $file
+    if ($CleanInstall -or -not (Test-Path $target)) {
+        Copy-Item (Join-Path $source $file) $target -Force
+        Write-Host "Installed profile: $file"
+    } else {
+        Write-Host "Preserved existing profile: $file"
+    }
+}
+
+$assetDestination = Join-Path $dataRoot "assets/StarCitizen"
+New-Item -ItemType Directory -Path $assetDestination -Force | Out-Null
+try {
+    Copy-Item (Join-Path $artworkRoot "*") -Destination $assetDestination -Recurse -Force
+} finally {
+    if (Test-Path $extractRoot) { Remove-Item -LiteralPath $extractRoot -Recurse -Force }
+}
+Write-Host "Installed 30 Star Citizen key artwork images from the verified source archive."
+
+$settingsPath = Join-Path $dataRoot "settings.json"
+if ($CleanInstall -or -not (Test-Path $settingsPath)) {
+    $firstRunSettings = @{
+        ActiveProfileId = "windows-controls"
+        AppSettings = @{
+            LanguageCode = "en"
+            AutoSwitchProfiles = $true
+        }
+    }
+    $json = $firstRunSettings | ConvertTo-Json -Depth 5
+    [System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
+    Write-Host "Initialized Windows Controls as the active desktop profile; Ship Controls remains the Star Citizen Home/default profile."
+} else {
+    Write-Host "Preserved existing Master Control settings."
+}
+
+Write-Host ""
+if ($CleanInstall) {
+    Write-Host "Clean Master Control setup complete. Windows Controls is the active desktop profile; Ship Controls remains the Star Citizen Home/default profile."
+} else {
+    Write-Host "Profile/artwork update complete. Existing settings and existing profile customizations were preserved; missing profiles were added."
+}
+) {
+            throw "Artwork checksum manifest contains an invalid line: $line"
+        }
+        $expectedHashes[$Matches.path.Replace('\', '/')] = $Matches.hash.ToLowerInvariant()
+    }
+    if ($expectedHashes.Count -ne 30) { throw "Artwork checksum manifest must contain exactly 30 entries." }
+    foreach ($image in $assetImages) {
+        $relativePath = ($image.FullName.Substring($artworkRoot.Length) -replace '^[\\/]+', '') -replace '\\', '/'
+        if (-not $expectedHashes.ContainsKey($relativePath)) { throw "Artwork checksum missing for $relativePath." }
+        $actualHash = (Get-FileHash -LiteralPath $image.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
+        if ($actualHash -ne $expectedHashes[$relativePath]) { throw "Artwork checksum mismatch: $relativePath." }
+    }
 
     $shipArtwork = Join-Path $artworkRoot "Ship_Controls"
     $personalArtwork = Join-Path $artworkRoot "Personal_Controls"
