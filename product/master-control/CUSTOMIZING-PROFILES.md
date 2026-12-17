@@ -38,7 +38,7 @@ A 240 × 240 PNG is a good starting point. The dial image is rendered to the rou
 5. To switch automatically when a game or app opens, choose **Link app** on that profile and select the relevant running or installed application. MasterHub can then switch to that profile when the linked app is in the foreground, when Smart Profiles is enabled.
 6. If you do not link an app, you can activate the profile manually from the Profiles page.
 
-For Star Citizen, keep Ship Controls and Personal Controls as they are. Add another profile for a distinct ship, role, or game mode only when you have a genuinely different set of controls. The existing two profile identities and their blue/cyan and amber/gold visual schemes do not need to change.
+For Star Citizen, the installed catalog includes Ship Controls, Personal Controls, and eight vehicle-class profiles. Keep the existing 15-key layout and artwork style; create additional profiles only when there is a genuinely different set of controls. Ship Controls remains Home/default, while Windows Controls remains the desktop fallback.
 
 ## 4. Create home-computer and family profiles
 
