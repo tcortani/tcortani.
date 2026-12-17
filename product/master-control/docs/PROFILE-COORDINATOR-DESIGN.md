@@ -1,6 +1,6 @@
 # Master Control 2.0 — Profile Coordinator Design
 
-Status: Design contract derived from Draft 2 source inspection; implementation not started  
+Status: Design contract and first runtime integration staged; Windows build/test validation pending  
 Baseline: `draft-2/integration-hardening` (engine revision `1c8a28730b21f0834d7526cdd0c4269f2c8b3773`)
 
 ## Objective
