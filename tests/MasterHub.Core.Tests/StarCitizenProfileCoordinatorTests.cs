@@ -43,6 +43,17 @@ public sealed class StarCitizenProfileCoordinatorTests
     }
 
     [Fact]
+    public void ManualSelectionOfDesktopProfileEndsGameContext()
+    {
+        var coordinator = new StarCitizenProfileCoordinator();
+        coordinator.ObserveAutomaticProfileRequest(StarCitizenProfileCoordinator.PersonalProfileId);
+
+        coordinator.RecordManualProfileSelection(StarCitizenProfileCoordinator.DesktopProfileId);
+
+        Assert.False(coordinator.IsStarCitizenForeground);
+    }
+
+    [Fact]
     public void InvalidOrUnrelatedTargetsAreRejectedWithoutChangingContext()
     {
         var coordinator = new StarCitizenProfileCoordinator();
