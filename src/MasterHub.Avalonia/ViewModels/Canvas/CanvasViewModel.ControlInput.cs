@@ -28,6 +28,7 @@ using MasterHub.Core.Profiles;
 using MasterHub.Core.Razer;
 using MasterHub.Core.Rendering;
 using MasterHub.Core.SystemControl;
+using MasterHub.Core.StarCitizen;
 using MasterHub.Core.Wooting;
 using MasterHub.Core.Localization;
 
@@ -35,9 +36,20 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 
 public partial class CanvasViewModel
 {
-    // Five Star Citizen faders use ten detents (0..10). The first hardware sample
-    // establishes a baseline; subsequent detent crossings emit one configured key.
-    private readonly int?[] _starCitizenFaderSteps = new int?[5];
+    // Five Star Citizen faders use ten relative detents. OFF disengages output;
+    // re-engagement establishes a fresh pickup baseline before any game input is sent.
+    private readonly StarCitizenFaderPickupState[] _starCitizenFaderPickup =
+    {
+        new(), new(), new(), new(), new()
+    };
+    private readonly bool[] _starCitizenFaderWasForeground = new bool[5];
+
+    private void ResetStarCitizenFaderPickupStates()
+    {
+        foreach (var state in _starCitizenFaderPickup) state.Reset();
+        for (int i = 0; i < _starCitizenFaderWasForeground.Length; i++)
+            _starCitizenFaderWasForeground[i] = false;
+    }
 
     [DllImport("user32.dll")]
     private static extern IntPtr GetForegroundWindow();
@@ -61,26 +73,46 @@ public partial class CanvasViewModel
 
     private void HandleStarCitizenFader(SliderItemViewModel slider, int percent)
     {
+        if (slider.Index < 0 || slider.Index >= _starCitizenFaderPickup.Length) return;
         string[] parts = slider.TargetProcessName.Split('|');
         if (parts.Length != 4 || !parts[0].Equals("SC", StringComparison.OrdinalIgnoreCase)) return;
 
-        int nextStep = Math.Clamp((int)Math.Round(Math.Clamp(percent, 0, 100) / 10.0), 0, 10);
+        var pickup = _starCitizenFaderPickup[slider.Index];
         if (!IsStarCitizenForeground())
         {
-            _starCitizenFaderSteps[slider.Index] = nextStep;
+            pickup.Reset();
+            pickup.Observe(percent);
+            _starCitizenFaderWasForeground[slider.Index] = false;
             return;
         }
 
-        int? previous = _starCitizenFaderSteps[slider.Index];
-        _starCitizenFaderSteps[slider.Index] = nextStep;
-        if (previous == null || previous.Value == nextStep) return;
+        // The first sample after entering the game is pickup only. Movement while the game
+        // was unfocused can never become a burst of queued game inputs on refocus.
+        if (!_starCitizenFaderWasForeground[slider.Index])
+        {
+            pickup.Reset();
+            pickup.Observe(percent);
+            _starCitizenFaderWasForeground[slider.Index] = true;
+            return;
+        }
 
-        string hotkey = nextStep > previous.Value ? parts[2] : parts[3];
-        int count = Math.Abs(nextStep - previous.Value);
+        int? stepDelta = pickup.Observe(percent);
+        if (!stepDelta.HasValue || stepDelta.Value == 0) return;
+
+        string hotkey = stepDelta.Value > 0 ? parts[2] : parts[3];
+        int count = Math.Abs(stepDelta.Value);
         for (int i = 0; i < count; i++)
         {
-            // Scan-code mode is required by games that read keyboard input directly.
-            _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 50);
+            // Wheel-based Star Citizen controls (optic zoom and on-foot movement speed) are
+            // real mouse-wheel events, not keyboard shortcuts. Only emit them while the game
+            // is foreground, under the same gate as game scan-code hotkeys.
+            if (hotkey.Equals("WheelUp", StringComparison.OrdinalIgnoreCase))
+                _systemControl.ScrollVertical(1);
+            else if (hotkey.Equals("WheelDown", StringComparison.OrdinalIgnoreCase))
+                _systemControl.ScrollVertical(-1);
+            else
+                // Scan-code mode is required by games that read keyboard input directly.
+                _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 50);
         }
     }
 
@@ -217,6 +249,16 @@ public partial class CanvasViewModel
             knob.Steps += delta;
             knob.LastDirection = delta > 0 ? "CW ▶" : "CCW ◀";
             knob.IsActivityActive = true;
+
+            // In Star Citizen, knob 1 previews jobs and knob 2 previews stations.
+            // The main dial remains the vehicle selector; knob 3 is deliberately not
+            // assigned any of the continuous functions reserved for the five faders.
+            if (IsStarCitizenRoleSelectorContextActive)
+            {
+                if (knobIndex == 0 && PreviewStarCitizenJob(delta)) return;
+                if (knobIndex == 1 && PreviewStarCitizenStation(delta)) return;
+            }
+
             ExecuteRollerAction(EffectiveRotateAction(knob.RotateAction, knob.RotateModes, knob.ModeIndex), delta);
         }
     }
@@ -227,6 +269,17 @@ public partial class CanvasViewModel
         {
             var knob = Knobs[knobIndex];
             knob.IsPressed = isPressed;
+
+            if (IsStarCitizenRoleSelectorContextActive && knobIndex is 0 or 1)
+            {
+                if (isPressed)
+                {
+                    if (knobIndex == 0) ConfirmStarCitizenJob();
+                    else ConfirmStarCitizenStation();
+                }
+                return;
+            }
+
             if (isPressed && knob.RotateAction == RollerActionType.Modes)
             {
                 knob.ModeIndex = NextMode(knob.RotateModes, knob.ModeIndex);   // T-17 i: a press moves to the next mode
@@ -248,6 +301,12 @@ public partial class CanvasViewModel
             Dial.Steps += delta;
             Dial.LastDirection = delta > 0 ? "CW ▶" : "CCW ◀";
             Dial.IsActivityActive = true;
+            if (_starCitizenProfiles?.IsStarCitizenForeground == true)
+            {
+                if (_roleSelectorPreviewActive) CancelRoleSelectorPreview();
+                CycleStarCitizenProfilePreview(delta);
+                return;
+            }
             if (string.Equals(Dial.DisplayWidget, "CommandBridge", StringComparison.OrdinalIgnoreCase))
             {
                 CycleCommandBridgeMode(delta);
@@ -262,6 +321,19 @@ public partial class CanvasViewModel
         if (Dial != null)
         {
             Dial.IsPressed = isPressed;
+            if (isPressed && _starCitizenProfiles?.IsStarCitizenForeground == true)
+            {
+                if (_roleSelectorPreviewActive)
+                {
+                    CancelRoleSelectorPreview();
+                    RenderCommandBridge(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable(), force: true);
+                    return;
+                }
+                if (TrySelectStarCitizenProfilePreview()) return;
+                // With no profile preview pending, a press advances the Command Bridge page.
+                CycleCommandBridgeMode(1);
+                return;
+            }
             if (isPressed && Dial.RotateAction == RollerActionType.Modes)
             {
                 Dial.ModeIndex = NextMode(Dial.RotateModes, Dial.ModeIndex);

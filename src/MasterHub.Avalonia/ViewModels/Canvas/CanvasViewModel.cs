@@ -59,6 +59,7 @@ public partial class CanvasViewModel : ObservableObject, IDisposable
     private readonly IYouTubeService _youtubeService;
     private readonly IStreamlabsService _streamlabsService;
     private readonly IProfileService _profileService;
+    private readonly StarCitizenProfileCoordinator? _starCitizenProfiles;
     private readonly IHomeAssistantService? _homeAssistantService;
     private readonly IKeyInteractionEngine _keyInteractionEngine;
     private readonly MasterHub.Core.Dialogs.IConfirmDialogService _confirmDialog;

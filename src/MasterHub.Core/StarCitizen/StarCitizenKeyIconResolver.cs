@@ -16,14 +16,32 @@ public static class StarCitizenKeyIconResolver
             "LANDING" => snapshot.GearDeployed switch
             {
                 true => "lucide:plane-landing",
-                false => "lucide:plane",
-                null => null
+                false => "lucide:plane-takeoff",
+                _ => null
             },
             "VTOL" => snapshot.VtolDeployed switch
             {
-                true => "lucide:plane-landing",
+                true => "lucide:plane-takeoff",
                 false => "lucide:plane",
-                null => null
+                _ => null
+            },
+            "NAV MODE" => snapshot.MasterMode switch
+            {
+                "NAV" => "lucide:navigation",
+                "SCM" => "lucide:crosshair",
+                _ => null
+            },
+            "ENGINES" => snapshot.EnginesOnline switch
+            {
+                true => "lucide:gauge",
+                false => "lucide:power",
+                _ => null
+            },
+            "SHIELDS" => snapshot.ShieldsOnline switch
+            {
+                true => "lucide:shield-check",
+                false => "lucide:shield-off",
+                _ => null
             },
             _ => null
         };

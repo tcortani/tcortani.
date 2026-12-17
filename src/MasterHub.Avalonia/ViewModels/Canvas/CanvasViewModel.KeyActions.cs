@@ -262,8 +262,32 @@ public partial class CanvasViewModel
                         Dispatcher.UIThread.Post(() =>
                         {
                             DeselectAll();
-                            _profileService.SetActiveProfile(targetProf.Id);
-                            ApplyProfile(targetProf);
+                            var currentProfileId = _profileService.GetActiveProfile()?.Id ?? string.Empty;
+                            bool currentIsGameProfile =
+                                string.Equals(currentProfileId, StarCitizenProfileCoordinator.ShipProfileId, StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(currentProfileId, StarCitizenProfileCoordinator.PersonalProfileId, StringComparison.OrdinalIgnoreCase);
+                            bool targetIsGameProfile =
+                                string.Equals(targetProf.Id, StarCitizenProfileCoordinator.ShipProfileId, StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(targetProf.Id, StarCitizenProfileCoordinator.PersonalProfileId, StringComparison.OrdinalIgnoreCase);
+                            bool isInGamePairTransition = currentIsGameProfile && targetIsGameProfile;
+                            string coordinatedTarget = string.Empty;
+
+                            if (_starCitizenProfiles != null && isInGamePairTransition)
+                            {
+                                // A queued dial press must not switch back into the game after the foreground
+                                // watcher has already observed Star Citizen exit.
+                                if (!_starCitizenProfiles.TryResolveInGameToggle(currentProfileId, targetProf.Id, out coordinatedTarget))
+                                    return;
+                            }
+
+                            bool transientGameToggle = _starCitizenProfiles != null && isInGamePairTransition;
+                            var selected = transientGameToggle
+                                ? _profileService.GetAllProfiles().FirstOrDefault(p => string.Equals(p.Id, coordinatedTarget, StringComparison.OrdinalIgnoreCase))
+                                : targetProf;
+                            if (selected == null) return;
+
+                            _profileService.SetActiveProfile(selected.Id, persist: !transientGameToggle);
+                            ApplyProfile(selected);
                         });
                     }
                 }

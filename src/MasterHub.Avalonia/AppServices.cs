@@ -48,6 +48,7 @@ public partial class App
         services.AddSingleton<ISecretProtectionService, SecretProtectionService>();
         services.AddSingleton<IProfileService>(sp => new ProfileService(null, sp.GetRequiredService<ISecretProtectionService>()));
         services.AddSingleton<ISmartProfileService, SmartProfileService>();
+        services.AddSingleton<StarCitizenProfileCoordinator>();
         services.AddSingleton<ISystemMonitorService, SystemMonitorService>();
         services.AddSingleton<INowPlayingService, NowPlayingService>();
         // Core integrations

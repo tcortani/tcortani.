@@ -83,6 +83,7 @@ public partial class CanvasViewModel
             }
         }
 
+        ResetStarCitizenFaderPickupStates();
         _autoSaveTimer.Stop();
         _isApplyingProfile = true;
 
@@ -404,9 +405,11 @@ public partial class CanvasViewModel
             _deviceService.ManualRotationAngle = profile.ManualRotationAngle;
             UpdateRotationDisplayState(_deviceService.EffectiveRotationAngle);
 
+            LoadStarCitizenRoleSelection(profile.Id);
             _hasLoadedProfile = true;
             _loadedProfileId = profile.Id;
             PushAllHardwareState();
+            RenderCommandBridge(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable(), force: true);
             NotifyNavProperties();
         }
         finally

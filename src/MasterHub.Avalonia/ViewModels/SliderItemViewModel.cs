@@ -20,6 +20,7 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
     private int _percent;
     private bool _isSelected;
     private string _selectedTarget = "";
+    private string _roleFunctionLabel = "";
     private AudioTargetType _targetType = AudioTargetType.None;
     private string _targetProcessName = "";
     private string _colorHex = "#38BDF8";
@@ -290,10 +291,26 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
             if (SetField(ref _selectedTarget, value))
             {
                 ParseTarget(value);
+                OnPropertyChanged(nameof(FunctionDisplay));
                 TargetChangedCallback?.Invoke(this, value);
             }
         }
     }
+
+    /// <summary>Role-specific fader function candidate; empty until a role provides one.</summary>
+    public string RoleFunctionLabel
+    {
+        get => _roleFunctionLabel;
+        set
+        {
+            if (SetField(ref _roleFunctionLabel, value))
+                OnPropertyChanged(nameof(FunctionDisplay));
+        }
+    }
+
+    public string FunctionDisplay => string.IsNullOrWhiteSpace(RoleFunctionLabel)
+        ? SelectedTarget
+        : HasTarget ? RoleFunctionLabel : RoleFunctionLabel + "\nBIND REQUIRED";
 
     public AudioTargetType TargetType => _targetType;
     public string TargetProcessName => _targetProcessName;
@@ -305,6 +322,7 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
         _targetProcessName = processName;
         _selectedTarget = displayTarget;
         OnPropertyChanged(nameof(SelectedTarget));
+        OnPropertyChanged(nameof(FunctionDisplay));
         OnPropertyChanged(nameof(TargetType));
         OnPropertyChanged(nameof(TargetProcessName));
         OnPropertyChanged(nameof(HasTarget));
@@ -357,5 +375,6 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
     {
         OnPropertyChanged(nameof(Name));
         OnPropertyChanged(nameof(SelectedTarget));
+        OnPropertyChanged(nameof(FunctionDisplay));
     }
 }

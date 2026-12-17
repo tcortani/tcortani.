@@ -73,6 +73,7 @@ public partial class ProfileItemViewModel : ObservableObject
 public partial class ProfilesPageViewModel : ObservableObject
 {
     private readonly IProfileService _profileService;
+    private readonly StarCitizenProfileCoordinator? _starCitizenProfiles;
     private readonly IConfirmDialogService _confirmDialog;
     private readonly ISmartProfileService? _smart;
     private readonly MasterHub.Core.Profiles.Auto.IAutoProfileService? _auto;
@@ -109,9 +110,11 @@ public partial class ProfilesPageViewModel : ObservableObject
         IAppIconExtractorService? iconExtractor = null,
         MasterHub.Core.Profiles.Packages.ProfilePackageService? packages = null,
         MasterHub.Core.Profiles.Templates.IProfileTemplateService? templates = null,
-        MasterHub.Core.Profiles.Auto.IAutoProfileService? autoProfiles = null)
+        MasterHub.Core.Profiles.Auto.IAutoProfileService? autoProfiles = null,
+        StarCitizenProfileCoordinator? starCitizenProfiles = null)
     {
         _auto = autoProfiles;
+        _starCitizenProfiles = starCitizenProfiles;
         _profileService = profileService ?? throw new ArgumentNullException(nameof(profileService));
         _confirmDialog = confirmDialog ?? new AutoConfirmDialogService();
         _smart = smartProfiles;
@@ -202,6 +205,7 @@ public partial class ProfilesPageViewModel : ObservableObject
         string name = string.IsNullOrWhiteSpace(NewProfileName) ? $"Profil {Profiles.Count + 1}" : NewProfileName.Trim();
         var created = _profileService.CreateProfile(name, setAsActive: true);
         NewProfileName = "";
+        _starCitizenProfiles?.RecordManualProfileSelection(created.Id);
         RememberManualPick(created.Id);
         RefreshProfiles();
         ProfileActivatedCallback?.Invoke(created);
@@ -213,6 +217,7 @@ public partial class ProfilesPageViewModel : ObservableObject
     {
         if (item == null) return;
         _profileService.SetActiveProfile(item.Id);
+        _starCitizenProfiles?.RecordManualProfileSelection(item.Id);
         RememberManualPick(item.Id);
         MarkActive(item);
         ProfileActivatedCallback?.Invoke(item.Profile);

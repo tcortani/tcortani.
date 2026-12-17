@@ -380,6 +380,8 @@ public class ProfileModel
     // --- ETAP 2: STRONY, FOLDERY I SMART PROFILES ---
     public List<KeyPageModel> Pages { get; set; } = new();
     public List<KeyFolderModel> Folders { get; set; } = new();
+    /// <summary>Telemetry vehicle-name aliases used by the Star Citizen profile coordinator; longest match wins.</summary>
+    public List<string> StarCitizenVehicleMatch { get; set; } = new();
     public List<SmartProfileRule> SmartRules { get; set; } = new();
 
     // --- ETAP 4: INTEGRACJA OBS STUDIO ---
