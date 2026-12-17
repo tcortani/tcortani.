@@ -1741,7 +1741,7 @@ public class MasterHubManager : IMasterHubManager
                 _hotPlugTask.GetAwaiter().GetResult();
             }
         }
-        catch (AggregateException ex)
+        catch (Exception ex)
         {
             Log($"Hot-plug worker stopped with an error: {ex.GetBaseException().Message}");
         }
