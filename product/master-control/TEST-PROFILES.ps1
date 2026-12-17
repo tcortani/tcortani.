@@ -74,6 +74,9 @@ $requiredModes = @("FLIGHT", "COMBAT", "NAVIGATION", "GROUND", "ENGINEERING", "T
 foreach ($mode in $requiredModes) {
     if ($bridgeSource -notmatch [regex]::Escape($mode)) { throw "Command Bridge is missing its $mode view." }
 }
+if ($bridgeSource -match "WeaponsReady|WeaponsOnline|WEAPONS|WPN") {
+    throw "The Command Bridge must not expose weapon names, readiness counts, or ammunition-related telemetry."
+}
 if ($bridgeSource -notmatch "SKPath" -or $bridgeSource -notmatch "AddCircle" -or $bridgeSource -notmatch "ClipPath") {
     throw "Command Bridge HUD must be clipped to the small circular rotary screen."
 }
@@ -391,6 +394,9 @@ foreach ($id in $vehicleProfileIds) {
     }
     if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) {
         throw "Vehicle profile $id faders must remain unassigned until vehicle-specific analog behavior is validated."
+    }
+    if (@($p.Knobs | Where-Object { $_.RotateAction -ne "None" -or $_.PressAction -ne "None" }).Count -gt 0) {
+        throw "Vehicle profile $id knobs must remain unassigned until contextual behavior is verified."
     }
     if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) -or $_.HotkeySendMode -ne "ForGames" }).Count -gt 0) {
         throw "Vehicle profile $id must contain 15 assigned game-only hotkeys."
