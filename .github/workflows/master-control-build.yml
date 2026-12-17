@@ -18,17 +18,17 @@ jobs:
     defaults:
       run:
         shell: pwsh
-        working-directory: D:\\a\\master-control-src
+        working-directory: D:\a\master-control-src
     steps:
       # The repository name ends in a period, which Windows cannot use in the
       # default GITHUB_WORKSPACE path. Download the exact event commit to a safe path.
       - name: Prepare source checkout
         shell: pwsh
-        working-directory: D:\\a
+        working-directory: D:\a
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $source = 'D:\\a\\master-control-src'
+          $source = 'D:\a\master-control-src'
           New-Item -ItemType Directory -Path $source -Force | Out-Null
           $headers = @{
             Authorization = "Bearer $env:GH_TOKEN"
@@ -86,7 +86,7 @@ jobs:
       - name: Build installer
         run: |
           choco install innosetup -y --no-progress
-          & "${env:ProgramFiles(x86)}\\Inno Setup 6\\ISCC.exe" "/DAppVersion=2.0.0-dev" "/DSourceDir=$((Resolve-Path publish).Path)" installer\\MasterHub.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=2.0.0-dev" "/DSourceDir=$((Resolve-Path publish).Path)" installer\MasterHub.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
 
       - name: Smoke test clean install, update, and uninstall
@@ -94,7 +94,7 @@ jobs:
 
       - name: Create portable package
         run: |
-          Compress-Archive -Path publish\\* -DestinationPath Master-Control-Portable-2.0.0-dev.zip -CompressionLevel Optimal
+          Compress-Archive -Path publish\* -DestinationPath Master-Control-Portable-2.0.0-dev.zip -CompressionLevel Optimal
           if (-not (Test-Path "installer-out/Master-Control-Setup-2.0.0-dev.exe")) { throw "Installer output missing." }
 
       - name: Upload tested packages
@@ -102,7 +102,7 @@ jobs:
         with:
           name: Master-Control-Windows-x64
           path: |
-            D:\\a\\master-control-src\\installer-out\\Master-Control-Setup-2.0.0-dev.exe
-            D:\\a\\master-control-src\\Master-Control-Portable-2.0.0-dev.zip
+            D:\a\master-control-src\installer-out\Master-Control-Setup-2.0.0-dev.exe
+            D:\a\master-control-src\Master-Control-Portable-2.0.0-dev.zip
           if-no-files-found: error
           retention-days: 90
