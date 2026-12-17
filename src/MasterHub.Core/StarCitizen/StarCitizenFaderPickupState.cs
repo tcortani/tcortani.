@@ -58,7 +58,7 @@ public sealed class StarCitizenFaderPickupState
 
         int delta = detent - _lastDetent.Value;
         _lastDetent = detent;
-        return delta;
+        return delta == 0 ? null : delta;
     }
 
     public void Reset()
