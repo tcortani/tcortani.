@@ -80,7 +80,11 @@ public static class MasterControlArtworkColorizer
 }
 '@
     $drawingAssembly = [System.Drawing.Bitmap].Assembly
-    $drawingReferences = @($drawingAssembly.Location)
+    # Rectangle lives in System.Drawing.Primitives on modern .NET; Add-Type does not
+    # automatically reference it when compiling this helper from source.
+    $drawingReferences = @($drawingAssembly.Location, [System.Drawing.Rectangle].Assembly.Location) |
+        Where-Object { -not [string]::IsNullOrWhiteSpace($_) } |
+        Select-Object -Unique
     foreach ($assemblyName in @("System.Private.Windows.GdiPlus", "System.Private.Windows.Core")) {
         try {
             $dependency = [System.Reflection.Assembly]::Load($assemblyName)
