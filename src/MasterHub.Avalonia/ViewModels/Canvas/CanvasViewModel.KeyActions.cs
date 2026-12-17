@@ -263,8 +263,9 @@ public partial class CanvasViewModel
                         {
                             DeselectAll();
                             var currentProfileId = _profileService.GetActiveProfile()?.Id ?? string.Empty;
+                            string coordinatedTarget = string.Empty;
                             bool transientGameToggle = _starCitizenProfiles != null &&
-                                _starCitizenProfiles.TryResolveInGameToggle(currentProfileId, targetProf.Id, out var coordinatedTarget);
+                                _starCitizenProfiles.TryResolveInGameToggle(currentProfileId, targetProf.Id, out coordinatedTarget);
                             var selected = transientGameToggle
                                 ? _profileService.GetAllProfiles().FirstOrDefault(p => string.Equals(p.Id, coordinatedTarget, StringComparison.OrdinalIgnoreCase))
                                 : targetProf;
