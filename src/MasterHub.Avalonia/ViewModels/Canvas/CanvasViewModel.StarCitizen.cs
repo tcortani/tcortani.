@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.ComponentModel;
+using System.Threading;
 using Avalonia.Threading;
 using MasterHub.Core.Rendering;
 using MasterHub.Core.StarCitizen;
@@ -13,6 +14,8 @@ public partial class CanvasViewModel
     private readonly string[] _commandBridgeModes = { "FLIGHT", "COMBAT", "NAVIGATION", "GROUND", "ENGINEERING", "TACTICAL" };
     private int _commandBridgeModeIndex;
     private DateTimeOffset _lastCommandBridgeRender = DateTimeOffset.MinValue;
+    private StarCitizenTelemetrySnapshot? _pendingTelemetrySnapshot;
+    private int _telemetryDispatchPending;
 
     private void OnCommandBridgeDialPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -22,10 +25,29 @@ public partial class CanvasViewModel
 
     private void OnStarCitizenTelemetryUpdated(StarCitizenTelemetrySnapshot snapshot)
     {
+        Interlocked.Exchange(ref _pendingTelemetrySnapshot, snapshot);
+        ScheduleTelemetryDispatch();
+    }
+
+    private void ScheduleTelemetryDispatch()
+    {
+        if (Interlocked.Exchange(ref _telemetryDispatchPending, 1) != 0)
+            return;
+
         Dispatcher.UIThread.Post(() =>
         {
-            UpdateShipStateIcons(snapshot);
-            RenderCommandBridge(snapshot, force: false);
+            var latest = Interlocked.Exchange(ref _pendingTelemetrySnapshot, null);
+            Interlocked.Exchange(ref _telemetryDispatchPending, 0);
+
+            if (latest != null)
+            {
+                UpdateShipStateIcons(latest);
+                RenderCommandBridge(latest, force: false);
+            }
+
+            // Close the race where a new snapshot arrived while the dispatcher callback was running.
+            if (Volatile.Read(ref _pendingTelemetrySnapshot) != null)
+                ScheduleTelemetryDispatch();
         });
     }
 
