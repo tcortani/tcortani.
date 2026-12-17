@@ -2,6 +2,8 @@
   "ActiveProfileId": "windows-controls",
   "AppSettings": {
     "LanguageCode": "en",
-    "AutoSwitchProfiles": true
+    "AutoSwitchProfiles": true,
+    "HomeProfileId": "star-citizen-cockpit",
+    "DesktopFallbackProfileId": "windows-controls"
   }
 }
