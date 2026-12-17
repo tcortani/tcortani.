@@ -1,9 +1,6 @@
 name: Master Control Windows build
 
 on:
-  push:
-    branches:
-      - v2/unified-product-foundation
   pull_request:
     branches:
       - draft-2/integration-hardening
