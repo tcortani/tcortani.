@@ -1,94 +1,41 @@
-# Star Citizen MasterHUB layout
+# Star Citizen Master Control layout
 
-The two Star Citizen profiles each have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. Ship Controls remains the Star Citizen Home/default profile; Windows Controls is the active desktop runtime layout whenever Star Citizen is not foreground. The icon library is packaged with MasterHub; no separate image files are required.
+Master Control uses the existing 15-key Creator Kit layout across ten Star Citizen profiles. The artwork style and key positions are preserved; profile identity is expressed through its accent color and key artwork.
 
-## Visual design and legibility
+## Profile palette
 
-- Both profiles share one dark cockpit visual language rather than separate blue and bronze themes: deep graphite/navy instrument surfaces, high-contrast off-white labels, and luminous functional accent colors.
-- Accent colors communicate control families: cyan for navigation/communications, mint for flight/movement/engines, violet for imaging/precision, amber for utilities/power, and coral red for defensive/combat controls.
-- Every key uses a distinct bundled Lucide vector symbol and a readable label. The icon and label remain legible on the LCD; the accent is reserved for the functional subtitle.
-- The fader indicators retain their own functional colors. The three-knob rings, circular dial, and base lightbar use hardware-supported lighting controls; the two-roller module has no RGB lighting and therefore has no color controls.
+| Profile | Accent |
+|---|---|
+| Ship Controls | Electric blue `#00A8FF` |
+| Personal Controls | Neon amber `#FFAA00` |
+| Ground Rover | Radioactive lime `#7CFF00` |
+| Speeder Bike | Neon magenta `#FF00D4` |
+| Racing Vehicle | Neon orange `#FF4D00` |
+| Industrial & Mining | Laser yellow `#E6FF00` |
+| Cargo & Logistics | Electric purple `#B000FF` |
+| Ground Combat | Laser red `#FF1744` |
+| Medical Ground | Neon mint `#00FF9D` |
+| Power Suit | Electric indigo `#695CFF` |
+| Windows Controls | White `#FFFFFF` |
 
-## Profiles
+Key surfaces remain near-black with high-contrast text and neon symbols. Functional status colors may override profile accents.
 
-- **Ship Controls** (`star-citizen-cockpit`): ship and cockpit actions.
-- **Personal Controls** (`personal-controls`): on-foot and general in-game actions.
-- Pressing the rotary dial switches between the two Star Citizen profiles.
+## Windows Controls
 
-For adding other game, home-computer, or family layouts, see the [customization guide](../CUSTOMIZING-PROFILES.md). It explains how to change button and dial artwork, create profiles, link apps for automatic switching, and package images with a profile.
+Keys 12–14 are Gmail, GitHub, and ChatGPT. Key 15 is Reserved and unassigned. The Windows Controls profile is the desktop startup/fallback profile; its five sliders remain configured for desktop audio control.
 
-## Ship Controls — 15 keys
+## Star Citizen selector layout
 
-| Position | Label | Configured key |
-|---:|---|---|
-| 1 | MOBIGLAS | F1 |
-| 2 | STARMAP | F2 |
-| 3 | COMMS | F11 |
-| 4 | CAMERA | F4 |
-| 5 | LANDING | N |
-| 6 | VTOL | K |
-| 7 | LIGHTS | L |
-| 8 | DECOUPLE | C |
-| 9 | NAV MODE | B |
-| 10 | CHAFF | J |
-| 11 | DECOY | H |
-| 12 | GIMBAL | G |
-| 13 | POWER | U |
-| 14 | ENGINES | I |
-| 15 | SHIELDS | O |
+- Main dial: vehicle/profile preview and confirmation.
+- Knob 1: job preview and confirmation.
+- Knob 2: station preview and confirmation.
+- Knob 3: unassigned pending verification of a safe contextual precision function.
+- Five sliders: fixed physical positions; all Star Citizen targets remain unassigned pending current-patch binding and safe-response verification.
 
-These are the configured profile bindings, not a claim that they match every player's current Star Citizen keybindings. Verify them in the game's Keybindings menu before relying on them.
+The selector hierarchy does not redesign the 15-key layout. Profile, job, and station selection never arms or fires a high-consequence system.
 
-## Personal Controls — 15 keys
+## Dynamic Ship Controls icons
 
-| Position | Label | Configured key |
-|---:|---|---|
-| 1 | INTERACT | F (500 ms hold) |
-| 2 | INVENTORY | I |
-| 3 | MOBIGLAS | F1 |
-| 4 | STARMAP | F2 |
-| 5 | COMMS | F11 |
-| 6 | CHAT | F12 |
-| 7 | SIDEARM | 3 |
-| 8 | PRIMARY | 1 |
-| 9 | SECONDARY | 2 |
-| 10 | GADGET | 4 |
-| 11 | GRENADE | G |
-| 12 | RELOAD | R |
-| 13 | FLASHLIGHT | T |
-| 14 | JUMP | Space |
-| 15 | PRONE | Ctrl |
+Only fresh telemetry while Ship Controls is active may change LANDING, VTOL, NAV MODE, ENGINES, and SHIELDS. If telemetry is stale, unknown, or unavailable, the authored artwork is restored. The Command Bridge does not display weapon names, weapon readiness counts, magazine/ammunition counters, or ammo warnings.
 
-These are the configured profile bindings. Check the in-game Keybindings menu if custom binds or game updates have changed the defaults.
-
-## Five faders
-
-The Ship Controls profile assigns five faders as 10-detent keyboard controls. They send one configured increase/decrease hotkey per detent crossed; they are **not analog axes**, do not transmit a continuous value, and do not read the game's current value back into the fader. Input is gated so hotkeys are sent only while Star Citizen is the foreground application.
-
-| Fader | Increase | Decrease |
-|---|---|---|
-| Engines | F6 | Alt+F6 |
-| Shields | F7 | Alt+F7 |
-| Weapons | F5 | Alt+F5 |
-| Speed limiter | Alt+F8 | Alt+F9 |
-| Acceleration limiter | Alt+F10 | Alt+F11 |
-
-Personal Controls leaves all five faders unassigned. These hotkeys must match the bindings configured in Star Citizen before use. Test each one with a small movement in a safe situation.
-
-## Knobs and rollers
-
-All three knobs remain unassigned. Both rollers remain unassigned, as requested.
-
-## Rotary dial and circular HUD
-
-- The rotary display is a **small circular screen**. The HUD is clipped to a circular active area so its artwork and text stay inside the round display.
-- Rotate the dial to cycle Flight, Combat, Navigation, Ground, Engineering, and Tactical.
-- Star Citizen foreground detection activates Personal Controls; press the dial to switch between Ship Controls and Personal Controls. Windows Controls returns when Star Citizen is no longer foreground.
-- The HUD includes a segmented perimeter status ring for shields, engines, and weapons, with normal, caution/unavailable, and offline/critical visual states.
-- Mode pages show available flight, combat, navigation, ground, engineering, and tactical telemetry.
-
-## Telemetry and safety
-
-The engine reads Star Citizen's local gRPC telemetry endpoint at `127.0.0.1:2942`. The integration is read-only: it does not read game memory, modify game files, or send controls through the telemetry API. If telemetry is unavailable, the HUD shows a no-telemetry or standby state rather than inventing readings. The local telemetry API is unofficial and patch-sensitive. Do not use old version-specific setup commands; confirm current requirements for the exact game build using current RSI documentation.
-
-The faders send keyboard hotkeys, not analog axes. Keep existing keyboard/controller controls available until the bindings have been verified in-game and the physical MasterHUB has been tested.
+See [VEHICLE-PROFILE-LAYOUT.md](VEHICLE-PROFILE-LAYOUT.md) for vehicle keys, aliases, and role catalogs.
