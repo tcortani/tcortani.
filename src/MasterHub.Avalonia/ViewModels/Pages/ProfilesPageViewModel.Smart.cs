@@ -80,6 +80,7 @@ public partial class ProfilesPageViewModel
 
     private void OnAutoSwitchRequested(string profileId)
     {
+        _starCitizenProfiles?.ObserveAutomaticProfileRequest(profileId);
         Dispatcher.UIThread.Post(() =>
         {
             if (_profileService.ActiveDraft != null) return;   // a draft is on the deck (T-08): auto-switching would throw it away
