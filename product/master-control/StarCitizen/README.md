@@ -1,6 +1,6 @@
 # Star Citizen MasterHUB profiles
 
-Master Control includes a separate **Windows Controls** desktop profile, which is the default outside Star Citizen. When `StarCitizen.exe` becomes the foreground process, **Star Citizen - Personal Controls** activates automatically. Press the rotary dial to switch between Personal Controls and **Star Citizen - Ship Controls**. Both Star Citizen profiles have 15 labeled LCD keys with bundled Lucide vector icons.
+Master Control includes a separate **Windows Controls** desktop profile, which is active outside Star Citizen. Ship Controls remains the Star Citizen Home/default profile. When `StarCitizen.exe` becomes the foreground process, **Star Citizen - Personal Controls** activates automatically. Press the rotary dial to switch between Personal Controls and **Star Citizen - Ship Controls**. Both Star Citizen profiles have 15 labeled LCD keys with bundled Lucide vector icons.
 
 ## Ship Controls
 
