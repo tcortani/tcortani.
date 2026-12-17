@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using MasterHub.Core.StarCitizen;
 using SkiaSharp;
 
@@ -93,6 +94,62 @@ public static partial class ButtonImageRenderer
         DrawText(c, "PRESS  •  SELECT", 120, 201, 9, BridgeGreen, bold: true);
         DrawText(c, $"{index + 1} / {total}", 120, 218, 9, BridgeMuted);
         return EncodeDial(c, surface);
+    }
+
+    /// <summary>Shows active and pending job/station selections without replacing the live telemetry service.</summary>
+    public static byte[] RenderRoleSelectorDial(
+        string selector,
+        string activeJob,
+        string activeStation,
+        string pendingValue,
+        int index,
+        int total,
+        string accentHex,
+        bool requiresManualVerification,
+        bool confirmed)
+    {
+        using var surface = SKSurface.Create(new SKImageInfo(DialWidth, DialHeight, SKColorType.Rgba8888, SKAlphaType.Premul));
+        var c = surface.Canvas;
+        c.Clear(BridgeBackground);
+        var maskBuilder = new SKPathBuilder();
+        maskBuilder.AddCircle(DialWidth / 2f, DialHeight / 2f, Math.Min(DialWidth, DialHeight) / 2f - 2f);
+        using var mask = maskBuilder.Detach();
+        c.ClipPath(mask, SKClipOperation.Intersect, antialias: true);
+
+        var accentColor = ParseRoleAccent(accentHex);
+        using var track = new SKPaint { IsAntialias = true, Color = new SKColor(39, 66, 91), Style = SKPaintStyle.Stroke, StrokeWidth = 1 };
+        using var accent = new SKPaint { IsAntialias = true, Color = accentColor, Style = SKPaintStyle.Stroke, StrokeWidth = 4, StrokeCap = SKStrokeCap.Round };
+        c.DrawCircle(120, 120, 108, track);
+        c.DrawArc(new SKRect(17, 17, 223, 223), -90, 360f * (index + 1) / Math.Max(1, total), false, accent);
+
+        DrawText(c, "MASTER CONTROL", 120, 34, 11, BridgeText, bold: true);
+        DrawText(c, confirmed ? "SELECTION CONFIRMED" : selector.ToUpperInvariant() + " PREVIEW", 120, 52, 9, confirmed ? BridgeGreen : accentColor, bold: true);
+        DrawText(c, "ACTIVE JOB  " + Short(activeJob, 18), 120, 76, 8, BridgeMuted);
+        DrawText(c, "ACTIVE STATION  " + Short(activeStation, 18), 120, 90, 8, BridgeMuted);
+        DrawText(c, confirmed ? "SAVED" : "PENDING SELECTION", 120, 116, 9, confirmed ? BridgeGreen : accentColor, bold: true);
+        DrawText(c, Short(pendingValue, 22), 120, 145, 17, BridgeText, bold: true);
+        DrawText(c, requiresManualVerification ? "MANUAL • VERIFY STATION" : "PROFILE DEFAULT ROLE", 120, 164, 8, BridgeMuted);
+        if (confirmed)
+        {
+            DrawText(c, "RETURNING TO LIVE DASHBOARD", 120, 197, 8, BridgeGreen, bold: true);
+        }
+        else
+        {
+            DrawText(c, "TURN  •  BROWSE", 120, 190, 9, BridgeMuted);
+            DrawText(c, "PRESS  •  CONFIRM", 120, 205, 9, BridgeGreen, bold: true);
+            DrawText(c, $"{index + 1} / {total}", 120, 219, 8, BridgeMuted);
+        }
+        return EncodeDial(c, surface);
+    }
+
+    private static SKColor ParseRoleAccent(string? hex)
+    {
+        if (!string.IsNullOrWhiteSpace(hex) && hex.Length == 7 && hex[0] == '#' &&
+            byte.TryParse(hex.Substring(1, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte r) &&
+            byte.TryParse(hex.Substring(3, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte g) &&
+            byte.TryParse(hex.Substring(5, 2), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out byte b))
+            return new SKColor(r, g, b);
+        return BridgeAccent;
     }
 
     private static byte[] EncodeDial(SKCanvas canvas, SKSurface surface)

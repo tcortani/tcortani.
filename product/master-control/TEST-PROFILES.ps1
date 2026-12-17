@@ -8,6 +8,8 @@ $bridgeSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Rendering
 $initSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Initialization.cs") -Raw
 $profileLoadSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Profile.cs") -Raw
 $coordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenProfileCoordinator.cs") -Raw
+$roleCoordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenRoleSelectionCoordinator.cs") -Raw
+$appSettingsSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/AppSettingsModel.cs") -Raw
 $keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
 $smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
 $installerProfileSource = Get-Content (Join-Path $root "INSTALL-PROFILES.ps1") -Raw
@@ -31,6 +33,14 @@ if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch 
 }
 if ($profileLoadSource -notmatch "targetSlider.SetTarget\(s.TargetType, s.TargetProcessName" -or $profileLoadSource -match "targetSlider.SelectedTarget = s.DisplayTarget") {
     throw "Loading a profile must preserve the typed fader target and Star Citizen hotkey payload."
+}
+if ($roleCoordinatorSource -notmatch "PreviewJob" -or $roleCoordinatorSource -notmatch "ConfirmJob" -or
+    $roleCoordinatorSource -notmatch "PreviewStation" -or $roleCoordinatorSource -notmatch "ConfirmStation" -or
+    $roleCoordinatorSource -notmatch "SelectVehicle" -or $appSettingsSource -notmatch "StarCitizenRoleSelections" -or
+    $dialInputSource -notmatch "PreviewStarCitizenJob" -or $dialInputSource -notmatch "ConfirmStarCitizenStation" -or
+    $bridgeSource -notmatch "RenderRoleSelectorDial" -or $bridgeSource -notmatch "ACTIVE JOB" -or
+    $bridgeSource -notmatch "PENDING SELECTION") {
+    throw "Star Citizen vehicle/job/station selectors must preview, confirm, persist per vehicle, and clearly distinguish active from pending choices."
 }
 if ($coordinatorSource -notmatch "TryResolveInGameToggle" -or $coordinatorSource -notmatch "DesktopProfileId" -or $coordinatorSource -notmatch "profileId = ShipProfileId" -or $keyActionSource -notmatch "persist: !transientGameToggle" -or $smartProfileViewModelSource -notmatch "ObserveAutomaticProfileRequest") {
     throw "The Star Citizen profile coordinator must own foreground context and make only validated in-game dial toggles transient."

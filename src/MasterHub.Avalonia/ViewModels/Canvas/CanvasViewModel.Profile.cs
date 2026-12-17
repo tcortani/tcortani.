@@ -329,6 +329,7 @@ public partial class CanvasViewModel
         try
         {
             LoadCurrentViewKeys(profile);
+            LoadStarCitizenRoleSelection(profile.Id);
 
             foreach (var s in profile.Sliders)
             {

@@ -249,6 +249,16 @@ public partial class CanvasViewModel
             knob.Steps += delta;
             knob.LastDirection = delta > 0 ? "CW ▶" : "CCW ◀";
             knob.IsActivityActive = true;
+
+            // In Star Citizen, knob 1 previews jobs and knob 2 previews stations.
+            // The main dial remains the vehicle selector; knob 3 is deliberately not
+            // assigned any of the continuous functions reserved for the five faders.
+            if (_starCitizenProfiles?.IsStarCitizenForeground == true && _profileSelectorPreviewIndex < 0)
+            {
+                if (knobIndex == 0 && PreviewStarCitizenJob(delta)) return;
+                if (knobIndex == 1 && PreviewStarCitizenStation(delta)) return;
+            }
+
             ExecuteRollerAction(EffectiveRotateAction(knob.RotateAction, knob.RotateModes, knob.ModeIndex), delta);
         }
     }
@@ -259,6 +269,18 @@ public partial class CanvasViewModel
         {
             var knob = Knobs[knobIndex];
             knob.IsPressed = isPressed;
+
+            if (_starCitizenProfiles?.IsStarCitizenForeground == true &&
+                _profileSelectorPreviewIndex < 0 && knobIndex is 0 or 1)
+            {
+                if (isPressed)
+                {
+                    if (knobIndex == 0) ConfirmStarCitizenJob();
+                    else ConfirmStarCitizenStation();
+                }
+                return;
+            }
+
             if (isPressed && knob.RotateAction == RollerActionType.Modes)
             {
                 knob.ModeIndex = NextMode(knob.RotateModes, knob.ModeIndex);   // T-17 i: a press moves to the next mode
@@ -282,6 +304,7 @@ public partial class CanvasViewModel
             Dial.IsActivityActive = true;
             if (_starCitizenProfiles?.IsStarCitizenForeground == true)
             {
+                if (_roleSelectorPreviewActive) CancelRoleSelectorPreview();
                 CycleStarCitizenProfilePreview(delta);
                 return;
             }
@@ -301,6 +324,12 @@ public partial class CanvasViewModel
             Dial.IsPressed = isPressed;
             if (isPressed && _starCitizenProfiles?.IsStarCitizenForeground == true)
             {
+                if (_roleSelectorPreviewActive)
+                {
+                    CancelRoleSelectorPreview();
+                    RenderCommandBridge(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable(), force: true);
+                    return;
+                }
                 if (TrySelectStarCitizenProfilePreview()) return;
                 // With no profile preview pending, a press advances the Command Bridge page.
                 CycleCommandBridgeMode(1);

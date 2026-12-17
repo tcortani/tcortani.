@@ -20,6 +20,24 @@ public partial class CanvasViewModel
     private int _telemetryDispatchPending;
     private int _profileSelectorPreviewIndex = -1;
     private string _lastDetectedVehicleIdentity = "";
+    private StarCitizenRoleSelectionCoordinator? _starCitizenRoleSelection;
+    private DispatcherTimer? _roleSelectorPreviewTimer;
+    private bool _cancelRoleSelectionOnTimeout;
+    private bool _roleSelectorPreviewActive;
+
+    private StarCitizenRoleSelectionCoordinator RoleSelection
+    {
+        get
+        {
+            if (_starCitizenRoleSelection == null)
+            {
+                var settings = _profileService.GetAppSettings();
+                settings.StarCitizenRoleSelections ??= new Dictionary<string, StarCitizenRoleSelectionSetting>(StringComparer.OrdinalIgnoreCase);
+                _starCitizenRoleSelection = new StarCitizenRoleSelectionCoordinator(settings.StarCitizenRoleSelections);
+            }
+            return _starCitizenRoleSelection;
+        }
+    }
 
     private void OnCommandBridgeDialPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -27,7 +45,10 @@ public partial class CanvasViewModel
         Dispatcher.UIThread.Post(() =>
         {
             if (!string.Equals(Dial?.DisplayWidget, "CommandBridge", StringComparison.OrdinalIgnoreCase))
+            {
                 _profileSelectorPreviewIndex = -1;
+                CancelRoleSelectorPreview();
+            }
             RenderCommandBridge(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable(), force: true);
         });
     }
@@ -138,6 +159,7 @@ public partial class CanvasViewModel
     private void CycleStarCitizenProfilePreview(int delta)
     {
         if (delta == 0) return;
+        if (_roleSelectorPreviewActive) CancelRoleSelectorPreview();
         var order = StarCitizenProfileCoordinator.SelectableProfileIds;
         var available = _profileService.GetAllProfiles()
             .Where(p => order.Contains(p.Id, StringComparer.OrdinalIgnoreCase))
@@ -157,6 +179,137 @@ public partial class CanvasViewModel
         int offset = delta % available.Count;
         _profileSelectorPreviewIndex = (_profileSelectorPreviewIndex + offset + available.Count) % available.Count;
         RenderStarCitizenProfilePreview(available[_profileSelectorPreviewIndex], _profileSelectorPreviewIndex, available.Count);
+    }
+
+    private void LoadStarCitizenRoleSelection(string profileId)
+    {
+        CancelRoleSelectorPreview();
+        RoleSelection.SelectVehicle(profileId);
+        UpdateCommandBridgeModeForRole();
+    }
+
+    private bool PreviewStarCitizenJob(int delta)
+    {
+        if (_profileSelectorPreviewIndex >= 0) return false;
+        var job = RoleSelection.PreviewJob(delta);
+        if (job == null) return false;
+        var activeJob = RoleSelection.ActiveJob?.Name ?? "—";
+        var activeStation = RoleSelection.ActiveStation?.Name ?? "—";
+        RenderRoleSelectorPreview("JOB", activeJob, activeStation, job.Name,
+            RoleSelection.PendingJobIndex, RoleSelection.AvailableJobs.Count, job.RequiresManualVerification);
+        return true;
+    }
+
+    private bool PreviewStarCitizenStation(int delta)
+    {
+        if (_profileSelectorPreviewIndex >= 0) return false;
+        var station = RoleSelection.PreviewStation(delta);
+        if (station == null) return false;
+        var job = RoleSelection.ActiveJob;
+        if (job == null) return false;
+        RenderRoleSelectorPreview("STATION", job.Name, RoleSelection.ActiveStation?.Name ?? "—",
+            station.Name, RoleSelection.PendingStationIndex, job.Stations.Count, job.RequiresManualVerification);
+        return true;
+    }
+
+    private void ConfirmStarCitizenJob()
+    {
+        if (!RoleSelection.ConfirmJob()) return;
+        _profileService.SaveAppSettings(_profileService.GetAppSettings());
+        UpdateCommandBridgeModeForRole();
+        var job = RoleSelection.ActiveJob;
+        var station = RoleSelection.ActiveStation;
+        if (job == null || station == null) return;
+        RenderRoleSelectorConfirmation("JOB", job.Name, station.Name, job.RequiresManualVerification);
+    }
+
+    private void ConfirmStarCitizenStation()
+    {
+        if (!RoleSelection.ConfirmStation()) return;
+        _profileService.SaveAppSettings(_profileService.GetAppSettings());
+        var job = RoleSelection.ActiveJob;
+        var station = RoleSelection.ActiveStation;
+        if (job == null || station == null) return;
+        RenderRoleSelectorConfirmation("STATION", job.Name, station.Name, job.RequiresManualVerification);
+    }
+
+    private void RenderRoleSelectorPreview(string selector, string activeJob, string activeStation,
+        string pendingValue, int index, int total, bool manualVerification)
+    {
+        _roleSelectorPreviewActive = true;
+        var profile = _profileService.GetActiveProfile();
+        if (IsDialConnected)
+        {
+            try
+            {
+                var jpeg = ButtonImageRenderer.RenderRoleSelectorDial(selector, activeJob, activeStation,
+                    pendingValue, index, total, profile.LedColorHex, manualVerification, confirmed: false);
+                _ = _deviceService.SetDialImageAsync(jpeg);
+            }
+            catch (Exception ex) { Debug.WriteLine($"[RoleSelector] Preview render failed: {ex.Message}"); }
+        }
+        ScheduleRoleSelectorTimeout(TimeSpan.FromSeconds(5), cancelPending: true);
+    }
+
+    private void RenderRoleSelectorConfirmation(string selector, string activeJob, string activeStation, bool manualVerification)
+    {
+        _roleSelectorPreviewActive = true;
+        var profile = _profileService.GetActiveProfile();
+        if (IsDialConnected)
+        {
+            try
+            {
+                var value = selector == "JOB" ? activeJob : activeStation;
+                var jpeg = ButtonImageRenderer.RenderRoleSelectorDial(selector, activeJob, activeStation,
+                    value, 0, 1, profile.LedColorHex, manualVerification, confirmed: true);
+                _ = _deviceService.SetDialImageAsync(jpeg);
+            }
+            catch (Exception ex) { Debug.WriteLine($"[RoleSelector] Confirmation render failed: {ex.Message}"); }
+        }
+        ScheduleRoleSelectorTimeout(TimeSpan.FromMilliseconds(850), cancelPending: false);
+    }
+
+    private void ScheduleRoleSelectorTimeout(TimeSpan delay, bool cancelPending)
+    {
+        if (_roleSelectorPreviewTimer == null)
+        {
+            _roleSelectorPreviewTimer = new DispatcherTimer();
+            _roleSelectorPreviewTimer.Tick += OnRoleSelectorPreviewTimeout;
+        }
+        _roleSelectorPreviewTimer.Stop();
+        _cancelRoleSelectionOnTimeout = cancelPending;
+        _roleSelectorPreviewTimer.Interval = delay;
+        _roleSelectorPreviewTimer.Start();
+    }
+
+    private void OnRoleSelectorPreviewTimeout(object? sender, EventArgs e)
+    {
+        _roleSelectorPreviewTimer?.Stop();
+        if (_cancelRoleSelectionOnTimeout) RoleSelection.CancelPreview();
+        _roleSelectorPreviewActive = false;
+        RenderCommandBridge(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable(), force: true);
+    }
+
+    private void CancelRoleSelectorPreview()
+    {
+        _roleSelectorPreviewTimer?.Stop();
+        if (_starCitizenRoleSelection != null) _starCitizenRoleSelection.CancelPreview();
+        _roleSelectorPreviewActive = false;
+    }
+
+    private void UpdateCommandBridgeModeForRole()
+    {
+        string mode = RoleSelection.ActiveJob?.Id switch
+        {
+            "engineering" => "ENGINEERING",
+            "turret-gunner" or "bombardier" => "COMBAT",
+            "copilot-systems" => "NAVIGATION",
+            "electronic-warfare" or "salvage-operator" => "TACTICAL",
+            "mining-operator" or "cargo-operator" or "medical-operator" or "driver" or "power-suit-operator" or "on-foot" => "GROUND",
+            _ => "FLIGHT"
+        };
+        int index = Array.FindIndex(_commandBridgeModes, x => string.Equals(x, mode, StringComparison.OrdinalIgnoreCase));
+        if (index >= 0) _commandBridgeModeIndex = index;
     }
 
     private void RenderStarCitizenProfilePreview(ProfileModel profile, int index, int total)
@@ -208,7 +361,7 @@ public partial class CanvasViewModel
 
     private void RenderCommandBridge(StarCitizenTelemetrySnapshot snapshot, bool force)
     {
-        if (_profileSelectorPreviewIndex >= 0 || !IsDialConnected || !string.Equals(Dial?.DisplayWidget, "CommandBridge", StringComparison.OrdinalIgnoreCase))
+        if (_profileSelectorPreviewIndex >= 0 || _roleSelectorPreviewActive || !IsDialConnected || !string.Equals(Dial?.DisplayWidget, "CommandBridge", StringComparison.OrdinalIgnoreCase))
             return;
 
         var now = DateTimeOffset.UtcNow;
