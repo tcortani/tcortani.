@@ -235,7 +235,7 @@ public static class StarCitizenRoleFaderCatalog
     public static IReadOnlyList<string> GetFunctionLabels(string? jobId, string? stationId = null)
     {
         if (string.Equals(jobId, "pilot", StringComparison.OrdinalIgnoreCase))
-            return new[] { "", "", "WEAPONS TOGGLE", "SHIP SPEED LIMITER", "ACCELERATION LIMITER" };
+            return new[] { "", "", "", "SHIP SPEED LIMITER", "ACCELERATION LIMITER" };
         if (string.Equals(jobId, "turret-gunner", StringComparison.OrdinalIgnoreCase))
             return new[] { "TURRET SPEED LIMITER", "OPTIC ZOOM", "", "", "" };
         if (string.Equals(jobId, "salvage-operator", StringComparison.OrdinalIgnoreCase))
