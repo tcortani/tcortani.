@@ -263,9 +263,24 @@ public partial class CanvasViewModel
                         {
                             DeselectAll();
                             var currentProfileId = _profileService.GetActiveProfile()?.Id ?? string.Empty;
+                            bool currentIsGameProfile =
+                                string.Equals(currentProfileId, StarCitizenProfileCoordinator.ShipProfileId, StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(currentProfileId, StarCitizenProfileCoordinator.PersonalProfileId, StringComparison.OrdinalIgnoreCase);
+                            bool targetIsGameProfile =
+                                string.Equals(targetProf.Id, StarCitizenProfileCoordinator.ShipProfileId, StringComparison.OrdinalIgnoreCase) ||
+                                string.Equals(targetProf.Id, StarCitizenProfileCoordinator.PersonalProfileId, StringComparison.OrdinalIgnoreCase);
+                            bool isInGamePairTransition = currentIsGameProfile && targetIsGameProfile;
                             string coordinatedTarget = string.Empty;
-                            bool transientGameToggle = _starCitizenProfiles != null &&
-                                _starCitizenProfiles.TryResolveInGameToggle(currentProfileId, targetProf.Id, out coordinatedTarget);
+
+                            if (_starCitizenProfiles != null && isInGamePairTransition)
+                            {
+                                // A queued dial press must not switch back into the game after the foreground
+                                // watcher has already observed Star Citizen exit.
+                                if (!_starCitizenProfiles.TryResolveInGameToggle(currentProfileId, targetProf.Id, out coordinatedTarget))
+                                    return;
+                            }
+
+                            bool transientGameToggle = _starCitizenProfiles != null && isInGamePairTransition;
                             var selected = transientGameToggle
                                 ? _profileService.GetAllProfiles().FirstOrDefault(p => string.Equals(p.Id, coordinatedTarget, StringComparison.OrdinalIgnoreCase))
                                 : targetProf;
