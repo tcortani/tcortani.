@@ -66,7 +66,7 @@ public partial class ProfileService : IProfileService
 
         Backups = new BackupService(baseDir, mirrorPath: () => _appSettings.BackupMirrorPath);
         // Daily snapshot first, so that a bad migration or a corrupt file can always be rolled back.
-        try { Backups.EnsureDailySnapshot(); } catch { }
+        try { Backups.EnsureDailySnapshot(); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Profiles] Daily backup snapshot failed: {ex.Message}"); }
 
         EnsureDirectoryAndDefaultProfile();
         InitializeDrafts(baseDir);
@@ -109,7 +109,7 @@ public partial class ProfileService : IProfileService
                 }
             }
         }
-        catch { }
+        catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Profiles] Profile initialization failed: {ex.Message}"); }
     }
 
     private static void AtomicWriteText(string path, string content)
@@ -636,8 +636,8 @@ public partial class ProfileService : IProfileService
         {
             if (File.Exists(path))
             {
-                try { Backups.CreateSnapshot("before-delete"); } catch { }
-                try { File.Delete(path); } catch { }
+                try { Backups.CreateSnapshot("before-delete"); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Profiles] Pre-delete backup failed: {ex.Message}"); }
+                try { File.Delete(path); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Profiles] Profile delete failed: {ex.Message}"); }
             }
 
             if (_transientActiveProfileId == profileId) _transientActiveProfileId = null;
@@ -786,7 +786,7 @@ public partial class ProfileService : IProfileService
         var imported = JsonSerializer.Deserialize<ProfileModel>(json, _jsonOptions)
                        ?? throw new InvalidOperationException("Nie udało się odczytać profilu z formatu JSON.");
 
-        try { Backups.CreateSnapshot("before-import"); } catch { }
+        try { Backups.CreateSnapshot("before-import"); } catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Profiles] Pre-import backup failed: {ex.Message}"); }
 
         // Ochrona bezpieczeństwa: importowany profil nie może nadpisać ani wstrzyknąć obcych poświadczeń
         imported.ObsPassword = null;
