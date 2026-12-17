@@ -38,11 +38,13 @@ The constructor creates the backup service, takes a daily snapshot, ensures prof
 
 These values may be stored in a common schema, but they must have distinct names, owners, and tests.
 
-### SmartProfileService currently owns too much policy
+### SmartProfileService and product transition coordination
 
-It combines Windows foreground detection, rule matching, de-duplication of matched rules, and fallback selection. `FallbackProfileId` is a mutable in-memory property; when a previously matched rule stops matching, the service emits that fallback ID. Its own documentation and tests define this as the last manually selected profile. The product requires Windows Controls after Star Citizen loses foreground. The coordinator should own fallback policy and the foreground adapter should report observations only.
+`SmartProfileService` remains the Windows foreground watcher, rule matcher, de-duplicator, and generic fallback emitter. Its `FallbackProfileId` is intentionally configured by `ProfilesPageViewModel.GetFallbackProfileId()` to `windows-controls` for the Master Control product when that profile exists; other profile sets retain their established last-manual-pick fallback. Preserve this generic contract.
 
-The watcher deliberately ignores Master Control's own process to avoid switching while editing a profile. That guard is important to preserve, but the exact foreground-loss behavior for Star Citizen exit, desktop shell focus, lock screen, and other zero/unknown-process cases needs explicit tests before replacing the adapter.
+The new Core `StarCitizenProfileCoordinator` tracks the product's Star Citizen foreground context and validates the Personal/Ship opposite-profile toggle. `ProfilesPageViewModel` feeds automatic profile requests into it; `CanvasViewModel` routes the configured main dial `GoToProfile` through it and uses transient activation only for a validated in-game toggle. This closes the previously identified persistence defect without changing generic profile navigation.
+
+The watcher deliberately ignores Master Control's own process to avoid switching while editing a profile and ignores zero/unknown foreground handles/process IDs. Preserve the editor guard. Explicit tests and hardware validation are still needed for foreground-loss representation, desktop shell focus, lock screen, and ordering against a physical dial press.
 
 ### App startup/shutdown is a second orchestration location
 
@@ -61,7 +63,7 @@ The telemetry service should publish fresh typed state only. It may change appro
 1. Add characterization tests around current ProfileService and SmartProfileService behavior before changing it.
 2. Extract a pure profile transition policy/state machine and test it independently.
 3. Move persistence behind a repository interface without changing the on-disk schema initially.
-4. Make SmartProfileService a Windows foreground event adapter; remove its fallback decision authority after the coordinator is in place.
+4. Keep SmartProfileService's generic fallback behavior intact; consider moving only the product-specific foreground/profile transition subscription out of the ProfilesPageViewModel after characterization tests.
 5. Introduce an application host that owns service startup/shutdown ordering.
 6. Add typed device and telemetry snapshots to the application boundary; keep Avalonia dispatch at the edge.
 7. Split Core into assemblies only when dependency direction and build tests demonstrate a benefit.
