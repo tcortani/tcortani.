@@ -37,15 +37,18 @@ public partial class CanvasViewModel
             string.Equals(_profileService.GetActiveProfile().Id, "star-citizen-cockpit", StringComparison.OrdinalIgnoreCase) &&
             snapshot.Status == StarCitizenTelemetryStatus.Live;
 
-        // Clear stale overrides first, including when changing to Personal Controls or losing telemetry.
-        foreach (var key in Keys)
+        // Clear stale overrides when leaving Ship Controls or losing the live telemetry stream.
+        // While live, update only changed keys so repeated telemetry frames do not flash the icons.
+        if (!liveShipProfile)
         {
-            if (key.TelemetryImagePath == null) continue;
-            key.TelemetryImagePath = null;
-            RenderKeyVisual(key, sendToHardware: true);
+            foreach (var key in Keys)
+            {
+                if (key.TelemetryImagePath == null) continue;
+                key.TelemetryImagePath = null;
+                RenderKeyVisual(key, sendToHardware: true);
+            }
+            return;
         }
-
-        if (!liveShipProfile) return;
 
         SetTelemetryIcon("LANDING", snapshot.GearDeployed switch
         {
