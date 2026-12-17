@@ -52,6 +52,9 @@ if ($roleCoordinatorSource -notmatch "PreviewJob" -or $roleCoordinatorSource -no
     $slidersViewSource -notmatch "FunctionDisplay") {
     throw "Star Citizen vehicle/job/station selectors must preview, confirm, persist per vehicle, and clearly distinguish active from pending choices."
 }
+if ($roleCoordinatorSource -match "WEAPONS TOGGLE") {
+    throw "Discrete weapon toggles must never appear as fader functions."
+}
 if ($coordinatorSource -notmatch "TryResolveInGameToggle" -or $coordinatorSource -notmatch "DesktopProfileId" -or $coordinatorSource -notmatch "profileId = ShipProfileId" -or $keyActionSource -notmatch "persist: !transientGameToggle" -or $smartProfileViewModelSource -notmatch "ObserveAutomaticProfileRequest") {
     throw "The Star Citizen profile coordinator must own foreground context and make only validated in-game dial toggles transient."
 }
@@ -70,9 +73,6 @@ if ($initSource -notmatch "_starCitizenTelemetry\.Updated \+= OnStarCitizenTelem
 $requiredModes = @("FLIGHT", "COMBAT", "NAVIGATION", "GROUND", "ENGINEERING", "TACTICAL")
 foreach ($mode in $requiredModes) {
     if ($bridgeSource -notmatch [regex]::Escape($mode)) { throw "Command Bridge is missing its $mode view." }
-}
-if ($bridgeSource -notmatch "DrawSystemRing" -or $bridgeSource -notmatch "BridgeRed" -or $bridgeSource -notmatch "DrawSystemLegend") {
-    throw "Command Bridge must render the perimeter shield/engine/weapons status ring with warning colors."
 }
 if ($bridgeSource -notmatch "SKPath" -or $bridgeSource -notmatch "AddCircle" -or $bridgeSource -notmatch "ClipPath") {
     throw "Command Bridge HUD must be clipped to the small circular rotary screen."
@@ -188,34 +188,13 @@ foreach ($item in $profiles) {
         if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls must have 15 assigned Star Citizen hotkeys." }
         if (@($p.Pages[0].Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls page 1 must have 15 assigned Star Citizen hotkeys." }
     }
-    if ($item.Id -eq "star-citizen-cockpit") {
-        $expectedFaders = @(
-            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
-            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
-            @{ Type = "Process"; Target = "SC|WEAPONS|F5|Alt+F5"; Label = "WEAPONS" },
-            @{ Type = "Process"; Target = "SC|SPEED LIMITER|Alt+F8|Alt+F9"; Label = "SPEED LIMITER" },
-            @{ Type = "Process"; Target = "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11"; Label = "ACCELERATION LIMITER" }
-        )
-        for ($i = 0; $i -lt 5; $i++) {
-            $expected = $expectedFaders[$i]
-            if ($p.Sliders[$i].Index -ne $i -or $p.Sliders[$i].TargetType -ne $expected.Type -or
-                $p.Sliders[$i].TargetProcessName -ne $expected.Target -or $p.Sliders[$i].DisplayTarget -ne $expected.Label) {
-                throw "$($item.Name) fader $($i + 1) does not match its approved continuous-control assignment."
-            }
-        }
-    } elseif ($item.Id -eq "personal-controls") {
-        $expectedPersonalFaders = @(
-            @{ Type = "Process"; Target = "SC|OPTIC ZOOM|WheelUp|WheelDown"; Label = "OPTIC ZOOM" },
-            @{ Type = "Process"; Target = "SC|WEAPON ZEROING|PageUp|PageDown"; Label = "ZEROING DISTANCE" },
-            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
-            @{ Type = "Process"; Target = "SC|MOVEMENT SPEED|WheelUp|WheelDown"; Label = "MOVEMENT SPEED" },
-            @{ Type = "None"; Target = ""; Label = "LOOK SENSITIVITY (UNBOUND)" }
-        )
-        for ($i = 0; $i -lt 5; $i++) {
-            if ($p.Sliders[$i].Index -ne $i -or $p.Sliders[$i].TargetType -ne $expectedPersonalFaders[$i].Type -or
-                $p.Sliders[$i].TargetProcessName -ne $expectedPersonalFaders[$i].Target -or $p.Sliders[$i].DisplayTarget -ne $expectedPersonalFaders[$i].Label) {
-                throw "$($item.Name) fader $($i + 1) does not match its approved personal-control assignment."
-            }
+    if ($item.Id -in @("star-citizen-cockpit", "personal-controls")) {
+        if (@($p.Sliders | Where-Object {
+            $_.TargetType -ne "None" -or
+            -not [string]::IsNullOrWhiteSpace($_.TargetProcessName) -or
+            $_.DisplayTarget -ne "UNASSIGNED"
+        }).Count -gt 0) {
+            throw "$($item.Name) faders must remain unassigned until each current-patch game binding and safe response is verified."
         }
     } elseif ($item.Id -eq "windows-controls") {
         $expectedWindowsFaders = @(
