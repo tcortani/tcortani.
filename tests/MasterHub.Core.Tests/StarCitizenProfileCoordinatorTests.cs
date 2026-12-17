@@ -63,6 +63,6 @@ public sealed class StarCitizenProfileCoordinatorTests
                 StarCitizenProfileCoordinator.PersonalProfileId,
                 StarCitizenProfileCoordinator.ShipProfileId, out _))));
 
-        Assert.All(results, Assert.True);
+        Assert.All(results, result => Assert.True(result));
     }
 }
