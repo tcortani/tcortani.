@@ -43,6 +43,8 @@ try {
     $settings = Get-Content (Join-Path $dataRoot "settings.json") -Raw | ConvertFrom-Json
     if ($settings.ActiveProfileId -ne "windows-controls") { throw "Clean install did not set Windows Controls as active." }
     if ($settings.AppSettings.AutoSwitchProfiles -ne $true) { throw "Clean install did not enable automatic profile switching." }
+    if ($settings.AppSettings.HomeProfileId -ne "star-citizen-cockpit") { throw "Clean install did not seed Ship Controls as Home/default." }
+    if ($settings.AppSettings.DesktopFallbackProfileId -ne "windows-controls") { throw "Clean install did not seed Windows Controls as desktop fallback." }
 
     $assetRoot = Join-Path $dataRoot "assets/StarCitizen"
     $assets = @(Get-ChildItem -Path $assetRoot -Filter "*.png" -File -Recurse)
