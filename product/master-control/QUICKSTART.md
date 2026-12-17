@@ -80,7 +80,3 @@ Before relying on the setup, check each item:
 You can change button icons/images and the rotary dial artwork inside Master Control, then create separate profiles for other games, apps, home-computer tasks, or family members. No code edit or rebuild is required for normal profile and image changes.
 
 Follow the step-by-step [Customize buttons, dial artwork, and profiles](CUSTOMIZING-PROFILES.md) guide. Use a `.mhdeck` export when you want a backup that includes supported pictures; JSON exports settings only.
-
-## Optional profile-only install
-
-The separate `Master-Control-Profiles.zip` also performs a clean profile setup. Extract it and run `INSTALL-PROFILES.ps1`; any existing `%APPDATA%\\MasterHub` folder is moved to a timestamped backup folder and is not imported.
