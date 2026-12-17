@@ -1,6 +1,6 @@
 # Master Control 2.0 — Current-State Repository Inventory
 
-Status: Initial source-level inventory  
+Status: Source inventory complete; product transition and installer integration staged; Windows build/CI validation pending  
 Inspected: 2026-12-17  
 Scope: default branches of `tcortani/MasterHub` and `tcortani/tcortani.`
 
@@ -65,7 +65,7 @@ These are logical boundaries for future interfaces and tests, not an instruction
 
 `ProfileService` currently owns profile/settings file paths, JSON serialization, backup service construction, migrations, profile discovery, active-profile selection, and default-profile fallback. Its constructor also performs initialization. This is a high-value seam for a focused extraction of persistence from profile activation policy.
 
-The actual accepted Master Control startup/Home/default profile policy must be reconciled before changing this code. The current source and earlier discussion contain conflicting assumptions; do not infer the answer from a test name or installer default.
+Accepted product policy: Ship Controls (`star-citizen-cockpit`) is Home/default (`IsDefault=true`); Windows Controls (`windows-controls`) is the persisted desktop startup profile; Personal Controls is the automatic Star Citizen foreground profile. `ProfileService` already forces Windows Controls into the persisted active profile on every launch when that product profile exists, while preserving the independent `IsDefault` flag. Automatic Smart Profile selections use the transient in-memory active ID. A regression test now covers Windows desktop startup with Ship Controls remaining Home/default.
 
 ### Device lifecycle and UI bridge
 
@@ -98,10 +98,23 @@ Use `tcortani/tcortani.` as the candidate canonical repository because it alread
 
 Preserve the standalone engine repository history, license, NOTICE, and upstream attribution. Preserve the wrapper repository and Draft 2 PRs until the unified product passes its migration gates.
 
-## Next inventory tasks
+## Implemented on `v2/unified-product-foundation`
 
-- Compare the Draft 2 engine PR head against engine master and identify which changes are essential to the 2.0 baseline.
-- Enumerate all profile startup/activation call sites and write the state-transition truth table.
-- Trace DI lifetimes and disposal for device, telemetry, profile, and integration services.
-- Identify which product-specific scripts/assets/workflows are absent from the canonical engine repository.
-- Capture clean Windows build/test output and reproducible performance baselines before changing runtime code.
+- Added the product-specific `StarCitizenProfileCoordinator` to Core. It serializes foreground-context observations and validates the configured Personal/Ship opposite-profile toggle.
+- Wired the coordinator into the existing Smart Profile activation path and main dial `GoToProfile` handler. When Star Citizen is foreground and the configured target is the opposite in-game profile, the dial activation is transient (`persist: false)); ordinary `GoToProfile` actions remain persistent.
+- Preserved the existing SmartProfileService watcher, the Master Control Windows fallback configuration, the existing foreground startup check, and generic Smart Profile behavior.
+- Added unit tests for game entry/exit context, valid/invalid dial targets, concurrent transition requests, and ProfileService startup/Home-default separation.
+- Migrated the original `Star-Citizen-Cockpit.mhdeck` and artwork source ZIP as binary Git blobs. The archive contains exactly 30 PNG images (15 Personal Controls and 15 Ship Controls), plus its README and checksum manifest.
+- Updated the profile installer script to extract the artwork archive and copy the expected 30 images into the app-data asset structure.
+- Updated the Inno Setup installer: a first install offers a default-selected clean-data task that archives orphaned prior `%APPDATA%\\MasterHub` data before seeding product profiles/settings; in-place upgrades preserve existing user settings and customized profiles; uninstall preserves user data.
+- Added a clean default settings file that starts Windows Controls while leaving Ship Controls Home/default.
+- Updated release packaging to stage profiles, settings, and artwork into the installer and portable ZIP.
+- Added a Windows build/package workflow that builds the solution, runs tests, exercises profile install/clean-install scripts, compiles the installer, and performs an install/update/uninstall smoke test on a disposable runner.
+
+## Remaining release gates
+
+- Obtain a successful run of `.github/workflows/master-control-build.yml`. The repository currently reports no workflow run for the branch head; code changes must not be described as compiled or tested until a run is observed.
+- Review and fix any compiler, test, PowerShell, or Inno Setup failures reported by that workflow.
+- Verify the produced installer and portable ZIP artifacts and their contents.
+- Only after CI passes, decide whether to merge the unified-product PR into the preserved Draft 2 integration branch. Do not merge Draft 2 into production master or install on the user's PC until the release artifact is verified.
+- Physical Creator Kit, live Star Citizen telemetry, personal keybinds, LCD rendering, and fader behavior remain target-PC acceptance tests; CI cannot prove them.
