@@ -142,6 +142,28 @@ public sealed class StarCitizenRoleSelectionCoordinatorTests
     }
 
     [Fact]
+    public void RoleFaderCatalogMapsContinuousFunctionsToPhysicalSliders()
+    {
+        Assert.Equal("SHIP SPEED LIMITER", StarCitizenRoleFaderCatalog.GetFunctionLabels("pilot")[3]);
+        Assert.Equal("TURRET SPEED LIMITER", StarCitizenRoleFaderCatalog.GetFunctionLabels("turret-gunner")[0]);
+        Assert.Equal("SALVAGE BEAM SPACING", StarCitizenRoleFaderCatalog.GetFunctionLabels("salvage-operator", "salvage-operator")[0]);
+        Assert.Equal("TURRET SPEED LIMITER", StarCitizenRoleFaderCatalog.GetFunctionLabels("salvage-operator", "salvage-remote-turret")[0]);
+        Assert.Equal("TRACTOR BEAM DISTANCE", StarCitizenRoleFaderCatalog.GetFunctionLabels("cargo-operator", "tractor-beam")[0]);
+        Assert.Equal("MINING LASER POWER", StarCitizenRoleFaderCatalog.GetFunctionLabels("mining-operator")[0]);
+        Assert.Equal("VEHICLE SPEED", StarCitizenRoleFaderCatalog.GetFunctionLabels("driver")[0]);
+        Assert.Equal("MOVEMENT SPEED", StarCitizenRoleFaderCatalog.GetFunctionLabels("power-suit-operator")[0]);
+    }
+
+    [Fact]
+    public void RolesWithoutVerifiedContinuousControlsRemainUnassigned()
+    {
+        foreach (var job in new[] { "copilot-systems", "engineering", "electronic-warfare", "bombardier", "medical-operator" })
+        {
+            Assert.All(StarCitizenRoleFaderCatalog.GetFunctionLabels(job), label => Assert.True(string.IsNullOrWhiteSpace(label)));
+        }
+    }
+
+    [Fact]
     public void SpecialistRolesAreMarkedForManualVehicleStationVerification()
     {
         var coordinator = new StarCitizenRoleSelectionCoordinator();
