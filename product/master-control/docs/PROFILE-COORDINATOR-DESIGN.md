@@ -1,6 +1,6 @@
 # Master Control 2.0 — Profile Coordinator Design
 
-Status: Design contract and first runtime integration staged; Windows build/test validation pending  
+Status: Design contract and runtime integration staged; Windows build/tests/installer smoke test passed; hardware acceptance pending  
 Baseline: `draft-2/integration-hardening` (engine revision `1c8a28730b21f0834d7526cdd0c4269f2c8b3773`)
 
 ## Objective
@@ -9,7 +9,7 @@ Make one application-level component the authority for Master Control's three pr
 
 ## State model
 
-The coordinator owns these independent values:
+The product policy distinguishes these independent values; the staged coordinator currently owns the foreground-context flag and validates the in-game toggle, while ProfileService remains the persistence owner:
 
 | State | Meaning | Initial product value |
 |---|---|---|
@@ -47,7 +47,7 @@ The Windows foreground watcher and physical-device adapter are event sources onl
 ### Event ordering and races
 
 - Process foreground changes and encoder presses must be processed by one serialized event loop/lock owned by the coordinator.
-- A confirmed transition out of Star Citizen takes precedence over a queued encoder toggle: an encoder press must not reactivate an in-game profile after the game has lost foreground.
+- A confirmed transition out of Star Citizen invalidates queued encoder toggles. The foreground observation is recorded synchronously before the UI-dispatched automatic profile activation; physical press/foreground ordering still requires Creator Kit acceptance testing.
 - An encoder press is accepted only while the coordinator's foreground context is Star Citizen and the active profile is one of the two in-game profiles.
 - A duplicate game-foreground event must not reset a user's current encoder-selected Ship Controls profile back to Personal Controls. Only an actual transition from non-game to game context selects Personal Controls.
 - A duplicate non-game event must not trigger repeated profile writes or reconfiguration.
