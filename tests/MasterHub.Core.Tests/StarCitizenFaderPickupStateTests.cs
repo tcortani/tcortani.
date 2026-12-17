@@ -53,6 +53,23 @@ public sealed class StarCitizenFaderPickupStateTests
     }
 
     [Fact]
+    public void DetentBoundaryHysteresisPreventsChatter()
+    {
+        var state = new StarCitizenFaderPickupState();
+        Assert.Null(state.Observe(50));
+
+        Assert.Null(state.Observe(55));
+        Assert.Null(state.Observe(56));
+        Assert.Equal(1, state.Observe(57));
+        Assert.Null(state.Observe(55));
+        Assert.Null(state.Observe(54));
+        Assert.Equal(-1, state.Observe(53));
+        Assert.Null(state.Observe(55));
+        Assert.Null(state.Observe(56));
+        Assert.Equal(1, state.Observe(57));
+    }
+
+    [Fact]
     public void MultiDetentMovementPreservesRelativeStepCount()
     {
         var state = new StarCitizenFaderPickupState();
