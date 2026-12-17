@@ -18,17 +18,17 @@ jobs:
     defaults:
       run:
         shell: pwsh
-        working-directory: D:\\a\\master-control-src
+        working-directory: D:\a\master-control-src
     steps:
       # The repository name ends in a period, which Windows cannot use in the
       # default GITHUB_WORKSPACE path. Download the exact event commit to a safe path.
       - name: Prepare source checkout
         shell: pwsh
-        working-directory: D:\\a
+        working-directory: D:\a
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          $source = 'D:\\a\\master-control-src'
+          $source = 'D:\a\master-control-src'
           New-Item -ItemType Directory -Path $source -Force | Out-Null
           $headers = @{
             Authorization = "Bearer $env:GH_TOKEN"
