@@ -330,6 +330,15 @@ foreach ($id in $vehicleProfileIds) {
         throw "Vehicle profile $id must use the shared preview/press encoder and Command Bridge display."
     }
     if ($p.Dial.ColorHex -ne $p.LedColorHex) { throw "Vehicle profile $id dial and profile accent colors must match." }
+    if ($id -eq "industrial-mining") {
+        $expectedMining = @(@("MINING MODE", "M"), @("GIMBAL", "G"), @("MODULE 1", "LeftAlt+1"), @("MODULE 2", "LeftAlt+2"), @("EXIT SEAT", "Y"))
+        for ($i = 0; $i -lt 5; $i++) {
+            $key = $p.Keys[10 + $i]
+            if ($key.CustomSubtitle -ne $expectedMining[$i][0] -or $key.ActionParameter -ne $expectedMining[$i][1]) {
+                throw "Industrial & Mining key $($key.Index + 1) must use its validated mining control."
+            }
+        }
+    }
     if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) {
         throw "Vehicle profile $id faders must remain unassigned until vehicle-specific analog behavior is validated."
     }
@@ -337,6 +346,9 @@ foreach ($id in $vehicleProfileIds) {
         throw "Vehicle profile $id must contain 15 assigned game-only hotkeys."
     }
     foreach ($key in $p.Keys) {
+        if ($key.CustomSubtitle -in @("EXIT SEAT", "EXIT SUIT", "INTERACT") -and [int]$key.HotkeyHoldMs -lt 500) {
+            throw "Vehicle profile $id key $($key.Index + 1) requires a 500 ms hold for $($key.CustomSubtitle)."
+        }
         if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "Vehicle profile $id key $($key.Index) has no Lucide artwork." }
         if (-not $iconNames.Contains($Matches[1])) { throw "Vehicle profile $id key $($key.Index) references unknown icon $($Matches[1])." }
         foreach ($field in @("BackgroundColorHex", "TextColorHex", "SubtitleColorHex")) {

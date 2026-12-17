@@ -32,7 +32,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 10 | BOOST | `LeftShift` | `zap` |
 | 11 | HORN | `Space` | `volume-2` |
 | 12 | FREELOOK | `Z` | `scan-eye` |
-| 13 | EXIT SEAT | `Y` | `log-out` |
+| 13 | EXIT SEAT | `Y` (hold 500 ms) | `log-out` |
 | 14 | PORT LOCK | `RightAlt+K` | `lock` |
 | 15 | SYSTEMS READY | `RightAlt+R` | `power` |
 
@@ -54,7 +54,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 10 | BOOST | `LeftShift` | `zap` |
 | 11 | HORN | `Space` | `volume-2` |
 | 12 | FREELOOK | `Z` | `scan-eye` |
-| 13 | EXIT SEAT | `Y` | `log-out` |
+| 13 | EXIT SEAT | `Y` (hold 500 ms) | `log-out` |
 | 14 | PORT LOCK | `RightAlt+K` | `lock` |
 | 15 | SYSTEMS READY | `RightAlt+R` | `power` |
 
@@ -78,7 +78,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 12 | HORN | `Space` | `volume-2` |
 | 13 | FREELOOK | `Z` | `scan-eye` |
 | 14 | PORT LOCK | `RightAlt+K` | `lock` |
-| 15 | EXIT SEAT | `Y` | `log-out` |
+| 15 | EXIT SEAT | `Y` (hold 500 ms) | `log-out` |
 
 ## Industrial & Mining
 
@@ -96,11 +96,11 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 8 | STEER RIGHT | `D` | `arrow-right` |
 | 9 | BRAKE | `X` | `pause` |
 | 10 | BOOST | `LeftShift` | `zap` |
-| 11 | HORN | `Space` | `volume-2` |
-| 12 | FREELOOK | `Z` | `scan-eye` |
-| 13 | EXIT SEAT | `Y` | `log-out` |
-| 14 | PORT LOCK | `RightAlt+K` | `lock` |
-| 15 | SYSTEMS READY | `RightAlt+R` | `power` |
+| 11 | MINING MODE | `M` | `hammer` |
+| 12 | GIMBAL | `G` | `crosshair` |
+| 13 | MODULE 1 | `LeftAlt+1` (hold 500 ms) | `zap` |
+| 14 | MODULE 2 | `LeftAlt+2` | `zap` |
+| 15 | EXIT SEAT | `Y` (hold 500 ms) | `log-out` |
 
 ## Cargo & Logistics
 
@@ -118,11 +118,11 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 8 | STEER RIGHT | `D` | `arrow-right` |
 | 9 | BRAKE | `X` | `pause` |
 | 10 | BOOST | `LeftShift` | `zap` |
-| 11 | INTERACT | `F` | `hand` |
+| 11 | INTERACT | `F` (hold 500 ms) | `hand` |
 | 12 | INVENTORY | `I` | `package` |
 | 13 | FREELOOK | `Z` | `scan-eye` |
 | 14 | PORT LOCK | `RightAlt+K` | `lock` |
-| 15 | EXIT SEAT | `Y` | `log-out` |
+| 15 | EXIT SEAT | `Y` (hold 500 ms) | `log-out` |
 
 ## Ground Combat
 
@@ -142,7 +142,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 10 | BOOST | `LeftShift` | `zap` |
 | 11 | HORN | `Space` | `volume-2` |
 | 12 | FREELOOK | `Z` | `scan-eye` |
-| 13 | EXIT SEAT | `Y` | `log-out` |
+| 13 | EXIT SEAT | `Y` (hold 500 ms) | `log-out` |
 | 14 | PORT LOCK | `RightAlt+K` | `lock` |
 | 15 | SYSTEMS READY | `RightAlt+R` | `power` |
 
@@ -162,11 +162,11 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 8 | STEER RIGHT | `D` | `arrow-right` |
 | 9 | BRAKE | `X` | `pause` |
 | 10 | BOOST | `LeftShift` | `zap` |
-| 11 | INTERACT | `F` | `hand` |
+| 11 | INTERACT | `F` (hold 500 ms) | `hand` |
 | 12 | INVENTORY | `I` | `package` |
 | 13 | VISOR WIPE | `LeftAlt+X` | `eye` |
 | 14 | FLASHLIGHT | `T` | `flashlight` |
-| 15 | EXIT SEAT | `Y` | `log-out` |
+| 15 | EXIT SEAT | `Y` (hold 500 ms) | `log-out` |
 
 ## Power Suit
 
@@ -174,26 +174,19 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 
 | Key | Action | Default binding | Artwork |
 |---:|---|---|---|
-| 1 | INTERACT | `F` | `hand` |
+| 1 | INTERACT | `F` (hold 500 ms) | `hand` |
 | 2 | INVENTORY | `I` | `backpack` |
 | 3 | MOBIGLAS | `F1` | `scan-eye` |
 | 4 | STARMAP | `F2` | `map` |
 | 5 | CONTACTS | `F11` | `users` |
 | 6 | CHAT | `F12` | `messages-square` |
-| 7 | SIDEARM | `1` | `wrench` |
-| 8 | PRIMARY | `2` | `hammer` |
+| 7 | SIDEARM | `1` | `crosshair` |
+| 8 | PRIMARY | `2` | `swords` |
 | 9 | GADGET | `4` | `package` |
 | 10 | GRENADE | `G` | `bomb` |
 | 11 | RELOAD | `R` | `refresh-cw` |
 | 12 | SUIT LIGHT | `T` | `flashlight` |
 | 13 | JUMP | `Space` | `move-up` |
 | 14 | BOOST | `LeftShift` | `zap` |
-| 15 | EXIT SUIT | `Y` | `log-out` |
+| 15 | EXIT SUIT | `Y` (hold 500 ms) | `log-out` |
 
-## Binding notes
-
-- Common ground-vehicle controls: W/S drive, A/D steering, X brake, Left Shift boost, Space horn, F4 camera, Z freelook, Y (hold) exit seat, F1 MobiGlas, F2 Starmap, F11 toggle cursor input, Right Alt+K port lock, and Right Alt+R systems ready. Racing profile adds C for automatic braking while stopped.
-- The vehicle roster contains specific variants. Racing variants such as Dragonfly Black, Star Kitten, Yellowjacket, Cyclone RC, Ranger RC, Pulse LX, X1 Velocity, and G12r resolve to Racing before their generic family profile.
-- Some game actions are mouse-only or differ by vehicle. Profiles do not invent keyboard bindings for those actions; verify every mapping against the current in-game Keybindings screen.
-- Vehicle-profile faders remain unassigned until a vehicle-specific analog action is validated. No profile claims that the Creator Kit faders are true analog axes.
-- The vehicle selector only runs while Star Citizen is foreground. Windows Controls remains the desktop fallback.
