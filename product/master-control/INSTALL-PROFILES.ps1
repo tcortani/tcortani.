@@ -7,12 +7,18 @@ $source = Join-Path $PSScriptRoot "Profiles"
 $dataRoot = Join-Path $env:APPDATA "MasterHub"
 $destination = Join-Path $dataRoot "profiles"
 $assetSource = Join-Path $PSScriptRoot "assets/StarCitizen"
+$artworkArchive = Join-Path $assetSource "Master-Control-Artwork-Source.zip"
 $files = @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json")
 
 if (-not (Test-Path $source)) { throw "Profiles folder not found beside this script: $source" }
-if (-not (Test-Path $assetSource)) { throw "Bundled Star Citizen artwork folder not found beside this script: $assetSource" }
-$assetCount = @(Get-ChildItem -Path $assetSource -Filter "*.png" -File -Recurse).Count
-if ($assetCount -ne 30) { throw "Expected 30 individual Star Citizen artwork images; found $assetCount." }
+if (-not (Test-Path $artworkArchive)) { throw "Bundled Star Citizen artwork archive not found: $artworkArchive" }
+$extractRoot = Join-Path $env:TEMP ("Master-Control-Artwork-" + [guid]::NewGuid().ToString("N"))
+New-Item -ItemType Directory -Path $extractRoot -Force | Out-Null
+Expand-Archive -LiteralPath $artworkArchive -DestinationPath $extractRoot -Force
+$artworkRoot = Join-Path $extractRoot "Master-Control-Artwork"
+if (-not (Test-Path $artworkRoot)) { throw "Artwork archive does not contain Master-Control-Artwork/." }
+$assetCount = @(Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse).Count
+if ($assetCount -ne 30) { throw "Expected 30 Star Citizen artwork images in archive; found $assetCount." }
 $missing = @($files | Where-Object { -not (Test-Path (Join-Path $source $_)) })
 if ($missing.Count -gt 0) { throw "Missing profile file(s): $($missing -join ', ')" }
 
@@ -38,8 +44,9 @@ foreach ($file in $files) {
 
 $assetDestination = Join-Path $dataRoot "assets/StarCitizen"
 New-Item -ItemType Directory -Path $assetDestination -Force | Out-Null
-Copy-Item (Join-Path $assetSource "*") -Destination $assetDestination -Recurse -Force
-Write-Host "Installed 30 Star Citizen key artwork images."
+Copy-Item (Join-Path $artworkRoot "*") -Destination $assetDestination -Recurse -Force
+Remove-Item -LiteralPath $extractRoot -Recurse -Force
+Write-Host "Installed 30 Star Citizen key artwork images from the verified source archive."
 
 $settingsPath = Join-Path $dataRoot "settings.json"
 if ($CleanInstall -or -not (Test-Path $settingsPath)) {
