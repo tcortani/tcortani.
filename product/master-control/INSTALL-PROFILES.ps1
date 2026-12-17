@@ -14,11 +14,16 @@ if (-not (Test-Path $source)) { throw "Profiles folder not found beside this scr
 if (-not (Test-Path $artworkArchive)) { throw "Bundled Star Citizen artwork archive not found: $artworkArchive" }
 $extractRoot = Join-Path $env:TEMP ("Master-Control-Artwork-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $extractRoot -Force | Out-Null
-Expand-Archive -LiteralPath $artworkArchive -DestinationPath $extractRoot -Force
-$artworkRoot = Join-Path $extractRoot "Master-Control-Artwork"
-if (-not (Test-Path $artworkRoot)) { throw "Artwork archive does not contain Master-Control-Artwork/." }
-$assetCount = @(Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse).Count
-if ($assetCount -ne 30) { throw "Expected 30 Star Citizen artwork images in archive; found $assetCount." }
+try {
+    Expand-Archive -LiteralPath $artworkArchive -DestinationPath $extractRoot -Force
+    $artworkRoot = Join-Path $extractRoot "Master-Control-Artwork"
+    if (-not (Test-Path $artworkRoot)) { throw "Artwork archive does not contain Master-Control-Artwork/." }
+    $assetCount = @(Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse).Count
+    if ($assetCount -ne 30) { throw "Expected 30 Star Citizen artwork images in archive; found $assetCount." }
+} catch {
+    if (Test-Path $extractRoot) { Remove-Item -LiteralPath $extractRoot -Recurse -Force }
+    throw
+}
 $missing = @($files | Where-Object { -not (Test-Path (Join-Path $source $_)) })
 if ($missing.Count -gt 0) { throw "Missing profile file(s): $($missing -join ', ')" }
 
