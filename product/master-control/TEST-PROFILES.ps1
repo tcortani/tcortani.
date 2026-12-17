@@ -13,10 +13,10 @@ $appSettingsSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Prof
 $keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
 $smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
 $installerProfileSource = Get-Content (Join-Path $root "INSTALL-PROFILES.ps1") -Raw
-if ($installerProfileSource -notmatch "MasterControlArtworkColorizer" -or
-    $installerProfileSource -notmatch "Recolor\(\$image.FullName, 0, 168, 255\)" -or
-    $installerProfileSource -notmatch "Recolor\(\$image.FullName, 255, 170, 0\)" -or
-    $installerProfileSource -notmatch "SHA256SUMS.txt" -or $installerProfileSource -notmatch "Get-FileHash") {
+if (-not $installerProfileSource.Contains("MasterControlArtworkColorizer") -or
+    -not $installerProfileSource.Contains('Recolor($image.FullName, 0, 168, 255)') -or
+    -not $installerProfileSource.Contains('Recolor($image.FullName, 255, 170, 0)') -or
+    -not $installerProfileSource.Contains("SHA256SUMS.txt") -or -not $installerProfileSource.Contains("Get-FileHash")) {
     throw "The installed Ship Controls and Personal Controls artwork must be recolored to their approved neon themes."
 }
 $sliderInspectorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Inspector/SliderInspectorView.axaml") -Raw
