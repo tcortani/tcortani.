@@ -133,7 +133,7 @@ try {
     }
     if ($expectedHashes.Count -ne 30) { throw "Artwork checksum manifest must contain exactly 30 entries." }
     foreach ($image in $assetImages) {
-        $relativePath = $image.FullName.Substring($artworkRoot.Length).TrimStart([char[]]@([char]92, [char]47)).Replace([char]92, [char]47)
+        $relativePath = [IO.Path]::GetRelativePath($artworkRoot, $image.FullName).Replace([char]92, [char]47)
         if (-not $expectedHashes.ContainsKey($relativePath)) { throw "Artwork checksum missing for $relativePath." }
         $actualHash = (Get-FileHash -LiteralPath $image.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
         if ($actualHash -ne $expectedHashes[$relativePath]) { throw "Artwork checksum mismatch: $relativePath." }
@@ -155,7 +155,7 @@ try {
 
     # Refresh the installed manifest after intentional recoloring.
     $installedHashes = foreach ($image in (Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse | Sort-Object FullName)) {
-        $relativePath = $image.FullName.Substring($artworkRoot.Length).TrimStart([char[]]@([char]92, [char]47)).Replace([char]92, [char]47)
+        $relativePath = [IO.Path]::GetRelativePath($artworkRoot, $image.FullName).Replace([char]92, [char]47)
         $hash = (Get-FileHash -LiteralPath $image.FullName -Algorithm SHA256).Hash.ToLowerInvariant()
         "$hash  $relativePath"
     }
