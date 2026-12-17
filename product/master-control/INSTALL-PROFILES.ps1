@@ -79,8 +79,7 @@ public static class MasterControlArtworkColorizer
     }
 }
 '@
-    $drawingAssembly = [System.Drawing.Bitmap].Assembly.Location
-    Add-Type -TypeDefinition $colorizerSource -ReferencedAssemblies @($drawingAssembly)
+    Add-Type -TypeDefinition $colorizerSource
 }
 
 $files = @(Get-ChildItem -Path $source -Filter "*.json" -File | Sort-Object Name | Select-Object -ExpandProperty Name)
