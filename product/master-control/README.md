@@ -14,10 +14,10 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 
 Start with [QUICKSTART.md](QUICKSTART.md). To get the latest tested Windows package:
 
-1. Open the [Windows build and installer workflow](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml).
+1. Open the [Windows build and installer workflow](https://github.com/tcortani/tcortani./actions/workflows/master-control-build.yml).
 2. Open the newest run marked **Success** (green check).
 3. In **Artifacts**, download **Master-Control-Windows-x64**.
-4. Extract the downloaded ZIP, then run `Master-Control-Setup-*.exe`.
+4. Extract the downloaded ZIP, then run `Master-Control-Setup-2.0.0-dev.exe`.
 
 The package contains the installer, portable build, and profile-only ZIP. GitHub Actions artifacts are retained for **90 days**; use the newest successful run rather than an older download.
 
@@ -35,8 +35,8 @@ See [QUICKSTART.md](QUICKSTART.md) for the detailed sequence, [CUSTOMIZING-PROFI
 
 ## Build and validation
 
-- Automated: [Windows build and installer workflow](.github/workflows/windows-build.yml).
-- Local: run `BUILD-RELEASE-WINDOWS.ps1` on Windows with .NET 10 SDK and Inno Setup 6.
+- Automated: [Windows build and installer workflow](https://github.com/tcortani/tcortani./actions/workflows/master-control-build.yml).
+- Local: run `the workflow's Windows packaging steps` on Windows with .NET 10 SDK and Inno Setup 6.
 - Profile validation: run `TEST-PROFILES.ps1`.
 
 See [BUILD-AND-TEST.md](BUILD-AND-TEST.md).
