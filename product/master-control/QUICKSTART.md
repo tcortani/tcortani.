@@ -4,11 +4,11 @@ This guide takes you from download to a cautious first in-game test. Keep your n
 
 ## 1. Download and install
 
-1. Open the [Windows build and installer workflow](https://github.com/tcortani/MasterHub/actions/workflows/windows-build.yml).
+1. Open the [Windows build and installer workflow](https://github.com/tcortani/tcortani./actions/workflows/master-control-build.yml).
 2. Open the newest run with a green **Success** status.
 3. Scroll to **Artifacts** and download **Master-Control-Windows-x64**.
 4. Extract the ZIP you downloaded.
-5. Run `Master-Control-Setup-*.exe` and follow the installer.
+5. Run `Master-Control-Setup-2.0.0-dev.exe` and follow the installer.
 
 The package includes Master Control and Windows Controls and both Star Citizen profiles. Setup starts with clean MasterHub user data: if %APPDATA%\\MasterHub already exists, the installer moves that entire folder to a timestamped %APPDATA%\\MasterHub-backup-before-clean-install-* folder before installing. The old settings and profiles are not imported. The backup is retained in case you need to recover anything manually. A separate profile-install step is not required. The app is published self-contained for Windows x64, so a separate .NET runtime installation should not be needed.
 
