@@ -5,19 +5,19 @@ namespace MasterHub.Core.StarCitizen;
 /// The bottom OFF zone disengages output; a wider engage threshold provides hysteresis.
 /// The first sample after startup, profile changes, or game refocus is pickup-only.
 /// </summary>
-internal sealed class StarCitizenFaderPickupState
+public sealed class StarCitizenFaderPickupState
 {
-    internal const int DisengageThreshold = 5;
-    internal const int EngageThreshold = 8;
+    public const int DisengageThreshold = 5;
+    public const int EngageThreshold = 8;
     private const int DetentPercent = 10;
 
     private bool _engaged;
     private int? _lastDetent;
 
-    internal bool IsEngaged => _engaged;
+    public bool IsEngaged => _engaged;
 
     /// <summary>Returns a relative detent delta. Null means OFF, pickup, or no change.</summary>
-    internal int? Observe(int percent)
+    public int? Observe(int percent)
     {
         int value = Math.Clamp(percent, 0, 100);
 
@@ -47,7 +47,7 @@ internal sealed class StarCitizenFaderPickupState
         return delta;
     }
 
-    internal void Reset()
+    public void Reset()
     {
         _engaged = false;
         _lastDetent = null;
