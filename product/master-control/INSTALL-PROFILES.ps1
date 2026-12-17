@@ -52,14 +52,14 @@ if ($CleanInstall -or -not (Test-Path $settingsPath)) {
     }
     $json = $firstRunSettings | ConvertTo-Json -Depth 5
     [System.IO.File]::WriteAllText($settingsPath, $json, [System.Text.UTF8Encoding]::new($false))
-    Write-Host "Initialized Windows Controls as the default desktop profile."
+    Write-Host "Initialized Windows Controls as the active desktop profile; Ship Controls remains the Star Citizen Home/default profile."
 } else {
     Write-Host "Preserved existing Master Control settings."
 }
 
 Write-Host ""
 if ($CleanInstall) {
-    Write-Host "Clean Master Control setup complete. Windows Controls is the default desktop profile."
+    Write-Host "Clean Master Control setup complete. Windows Controls is the active desktop profile; Ship Controls remains the Star Citizen Home/default profile."
 } else {
     Write-Host "Profile/artwork update complete. Existing settings and existing profile customizations were preserved; missing profiles were added."
 }
