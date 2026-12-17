@@ -154,8 +154,28 @@ public partial class CanvasViewModel
         if (restored == null)
             return;
 
+        // Preserve the user's current page/folder context while replacing the complete profile state.
+        int pageIndex = CurrentPageIndex;
+        string? folderId = CurrentFolderId;
+        string folderName = CurrentFolderName;
+        var navigationStack = _navStack.ToArray();
+
         _profileService.SaveProfile(restored);
         ApplyProfile(restored, saveCurrent: false, preserveHistory: true);
+
+        _navStack.Clear();
+        for (int i = navigationStack.Length - 1; i >= 0; i--)
+            _navStack.Push(navigationStack[i]);
+
+        CurrentPageIndex = Math.Clamp(pageIndex, 0, Math.Max(0, restored.Pages.Count - 1));
+        var restoredFolder = string.IsNullOrEmpty(folderId)
+            ? null
+            : restored.Folders?.FirstOrDefault(folder => folder.Id == folderId);
+        CurrentFolderId = restoredFolder?.Id;
+        CurrentFolderName = restoredFolder?.Name ?? "";
+        LoadCurrentViewKeys(restored);
+        NotifyNavProperties();
+
         _historyView = restored.Id;
         NotifyEditState();
     }
