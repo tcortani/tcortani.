@@ -205,6 +205,7 @@ public partial class ProfilesPageViewModel : ObservableObject
         string name = string.IsNullOrWhiteSpace(NewProfileName) ? $"Profil {Profiles.Count + 1}" : NewProfileName.Trim();
         var created = _profileService.CreateProfile(name, setAsActive: true);
         NewProfileName = "";
+        _starCitizenProfiles?.RecordManualProfileSelection(created.Id);
         RememberManualPick(created.Id);
         RefreshProfiles();
         ProfileActivatedCallback?.Invoke(created);
