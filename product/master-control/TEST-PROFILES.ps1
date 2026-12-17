@@ -1,6 +1,7 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
-$deckSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Actions/DeckActionType.cs") -Raw
+$engineRoot = (Resolve-Path (Join-Path $root "../..")).Path
+$deckSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Actions/DeckActionType.cs") -Raw
 $audioSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Audio/AudioSessionItem.cs") -Raw
 $dialInputSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.ControlInput.cs") -Raw
 $bridgeSource = Get-Content (Join-Path $root "engine/src/MasterHub.Core/Rendering/ButtonImageRenderer.CommandBridge.cs") -Raw
@@ -8,7 +9,7 @@ $initSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewMo
 $profileLoadSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Profile.cs") -Raw
 $sliderInspectorSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/Views/Inspector/SliderInspectorView.axaml") -Raw
 $sliderViewModelSource = Get-Content (Join-Path $root "engine/src/MasterHub.Avalonia/ViewModels/SliderItemViewModel.cs") -Raw
-$faderSource = (Get-ChildItem (Join-Path $root "engine/src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
+$faderSource = (Get-ChildItem (Join-Path $engineRoot "src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
 $iconResourcePath = Join-Path $root "engine/src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
 if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
@@ -86,8 +87,8 @@ foreach ($item in $profiles) {
     $p = Get-Content $item.Path -Raw | ConvertFrom-Json
     if ($p.Id -ne $item.Id) { throw "Unexpected profile id in $($item.Path)" }
     if ($p.Name -ne $item.Name) { throw "Unexpected profile name in $($item.Path)" }
-    if ($item.Id -eq "windows-controls" -and -not $p.IsDefault) { throw "Windows Controls must be the default/fallback profile." }
-    if ($item.Id -ne "windows-controls" -and $p.IsDefault) { throw "$($item.Name) must not be the default profile." }
+    if ($item.Id -eq "star-citizen-cockpit" -and -not $p.IsDefault) { throw "Ship Controls must be the Home/default profile." }
+    if ($item.Id -ne "star-citizen-cockpit" -and $p.IsDefault) { throw "$($item.Name) must not be the Home/default profile." }
     if ($item.Id -eq "personal-controls") {
         if (@($p.SmartRules | Where-Object { $_.IsEnabled -and $_.ProfileId -eq "personal-controls" -and $_.ProcessName -eq "StarCitizen" }).Count -ne 1) { throw "Personal Controls must activate when StarCitizen is the foreground process." }
     } elseif (@($p.SmartRules | Where-Object { $_.IsEnabled }).Count -gt 0) {
