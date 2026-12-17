@@ -81,6 +81,12 @@ public class WindowsSystemControlService : ISystemControlService
     [DllImport("user32.dll", CharSet = CharSet.Auto)]
     private static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
 
+    [DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr hWnd);
+
     private const uint WM_CLOSE = 0x0010;
 
     [DllImport("user32.dll", SetLastError = true)]
@@ -228,6 +234,27 @@ public class WindowsSystemControlService : ISystemControlService
                 FileName = path,
                 UseShellExecute = true
             });
+        }
+        catch { }
+    }
+
+    public void FocusApplication(string processName)
+    {
+        if (string.IsNullOrWhiteSpace(processName)) return;
+        string name = System.IO.Path.GetFileNameWithoutExtension(processName.Trim());
+        try
+        {
+            foreach (var process in Process.GetProcessesByName(name))
+            {
+                using (process)
+                {
+                    IntPtr window = process.MainWindowHandle;
+                    if (window == IntPtr.Zero) continue;
+                    ShowWindow(window, 9); // SW_RESTORE
+                    SetForegroundWindow(window);
+                    return;
+                }
+            }
         }
         catch { }
     }
