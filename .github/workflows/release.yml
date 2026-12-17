@@ -34,6 +34,21 @@ jobs:
           Get-ChildItem publish -Directory | Remove-Item -Recurse -Force
           Get-ChildItem publish | Format-Table Name, Length
 
+      - name: Stage Master Control profiles and artwork
+        shell: pwsh
+        run: |
+          $product = "product/master-control"
+          New-Item -ItemType Directory -Path "publish/profiles", "publish/assets/StarCitizen" -Force | Out-Null
+          Copy-Item "$product/Profiles/*.json" "publish/profiles/" -Force
+          $extract = Join-Path $env:RUNNER_TEMP "master-control-artwork"
+          Expand-Archive -LiteralPath "$product/assets/StarCitizen/Master-Control-Artwork-Source.zip" -DestinationPath $extract -Force
+          $artwork = Join-Path $extract "Master-Control-Artwork"
+          $pngs = @(Get-ChildItem -Path $artwork -Filter "*.png" -File -Recurse)
+          if ($pngs.Count -ne 30) { throw "Expected 30 artwork images; found $($pngs.Count)." }
+          Copy-Item (Join-Path $artwork "*") "publish/assets/StarCitizen/" -Recurse -Force
+          if (@(Get-ChildItem "publish/assets/StarCitizen" -Filter "*.png" -File -Recurse).Count -ne 30) { throw "Artwork staging did not produce 30 PNG files." }
+          Get-ChildItem publish/profiles, publish/assets/StarCitizen -Recurse | Format-Table FullName, Length
+
       - name: Installer (Inno Setup)
         shell: pwsh
         run: |
