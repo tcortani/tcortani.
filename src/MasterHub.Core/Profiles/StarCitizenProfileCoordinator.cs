@@ -76,9 +76,7 @@ public sealed class StarCitizenProfileCoordinator
         if (string.IsNullOrWhiteSpace(profileId)) return;
         lock (_gate)
         {
-            if (EqualsId(profileId, ShipProfileId) || EqualsId(profileId, PersonalProfileId))
-                return;
-            if (EqualsId(profileId, DesktopProfileId))
+            if (!EqualsId(profileId, ShipProfileId) && !EqualsId(profileId, PersonalProfileId))
                 _isStarCitizenForeground = false;
         }
     }
