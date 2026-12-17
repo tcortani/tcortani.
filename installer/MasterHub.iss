@@ -34,6 +34,9 @@ OutputBaseFilename=Master-Control-Setup-{#AppVersion}
 
 [Tasks]
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
+; On a first install, archive any orphaned/incomplete prior data and start with clean product defaults.
+; On an in-place upgrade, this task is hidden and existing profiles/settings are preserved.
+Name: "cleanprofiledata"; Description: "Start fresh: archive previous Master Control profiles and settings"; Check: not FileExists(ExpandConstant('{app}\\MasterHub.Avalonia.exe'))
 
 [Files]
 Source: "{#SourceDir}\MasterHub.Avalonia.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -72,12 +75,29 @@ begin
     RaiseException('Could not back up existing profile: ' + ExistingPath);
 end;
 
+procedure ArchivePreviousMasterHubData;
+var
+  DataDir, BackupDir: String;
+begin
+  DataDir := ExpandConstant('{userappdata}\\MasterHub');
+  if not DirExists(DataDir) then exit;
+  BackupDir := ExpandConstant('{userappdata}\\MasterHub-backup-before-clean-install-') +
+    GetDateTimeString('yyyymmdd-hhnnss', '-', '-');
+  if not RenameFile(DataDir, BackupDir) then
+    RaiseException('Could not archive existing Master Control data: ' + DataDir);
+end;
+
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssInstall then
   begin
-    BackupOneProfile('windows-controls.json');
-    BackupOneProfile('star-citizen-cockpit.json');
-    BackupOneProfile('personal-controls.json');
+    if WizardIsTaskSelected('cleanprofiledata') then
+      ArchivePreviousMasterHubData
+    else
+    begin
+      BackupOneProfile('windows-controls.json');
+      BackupOneProfile('star-citizen-cockpit.json');
+      BackupOneProfile('personal-controls.json');
+    end;
   end;
 end;
