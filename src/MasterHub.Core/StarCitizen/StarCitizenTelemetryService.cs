@@ -220,7 +220,17 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
     private void Publish(StarCitizenTelemetrySnapshot snapshot)
     {
         lock (_gate) _latest = snapshot;
-        try { Updated?.Invoke(snapshot); } catch { }
+
+        var handlers = Updated;
+        if (handlers == null) return;
+        foreach (Action<StarCitizenTelemetrySnapshot> handler in handlers.GetInvocationList())
+        {
+            try { handler(snapshot); }
+            catch (Exception ex)
+            {
+                System.Diagnostics.Debug.WriteLine($"[StarCitizenTelemetry] Subscriber failed: {ex.Message}");
+            }
+        }
     }
 
     private static async Task<bool> ReadExactAsync(Stream stream, byte[] buffer, CancellationToken ct)
