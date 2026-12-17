@@ -250,7 +250,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
 
     internal static StarCitizenTelemetryFrame ParseFrame(byte[] data)
     {
-        bool hasVehicle = false, hasWeapons = false, hasActor = false, hasGame = false;
+        bool hasVehicleSection = false, hasWeaponsSection = false, hasActorSection = false, hasGameSection = false;
         string? shipName = null, shipClass = null, masterMode = null, operatorMode = null, quantumState = null, destination = null, gameMode = null;
         float? speed = null, hydrogen = null, quantumFuel = null, altitude = null, vertical = null, heading = null, shields = null, hull = null, eta = null;
         bool? gear = null, vtol = null, engines = null, weaponsOnline = null, shieldsOnline = null, coolers = null;
@@ -263,10 +263,10 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
             if (wire != 2 || nested == null) continue;
             switch (field)
             {
-                case 3: hasVehicle = true; ParseVehicleFrame(nested, ref shipName, ref shipClass, ref masterMode, ref speed, ref hydrogen, ref quantumFuel, ref altitude, ref vertical, ref heading, ref shields, ref hull, ref quantumState, ref destination, ref eta, ref gear, ref vtol, ref engines, ref weaponsOnline, ref shieldsOnline, ref coolers); break;
-                case 4: hasWeapons = true; ParseWeapons(nested, ref ready, ref total, ref decoys, ref noise, ref hasWeapons, ref hasDecoys, ref hasNoise); break;
-                case 6: hasActor = true; operatorMode = ParseActor(nested); break;
-                case 9: hasGame = true; gameMode = ParseGame(nested); break;
+                case 3: hasVehicleSection = true; ParseVehicleFrame(nested, ref shipName, ref shipClass, ref masterMode, ref speed, ref hydrogen, ref quantumFuel, ref altitude, ref vertical, ref heading, ref shields, ref hull, ref quantumState, ref destination, ref eta, ref gear, ref vtol, ref engines, ref weaponsOnline, ref shieldsOnline, ref coolers); break;
+                case 4: hasWeaponsSection = true; ParseWeapons(nested, ref ready, ref total, ref decoys, ref noise, ref hasWeapons, ref hasDecoys, ref hasNoise); break;
+                case 6: hasActorSection = true; operatorMode = ParseActor(nested); break;
+                case 9: hasGameSection = true; gameMode = ParseGame(nested); break;
             }
         }
 
@@ -277,7 +277,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
             hasWeapons && total > 0 ? ready : null, hasWeapons && total > 0 ? total : null,
             hasDecoys ? decoys : null, hasNoise ? noise : null,
             quantumState, destination, eta, gear, vtol, engines, weaponsOnline, shieldsOnline, coolers, gameMode);
-        return new StarCitizenTelemetryFrame(snapshot, hasVehicle, hasWeapons, hasActor, hasGame);
+        return new StarCitizenTelemetryFrame(snapshot, hasVehicleSection, hasWeaponsSection, hasActorSection, hasGameSection);
     }
 
     private static void ParseVehicleFrame(byte[] data, ref string? name, ref string? shipClass, ref string? mode,
