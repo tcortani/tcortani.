@@ -4,7 +4,7 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 
 ## Included
 - Self-contained Windows x64 installer and portable build.
-- Three bundled profiles: **Windows Controls** (default desktop), **Ship Controls** (blue/cyan), and **Personal Controls** (amber/gold).
+- Three bundled profiles: **Ship Controls** (blue/cyan, Star Citizen Home/default), **Personal Controls** (amber/gold, on-foot game profile), and **Windows Controls** (desktop startup).
 - Fifteen LCD keys in each profile, with bundled Lucide vector icons.
 - Star Citizen automatically activates Personal Controls when `StarCitizen.exe` is foreground. Dial press switches between Personal Controls and Ship Controls; dial rotation cycles six Command Bridge views.
 - Five Ship Controls faders send configured keyboard hotkeys only while Star Citizen is the foreground application. They are stepped hotkey controls, **not analog axes**.
@@ -19,7 +19,7 @@ Start with [QUICKSTART.md](QUICKSTART.md). To get the latest tested Windows pack
 3. In **Artifacts**, download **Master-Control-Windows-x64**.
 4. Extract the downloaded ZIP, then run `Master-Control-Setup-2.0.0-dev.exe`.
 
-The package contains the installer, portable build, and profile-only ZIP. GitHub Actions artifacts are retained for **90 days**; use the newest successful run rather than an older download.
+The workflow artifact contains the installer and portable package. Both include the application, profiles, default settings, and artwork. GitHub Actions artifacts are retained for **90 days**; use the newest successful run rather than an older download.
 
 ## First-run checklist
 
@@ -36,7 +36,7 @@ See [QUICKSTART.md](QUICKSTART.md) for the detailed sequence, [CUSTOMIZING-PROFI
 ## Build and validation
 
 - Automated: [Windows build and installer workflow](https://github.com/tcortani/tcortani./actions/workflows/master-control-build.yml).
-- Local: run `the workflow's Windows packaging steps` on Windows with .NET 10 SDK and Inno Setup 6.
+- Local build/test: run `dotnet build MasterHub.slnx --nologo -c Release` and `./.github/scripts/run-tests.ps1` from the repository root on Windows.
 - Profile validation: run `TEST-PROFILES.ps1`.
 
 See [BUILD-AND-TEST.md](BUILD-AND-TEST.md).
