@@ -503,6 +503,11 @@ public static partial class ButtonImageRenderer
     {
         if (string.IsNullOrWhiteSpace(path)) return null;
 
+        // Installed product artwork uses a logical asset URI in portable profile JSON.
+        // Resolve it to the per-user asset directory before checking for a file.
+        path = MasterHubAssetPathResolver.Resolve(path);
+        if (string.IsNullOrWhiteSpace(path)) return null;
+
         // Profile icon references (for example, "lucide:hand") are library identifiers, not file paths.
         // Resolve them before the ordinary file-existence check so built-in profile icons are actually drawn.
         if (path.StartsWith(IconRef.LucidePrefix, StringComparison.OrdinalIgnoreCase))
