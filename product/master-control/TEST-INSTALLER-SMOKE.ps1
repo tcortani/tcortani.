@@ -19,9 +19,9 @@ try {
     & $installer /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- "/DIR=$installDir"
     if ($LASTEXITCODE -ne 0) { throw "First install failed with exit code $LASTEXITCODE." }
 
-    $archives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter $backupPattern)
-    if ($archives.Count -ne 1) { throw "First install did not archive the previous data directory exactly once." }
-    if ([IO.File]::ReadAllText((Join-Path $archives[0].FullName "profiles/windows-controls.json")) -ne "stale-profile-sentinel") {
+    $newArchives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter $backupPattern | Where-Object { $_.FullName -notin $existingArchives })
+    if ($newArchives.Count -ne 1) { throw "First install did not create exactly one new archive of the previous data directory." }
+    if ([IO.File]::ReadAllText((Join-Path $newArchives[0].FullName "profiles/windows-controls.json")) -ne "stale-profile-sentinel") {
         throw "First-install archive did not preserve the old profile."
     }
 
@@ -47,12 +47,16 @@ try {
     $updatedSettings = Get-Content (Join-Path $dataRoot "settings.json") -Raw | ConvertFrom-Json
     if ($updatedSettings.UserMarker -ne "preserve-on-update") { throw "Update overwrote user settings." }
 
+    $installedApp = Join-Path $installDir "MasterHub.Avalonia.exe"
+    if (-not (Test-Path $installedApp)) { throw "Master Control application executable was not installed." }
     $uninstaller = Join-Path $installDir "unins000.exe"
     if (-not (Test-Path $uninstaller)) { throw "Uninstaller was not installed." }
     & $uninstaller /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
     if ($LASTEXITCODE -ne 0) { throw "Uninstall failed with exit code $LASTEXITCODE." }
     if (-not (Test-Path (Join-Path $dataRoot "settings.json"))) { throw "Uninstall removed user settings." }
     if (-not (Test-Path (Join-Path $profileDir "windows-controls.json"))) { throw "Uninstall removed user profiles." }
+    $remainingArtwork = @(Get-ChildItem (Join-Path $dataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse).Count
+    if ($remainingArtwork -ne 30) { throw "Uninstall removed user artwork or changed its contents; $remainingArtwork PNG files remain." }
 
     Write-Host "PASS: first install archives orphaned prior data and seeds clean Master Control defaults."
     Write-Host "PASS: update preserves customized profiles and settings."
