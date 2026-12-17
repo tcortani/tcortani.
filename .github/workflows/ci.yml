@@ -16,13 +16,20 @@ jobs:
   build-test:
     runs-on: windows-latest
     steps:
+      # The repository name ends with a period. Use an explicit checkout
+      # directory so Windows does not normalize/reject the default path.
       - uses: actions/checkout@v7
+        with:
+          path: source
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
           cache: true
-          cache-dependency-path: '**/*.csproj'
-      - run: dotnet build MasterHub.slnx --nologo -c Release
+          cache-dependency-path: 'source/**/*.csproj'
+      - name: Build
+        working-directory: source
+        run: dotnet build MasterHub.slnx --nologo -c Release
       - name: Test
+        working-directory: source
         shell: pwsh
-        run: ./.github/scripts/run-tests.ps1
+        run: ./\.github/scripts/run-tests.ps1
