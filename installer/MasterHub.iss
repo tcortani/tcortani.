@@ -47,6 +47,7 @@ Source: "{#SourceDir}\profiles\star-citizen-cockpit.json"; DestDir: "{userappdat
 Source: "{#SourceDir}\profiles\windows-controls.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "{#SourceDir}\assets\StarCitizen\*"; DestDir: "{userappdata}\MasterHub\assets\StarCitizen"; Flags: ignoreversion recursesubdirs createallsubdirs uninsneveruninstall
 Source: "{#SourceDir}\profiles\personal-controls.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "{#SourceDir}\settings.json"; DestDir: "{userappdata}\MasterHub"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 
