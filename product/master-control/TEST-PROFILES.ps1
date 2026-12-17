@@ -7,6 +7,9 @@ $dialInputSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Vi
 $bridgeSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Rendering/ButtonImageRenderer.CommandBridge.cs") -Raw
 $initSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Initialization.cs") -Raw
 $profileLoadSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.Profile.cs") -Raw
+$coordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenProfileCoordinator.cs") -Raw
+$keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
+$smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
 $sliderInspectorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Inspector/SliderInspectorView.axaml") -Raw
 $sliderViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/SliderItemViewModel.cs") -Raw
 $faderSource = (Get-ChildItem (Join-Path $engineRoot "src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
@@ -16,6 +19,9 @@ if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch 
 }
 if ($profileLoadSource -notmatch "targetSlider.SetTarget\(s.TargetType, s.TargetProcessName" -or $profileLoadSource -match "targetSlider.SelectedTarget = s.DisplayTarget") {
     throw "Loading a profile must preserve the typed fader target and Star Citizen hotkey payload."
+}
+if ($coordinatorSource -notmatch "TryResolveInGameToggle" -or $coordinatorSource -notmatch "DesktopProfileId" -or $keyActionSource -notmatch "persist: !transientGameToggle" -or $smartProfileViewModelSource -notmatch "ObserveAutomaticProfileRequest") {
+    throw "The Star Citizen profile coordinator must own foreground context and make only validated in-game dial toggles transient."
 }
 if ($sliderInspectorSource -notmatch "StarCitizenIncreaseHotkey" -or $sliderInspectorSource -notmatch "StarCitizenDecreaseHotkey" -or $sliderInspectorSource -notmatch "Binding Red" -or $sliderInspectorSource -notmatch "Binding Green" -or $sliderInspectorSource -notmatch "Binding Blue") {
     throw "The fader inspector must expose editable increase/decrease hotkeys and direct RGB channel controls."
