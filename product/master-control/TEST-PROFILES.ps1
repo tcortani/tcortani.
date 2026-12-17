@@ -189,7 +189,7 @@ foreach ($item in $profiles) {
         $expectedFaders = @(
             @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
             @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
-            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
+            @{ Type = "Process"; Target = "SC|WEAPONS|F5|Alt+F5"; Label = "WEAPONS" },
             @{ Type = "Process"; Target = "SC|SPEED LIMITER|Alt+F8|Alt+F9"; Label = "SPEED LIMITER" },
             @{ Type = "Process"; Target = "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11"; Label = "ACCELERATION LIMITER" }
         )

@@ -314,9 +314,9 @@
     },
     {
       "Index": 2,
-      "TargetType": "None",
-      "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "TargetType": "Process",
+      "TargetProcessName": "SC|WEAPONS|F5|Alt+F5",
+      "DisplayTarget": "WEAPONS",
       "ColorHex": "#00A8FF",
       "Brightness": 75
     },
