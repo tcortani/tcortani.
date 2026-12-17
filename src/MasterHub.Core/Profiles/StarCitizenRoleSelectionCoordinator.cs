@@ -223,3 +223,37 @@ public sealed class StarCitizenRoleSelectionCoordinator
     private static bool EqualsId(string? left, string? right) =>
         string.Equals(left, right, StringComparison.OrdinalIgnoreCase);
 }
+
+/// <summary>
+/// Candidate continuous functions for the five physical faders. Labels are advisory only:
+/// a role with an unverified game binding remains TargetType.None and displays BIND REQUIRED.
+/// </summary>
+public static class StarCitizenRoleFaderCatalog
+{
+    private static readonly string[] Empty = { "", "", "", "", "" };
+
+    public static IReadOnlyList<string> GetFunctionLabels(string? jobId, string? stationId = null)
+    {
+        if (string.Equals(jobId, "pilot", StringComparison.OrdinalIgnoreCase))
+            return new[] { "", "", "", "SHIP SPEED LIMITER", "ACCELERATION LIMITER" };
+        if (string.Equals(jobId, "turret-gunner", StringComparison.OrdinalIgnoreCase))
+            return new[] { "TURRET SPEED LIMITER", "OPTIC ZOOM", "", "", "" };
+        if (string.Equals(jobId, "salvage-operator", StringComparison.OrdinalIgnoreCase))
+        {
+            if (string.Equals(stationId, "salvage-remote-turret", StringComparison.OrdinalIgnoreCase))
+                return new[] { "TURRET SPEED LIMITER", "OPTIC ZOOM", "", "", "" };
+            return new[] { "SALVAGE BEAM SPACING", "TRACTOR BEAM DISTANCE", "", "", "" };
+        }
+        if (string.Equals(jobId, "cargo-operator", StringComparison.OrdinalIgnoreCase))
+            return string.Equals(stationId, "tractor-beam", StringComparison.OrdinalIgnoreCase)
+                ? new[] { "TRACTOR BEAM DISTANCE", "", "", "", "" }
+                : Empty;
+        if (string.Equals(jobId, "mining-operator", StringComparison.OrdinalIgnoreCase))
+            return new[] { "MINING LASER POWER", "", "", "", "" };
+        if (string.Equals(jobId, "driver", StringComparison.OrdinalIgnoreCase))
+            return new[] { "VEHICLE SPEED", "BRAKE MODULATION", "STEERING AXIS (IF SUPPORTED)", "", "" };
+        if (string.Equals(jobId, "power-suit-operator", StringComparison.OrdinalIgnoreCase))
+            return new[] { "MOVEMENT SPEED", "TOOL CONTROL (IF SUPPORTED)", "", "", "" };
+        return Empty;
+    }
+}

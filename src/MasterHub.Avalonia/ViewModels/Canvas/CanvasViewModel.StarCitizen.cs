@@ -6,6 +6,7 @@ using System.ComponentModel;
 using System.Threading;
 using Avalonia.Threading;
 using MasterHub.Core.Rendering;
+using MasterHub.Core.Audio;
 using MasterHub.Core.Profiles;
 using MasterHub.Core.StarCitizen;
 
@@ -198,6 +199,7 @@ public partial class CanvasViewModel
             : "";
         RoleSelection.SelectVehicle(profileId, vehicleIdentity);
         UpdateCommandBridgeModeForRole();
+        ApplyRoleFaderConfiguration();
     }
 
     private bool PreviewStarCitizenJob(int delta)
@@ -229,6 +231,7 @@ public partial class CanvasViewModel
         if (!RoleSelection.ConfirmJob()) return;
         _profileService.SaveAppSettings(_profileService.GetAppSettings());
         UpdateCommandBridgeModeForRole();
+        ApplyRoleFaderConfiguration();
         var job = RoleSelection.ActiveJob;
         var station = RoleSelection.ActiveStation;
         if (job == null || station == null) return;
@@ -239,6 +242,7 @@ public partial class CanvasViewModel
     {
         if (!RoleSelection.ConfirmStation()) return;
         _profileService.SaveAppSettings(_profileService.GetAppSettings());
+        ApplyRoleFaderConfiguration();
         var job = RoleSelection.ActiveJob;
         var station = RoleSelection.ActiveStation;
         if (job == null || station == null) return;
@@ -307,6 +311,45 @@ public partial class CanvasViewModel
         _roleSelectorPreviewTimer?.Stop();
         if (_starCitizenRoleSelection != null) _starCitizenRoleSelection.CancelPreview();
         _roleSelectorPreviewActive = false;
+    }
+
+    private void ApplyRoleFaderConfiguration()
+    {
+        var profile = _profileService.GetActiveProfile();
+        var job = RoleSelection.ActiveJob;
+        var station = RoleSelection.ActiveStation;
+        var labels = StarCitizenRoleFaderCatalog.GetFunctionLabels(job?.Id, station?.Id);
+        bool disablePilotTargets = string.Equals(profile.Id, StarCitizenProfileCoordinator.ShipProfileId, StringComparison.OrdinalIgnoreCase)
+            && !string.Equals(job?.Id, "pilot", StringComparison.OrdinalIgnoreCase);
+
+        bool wasApplyingProfile = _isApplyingProfile;
+        _isApplyingProfile = true;
+        try
+        {
+            for (int i = 0; i < Sliders.Count; i++)
+            {
+                var slider = Sliders[i];
+                if (disablePilotTargets)
+                {
+                    slider.SetTarget(AudioTargetType.None, "", "UNASSIGNED");
+                }
+                else if (i < profile.Sliders.Count)
+                {
+                    var configured = profile.Sliders[i];
+                    slider.SetTarget(configured.TargetType, configured.TargetProcessName, configured.DisplayTarget);
+                }
+
+                string candidate = i < labels.Count ? labels[i] : "";
+                slider.RoleFunctionLabel = string.IsNullOrWhiteSpace(candidate)
+                    ? ""
+                    : slider.HasTarget ? candidate : candidate + "\nBIND REQUIRED";
+            }
+        }
+        finally
+        {
+            _isApplyingProfile = wasApplyingProfile;
+        }
+        ResetStarCitizenFaderPickupStates();
     }
 
     private void UpdateCommandBridgeModeForRole()

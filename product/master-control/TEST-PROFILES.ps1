@@ -10,6 +10,8 @@ $profileLoadSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/
 $coordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenProfileCoordinator.cs") -Raw
 $roleCoordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenRoleSelectionCoordinator.cs") -Raw
 $appSettingsSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/AppSettingsModel.cs") -Raw
+$starCitizenViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.StarCitizen.cs") -Raw
+$slidersViewSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Canvas/SlidersModuleView.axaml") -Raw
 $keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
 $smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
 $installerProfileSource = Get-Content (Join-Path $root "INSTALL-PROFILES.ps1") -Raw
@@ -40,7 +42,10 @@ if ($roleCoordinatorSource -notmatch "PreviewJob" -or $roleCoordinatorSource -no
     $dialInputSource -notmatch "PreviewStarCitizenJob" -or $dialInputSource -notmatch "ConfirmStarCitizenStation" -or
     $profileLoadSource -notmatch "LoadStarCitizenRoleSelection" -or $profileLoadSource -notmatch "RenderCommandBridge" -or
     $bridgeSource -notmatch "RenderRoleSelectorDial" -or $bridgeSource -notmatch "ACTIVE JOB" -or
-    $bridgeSource -notmatch "PENDING SELECTION" -or $bridgeSource -notmatch "MAIN DIAL") {
+    $bridgeSource -notmatch "PENDING SELECTION" -or $bridgeSource -notmatch "MAIN DIAL" -or
+    $starCitizenViewModelSource -notmatch "ApplyRoleFaderConfiguration" -or $starCitizenViewModelSource -notmatch "BIND REQUIRED" -or
+    $roleCoordinatorSource -notmatch "StarCitizenRoleFaderCatalog" -or $sliderViewModelSource -notmatch "FunctionDisplay" -or
+    $slidersViewSource -notmatch "FunctionDisplay") {
     throw "Star Citizen vehicle/job/station selectors must preview, confirm, persist per vehicle, and clearly distinguish active from pending choices."
 }
 if ($coordinatorSource -notmatch "TryResolveInGameToggle" -or $coordinatorSource -notmatch "DesktopProfileId" -or $coordinatorSource -notmatch "profileId = ShipProfileId" -or $keyActionSource -notmatch "persist: !transientGameToggle" -or $smartProfileViewModelSource -notmatch "ObserveAutomaticProfileRequest") {
@@ -181,15 +186,17 @@ foreach ($item in $profiles) {
     }
     if ($item.Id -eq "star-citizen-cockpit") {
         $expectedFaders = @(
-            "SC|ENGINES|F6|Alt+F6",
-            "SC|SHIELDS|F7|Alt+F7",
-            "SC|WEAPONS|F5|Alt+F5",
-            "SC|SPEED LIMITER|Alt+F8|Alt+F9",
-            "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11"
+            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
+            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
+            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
+            @{ Type = "Process"; Target = "SC|SPEED LIMITER|Alt+F8|Alt+F9"; Label = "SPEED LIMITER" },
+            @{ Type = "Process"; Target = "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11"; Label = "ACCELERATION LIMITER" }
         )
         for ($i = 0; $i -lt 5; $i++) {
-            if ($p.Sliders[$i].Index -ne $i -or $p.Sliders[$i].TargetType -ne "Process" -or $p.Sliders[$i].TargetProcessName -ne $expectedFaders[$i]) {
-                throw "$($item.Name) fader $($i + 1) does not match its approved Star Citizen assignment."
+            $expected = $expectedFaders[$i]
+            if ($p.Sliders[$i].Index -ne $i -or $p.Sliders[$i].TargetType -ne $expected.Type -or
+                $p.Sliders[$i].TargetProcessName -ne $expected.Target -or $p.Sliders[$i].DisplayTarget -ne $expected.Label) {
+                throw "$($item.Name) fader $($i + 1) does not match its approved continuous-control assignment."
             }
         }
     } elseif ($item.Id -eq "personal-controls") {

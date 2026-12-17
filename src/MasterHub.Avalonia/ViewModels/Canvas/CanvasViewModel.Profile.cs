@@ -329,7 +329,6 @@ public partial class CanvasViewModel
         try
         {
             LoadCurrentViewKeys(profile);
-            LoadStarCitizenRoleSelection(profile.Id);
 
             foreach (var s in profile.Sliders)
             {
@@ -406,6 +405,7 @@ public partial class CanvasViewModel
             _deviceService.ManualRotationAngle = profile.ManualRotationAngle;
             UpdateRotationDisplayState(_deviceService.EffectiveRotationAngle);
 
+            LoadStarCitizenRoleSelection(profile.Id);
             _hasLoadedProfile = true;
             _loadedProfileId = profile.Id;
             PushAllHardwareState();
