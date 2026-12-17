@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using Microsoft.Win32;
 using System.Threading;
 
 namespace MasterHub.Core.SystemControl;
@@ -227,6 +228,20 @@ public class WindowsSystemControlService : ISystemControlService
     public void OpenApplication(string path)
     {
         if (string.IsNullOrWhiteSpace(path)) return;
+
+        // The packaged Windows Controls profile uses this logical target so it works
+        // with RSI Launcher installations in non-default folders as well.
+        if (string.Equals(path.Trim(), "rsi-launcher", StringComparison.OrdinalIgnoreCase))
+        {
+            path = FindRsiLauncherExecutable() ?? "";
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                OpenWebsite("https://robertsspaceindustries.com/download");
+                return;
+            }
+        }
+
+        path = Environment.ExpandEnvironmentVariables(path);
         try
         {
             Process.Start(new ProcessStartInfo
@@ -236,6 +251,79 @@ public class WindowsSystemControlService : ISystemControlService
             });
         }
         catch { }
+    }
+
+    private static string? FindRsiLauncherExecutable()
+    {
+        string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        string programFilesX86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+
+        var candidates = new System.Collections.Generic.List<string>
+        {
+            System.IO.Path.Combine(local, "Programs", "RSI Launcher", "RSI Launcher.exe"),
+            System.IO.Path.Combine(local, "Programs", "Roberts Space Industries", "RSI Launcher", "RSI Launcher.exe"),
+            System.IO.Path.Combine(local, "Roberts Space Industries", "RSI Launcher", "RSI Launcher.exe"),
+            System.IO.Path.Combine(programFiles, "Roberts Space Industries", "RSI Launcher", "RSI Launcher.exe"),
+            System.IO.Path.Combine(programFilesX86, "Roberts Space Industries", "RSI Launcher", "RSI Launcher.exe")
+        };
+
+        foreach (var hive in new[] { RegistryHive.CurrentUser, RegistryHive.LocalMachine })
+        {
+            foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
+            {
+                try
+                {
+                    using var root = RegistryKey.OpenBaseKey(hive, view);
+                    using (var appPath = root.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\RSI Launcher.exe"))
+                    {
+                        var registeredPath = appPath?.GetValue(null) as string;
+                        if (!string.IsNullOrWhiteSpace(registeredPath))
+                            candidates.Add(registeredPath.Trim().Trim('"'));
+                    }
+
+                    using var uninstall = root.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall");
+                    if (uninstall == null) continue;
+
+                    foreach (var subKeyName in uninstall.GetSubKeyNames())
+                    {
+                        using var entry = uninstall.OpenSubKey(subKeyName);
+                        var displayName = entry?.GetValue("DisplayName") as string;
+                        if (string.IsNullOrWhiteSpace(displayName) ||
+                            !displayName.Contains("RSI Launcher", StringComparison.OrdinalIgnoreCase))
+                            continue;
+
+                        var installLocation = entry?.GetValue("InstallLocation") as string;
+                        if (!string.IsNullOrWhiteSpace(installLocation))
+                        {
+                            candidates.Add(System.IO.Path.Combine(installLocation, "RSI Launcher.exe"));
+                            candidates.Add(System.IO.Path.Combine(installLocation, "RSI Launcher", "RSI Launcher.exe"));
+                        }
+
+                        var displayIcon = entry?.GetValue("DisplayIcon") as string;
+                        if (!string.IsNullOrWhiteSpace(displayIcon))
+                        {
+                            string iconPath = displayIcon.Trim().Trim('"');
+                            int suffix = iconPath.IndexOf(".exe", StringComparison.OrdinalIgnoreCase);
+                            if (suffix >= 0) candidates.Add(iconPath[..(suffix + 4)].Trim('"'));
+                        }
+                    }
+                }
+                catch { }
+            }
+        }
+
+        foreach (string candidate in candidates)
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(candidate) && System.IO.File.Exists(candidate))
+                    return candidate;
+            }
+            catch { }
+        }
+
+        return null;
     }
 
     public void FocusApplication(string processName)
