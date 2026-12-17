@@ -12,6 +12,11 @@ $files = @("windows-controls.json", "star-citizen-cockpit.json", "personal-contr
 
 if (-not (Test-Path $source)) { throw "Profiles folder not found beside this script: $source" }
 if (-not (Test-Path $artworkArchive)) { throw "Bundled Star Citizen artwork archive not found: $artworkArchive" }
+$missing = @($files | Where-Object { -not (Test-Path (Join-Path $source $_)) })
+if ($missing.Count -gt 0) { throw "Missing profile file(s): $($missing -join ', ')" }
+
+$running = Get-Process -Name "MasterHub.Avalonia" -ErrorAction SilentlyContinue
+if ($running) { throw "Close Master Control before installing profiles, then run this script again." }
 $extractRoot = Join-Path $env:TEMP ("Master-Control-Artwork-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $extractRoot -Force | Out-Null
 try {
@@ -24,11 +29,6 @@ try {
     if (Test-Path $extractRoot) { Remove-Item -LiteralPath $extractRoot -Recurse -Force }
     throw
 }
-$missing = @($files | Where-Object { -not (Test-Path (Join-Path $source $_)) })
-if ($missing.Count -gt 0) { throw "Missing profile file(s): $($missing -join ', ')" }
-
-$running = Get-Process -Name "MasterHub.Avalonia" -ErrorAction SilentlyContinue
-if ($running) { throw "Close Master Control before installing profiles, then run this script again." }
 
 if ($CleanInstall -and (Test-Path $dataRoot)) {
     $backup = Join-Path $env:APPDATA ("MasterHub-backup-before-clean-install-" + (Get-Date -Format "yyyyMMdd-HHmmss"))
@@ -49,8 +49,11 @@ foreach ($file in $files) {
 
 $assetDestination = Join-Path $dataRoot "assets/StarCitizen"
 New-Item -ItemType Directory -Path $assetDestination -Force | Out-Null
-Copy-Item (Join-Path $artworkRoot "*") -Destination $assetDestination -Recurse -Force
-Remove-Item -LiteralPath $extractRoot -Recurse -Force
+try {
+    Copy-Item (Join-Path $artworkRoot "*") -Destination $assetDestination -Recurse -Force
+} finally {
+    if (Test-Path $extractRoot) { Remove-Item -LiteralPath $extractRoot -Recurse -Force }
+}
 Write-Host "Installed 30 Star Citizen key artwork images from the verified source archive."
 
 $settingsPath = Join-Path $dataRoot "settings.json"
