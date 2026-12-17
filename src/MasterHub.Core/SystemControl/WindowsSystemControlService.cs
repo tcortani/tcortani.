@@ -220,7 +220,7 @@ public class WindowsSystemControlService : ISystemControlService
                 UseShellExecute = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     // --- ETAP 1: IMPLEMENTACJE ---
@@ -250,7 +250,7 @@ public class WindowsSystemControlService : ISystemControlService
                 UseShellExecute = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     private static string? FindRsiLauncherExecutable()
@@ -309,7 +309,7 @@ public class WindowsSystemControlService : ISystemControlService
                         }
                     }
                 }
-                catch { }
+                catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
             }
         }
 
@@ -320,7 +320,7 @@ public class WindowsSystemControlService : ISystemControlService
                 if (!string.IsNullOrWhiteSpace(candidate) && System.IO.File.Exists(candidate))
                     return candidate;
             }
-            catch { }
+            catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
         }
 
         return null;
@@ -344,7 +344,7 @@ public class WindowsSystemControlService : ISystemControlService
                 }
             }
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void OpenWebsite(string url)
@@ -364,7 +364,7 @@ public class WindowsSystemControlService : ISystemControlService
                 UseShellExecute = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void OpenFile(string path)
@@ -379,7 +379,7 @@ public class WindowsSystemControlService : ISystemControlService
                 UseShellExecute = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void CloseApplication(string processNameOrTitle = "")
@@ -419,12 +419,12 @@ public class WindowsSystemControlService : ISystemControlService
                                 proc.CloseMainWindow();
                             }
                         }
-                        catch { }
+                        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
                     }
                 }
             }
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void PasteText(string text)
@@ -482,7 +482,7 @@ public class WindowsSystemControlService : ISystemControlService
                 SendUnicode(text);   // fallback: type it
             }
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     /// <summary>T-17 c: types the text character by character (Unicode keystrokes); the clipboard is not touched.</summary>
@@ -493,7 +493,7 @@ public class WindowsSystemControlService : ISystemControlService
         {
             SendUnicode(text);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     private static void SendUnicode(string text)
@@ -532,7 +532,7 @@ public class WindowsSystemControlService : ISystemControlService
     public void SendHotkey(string hotkeyString, HotkeySendMode mode, int holdMs = 0)
     {
         if (mode == HotkeySendMode.Normal) { SendHotkey(hotkeyString); return; }
-        try { _gameHotkeys.Send(hotkeyString, mode, holdMs); } catch { }
+        try { _gameHotkeys.Send(hotkeyString, mode, holdMs); } catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SendHotkey(string hotkeyString)
@@ -638,7 +638,7 @@ public class WindowsSystemControlService : ISystemControlService
                 }
             }
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SystemSleep()
@@ -667,7 +667,7 @@ public class WindowsSystemControlService : ISystemControlService
                 CreateNoWindow = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SystemRestart()
@@ -682,7 +682,7 @@ public class WindowsSystemControlService : ISystemControlService
                 CreateNoWindow = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SystemLockScreen()
@@ -691,7 +691,7 @@ public class WindowsSystemControlService : ISystemControlService
         {
             LockWorkStation();
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SystemScreensaver()
@@ -701,7 +701,7 @@ public class WindowsSystemControlService : ISystemControlService
             // WM_SYSCOMMAND (0x0112), SC_SCREENSAVE (0xF140) to HWND_BROADCAST (0xFFFF)
             PostMessage(new IntPtr(0xFFFF), 0x0112, new IntPtr(0xF140), IntPtr.Zero);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     private void SendWinCtrlKey(byte vk)
@@ -717,7 +717,7 @@ public class WindowsSystemControlService : ISystemControlService
             SendKeyEvent(vk, true);
             Thread.Sleep(20);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
         finally
         {
             SendKeyEvent(VK_CONTROL, true);
@@ -742,7 +742,7 @@ public class WindowsSystemControlService : ISystemControlService
             SendKeyEvent(vk, true);
             Thread.Sleep(20);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
         finally
         {
             SendKeyEvent(VK_LWIN, true);
