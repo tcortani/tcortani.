@@ -31,24 +31,26 @@ The profile's `IsDefault` designation and the runtime active profile are distinc
 
 Only the Ship Controls profile may display live telemetry icon substitutions, and only for the five approved states: LANDING (GearDeployed), VTOL (VtolDeployed), NAV MODE (MasterMode NAV/SCM), ENGINES (EnginesOnline), and SHIELDS (ShieldsOnline). Unknown, stale, disconnected, or unsupported values restore the profile's authored icon. Personal Controls and Windows Controls never receive these telemetry substitutions.
 
-## Existing implementation gaps observed in Draft 2
+## Current implementation and remaining gaps
 
-1. The staged profile JSON has been corrected: Ship Controls `IsDefault: true`; Windows Controls and Personal Controls `IsDefault: false`. This is product data only; runtime behavior has not yet been changed.
-2. `ProfileService` persists only `ActiveProfileId` and maintains a separate in-memory transient ID. Startup currently forces Windows Controls into the persisted active ID when that profile exists. `GetActiveProfile()` falls back to the `IsDefault` profile only when neither active ID resolves. The coordinator must preserve the desktop startup result without making Windows Controls the Home/default profile.
-3. The generic `SmartProfileService` emits its configured `FallbackProfileId` when no rule matches. Importantly, the Master Control app layer already configures that fallback to `windows-controls` whenever that profile exists (`ProfilesPageViewModel.Smart.cs:GetFallbackProfileId`). Therefore the product-specific game-exit fallback is already substantially implemented in Draft 2; do not replace it with a new fallback policy without proving a gap. Older/user-created profile sets retain the last-manual-pick fallback.
-4. `ProfilesPageViewModel.Smart.cs` subscribes to `AutoSwitchProfileRequested`, applies automatic selection with `SetActiveProfile(profileId, persist: false)`, and updates the canvas callback. `MainViewModel` calls `CheckForegroundWindowNow()` during startup, so the initial foreground context is checked. This is an existing event path and should be preserved or deliberately migrated into the coordinator.
-5. The encoder press is not yet mapped to a Personal/Ship profile transition. The device bridge exposes both `DialPressed` and `KnobPressed`; `CanvasViewModel.ControlInput.cs` routes these to configured `PressAction` values. Identify which physical control is the accepted encoder and define whether its press action can be reserved/overridden for this product before changing it.
-6. `SmartProfileService` ignores Master Control's own foreground process and ignores zero/unknown foreground handles/process IDs. Preserve the editor guard while testing how game exit and desktop focus loss are represented.
-7. Existing generic Smart Profile tests assert restoration to a configured fallback. Preserve that generic service contract while adding product-specific tests that confirm the configured fallback is Windows Controls.
+1. The staged product profiles mark Ship Controls `IsDefault: true`; Windows Controls and Personal Controls are false. This is the Home/default designation.
+2. `ProfileService.EnsureDirectoryAndDefaultProfile()` already forces Windows Controls into persisted `ActiveProfileId` on every launch when the product profile exists. This keeps the desktop runtime startup separate from the Ship Home/default designation.
+3. `SmartProfileService` remains the foreground watcher and generic rule/fallback engine. The product's `ProfilesPageViewModel.GetFallbackProfileId()` chooses Windows Controls whenever it exists, so Star Citizen exit returns to Windows Controls in the normal product configuration. Generic profile sets retain their established fallback behavior.
+4. `ProfilesPageViewModel` receives `AutoSwitchProfileRequested` and applies automatic selections with `SetActiveProfile(id, persist: false)`. The new `StarCitizenProfileCoordinator` is fed these observations and tracks whether Star Citizen is foreground.
+5. The staged Ship and Personal profile JSON files already configure the main dial as opposite-profile `GoToProfile` actions. The canvas now routes this transition through the coordinator. While Star Citizen is foreground and the configured target is the opposite in-game profile, activation uses `persist: false`; all other `GoToProfile` actions retain their previous persistent behavior.
+6. The coordinator, DI registration, dial route, and ProfileService restart/transient semantics have unit-test coverage added. These tests have not yet been executed in a successful Windows CI run.
+7. Remaining edge cases: foreground watcher behavior when the foreground handle/process is zero or unknown, the Master Control editor guard, and foreground/encoder ordering on real hardware. These need CI-level policy tests where possible and physical validation on the Creator Kit.
+8. Generic Smart Profile tests must continue to pass. Do not replace generic fallback semantics with a Master Control-only rule.
 
 ## Required implementation shape
 
-- A single `ProfileCoordinator` owns Home/default designation, desktop runtime fallback, Star Citizen foreground transitions, encoder toggling, and restoration.
-- Separate values must represent `HomeProfileId`, `DesktopFallbackProfileId`, and `ActiveProfileId`; none may be inferred from another.
-- Automatic profile transitions are transient and must not overwrite the Home/default designation or saved manual preference.
-- Manual selection and encoder toggling must have deterministic semantics, with no race between foreground events and encoder input.
-- The coordinator must be idempotent: duplicate foreground notifications and repeated telemetry events do not cause extra profile writes or hardware reconfiguration.
-- If a profile is missing, invalid, or fails validation, fall back safely to Windows Controls and report a diagnostic; never silently substitute an unrelated profile.
+- `StarCitizenProfileCoordinator` owns the product-specific Star Citizen foreground context and validates the Personal/Ship dial toggle.
+- `SmartProfileService` remains the Windows foreground watcher and generic rule/fallback engine; the Master Control product configuration supplies Windows Controls as its fallback.
+- `ProfileService` remains the persistence owner for Home/default metadata, persisted active profile, and the transient active profile. Keep Home/default, desktop startup, and runtime active state distinct.
+- Automatic game transitions use transient activation and never overwrite the saved desktop startup choice or Home/default designation.
+- The coordinator is thread-safe and rejects a dial toggle unless Star Citizen is foreground, the current profile is one of the two in-game profiles, and the configured target is the opposite in-game profile.
+- Preserve generic `GoToProfile` behavior for all actions that are not this validated in-game toggle.
+- Missing/invalid product profiles must be diagnosed and must never silently substitute an unrelated profile.
 
 ## Mandatory tests
 
