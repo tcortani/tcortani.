@@ -46,7 +46,7 @@ if ($roleCoordinatorSource -notmatch "PreviewJob" -or $roleCoordinatorSource -no
     $starCitizenViewModelSource -notmatch "ApplyRoleFaderConfiguration" -or $sliderViewModelSource -notmatch "BIND REQUIRED" -or
     $starCitizenViewModelSource -notmatch "AudioTargetType.None" -or
     $starCitizenViewModelSource -notmatch "IsStarCitizenRoleSelectorContextActive" -or
-    $starCitizenViewModelSource -notmatch "RoleSelection.ActiveStation?.Name" -or
+    -not $starCitizenViewModelSource.Contains('RoleSelection.ActiveStation?.Name') -or
     $bridgeSource -notmatch "roleLabel" -or $bridgeSource -notmatch "stationLabel" -or
     $roleCoordinatorSource -notmatch "StarCitizenRoleFaderCatalog" -or $sliderViewModelSource -notmatch "FunctionDisplay" -or
     $slidersViewSource -notmatch "FunctionDisplay") {
