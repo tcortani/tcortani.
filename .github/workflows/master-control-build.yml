@@ -30,6 +30,10 @@ jobs:
         shell: pwsh
         run: ./.github/scripts/run-tests.ps1
 
+      - name: Validate product profiles and source integration
+        shell: pwsh
+        run: ./product/master-control/TEST-PROFILES.ps1
+
       - name: Test profile install and clean-install preservation
         shell: pwsh
         run: |
