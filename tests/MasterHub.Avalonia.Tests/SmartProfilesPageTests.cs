@@ -129,6 +129,31 @@ public sealed class SmartProfilesPageTests : IDisposable
     }
 
     [AvaloniaFact]
+    public void WindowsControls_RemainsTheFallback_WhenManualProfilesArePicked()
+    {
+        var service = new ProfileService(_dir, new PlainProtection());
+        var oldDefault = service.GetAllProfiles().Single(p => p.IsDefault);
+        oldDefault.IsDefault = false;
+        service.SaveProfile(oldDefault);
+
+        var windows = ProfileModel.CreateEmpty("Windows Controls", isDefault: true);
+        windows.Id = "windows-controls";
+        service.SaveProfile(windows);
+        service.SetActiveProfile(windows.Id);
+
+        var smart = new FakeSmart();
+        var page = new ProfilesPageViewModel(service, smartProfiles: smart);
+        Assert.Equal(windows.Id, smart.FallbackProfileId);
+
+        var ship = service.CreateProfile("Ship Controls", setAsActive: false);
+        page.RefreshProfiles();
+        page.ActivateProfileCommand.Execute(page.Profiles.Single(p => p.Id == ship.Id));
+
+        Assert.Equal(windows.Id, smart.FallbackProfileId);
+        Assert.True(service.GetAllProfiles().Single(p => p.Id == windows.Id).IsDefault);
+    }
+
+    [AvaloniaFact]
     public void AutoSwitchToggle_IsPersisted_AndFollowsTheTray()
     {
         var (service, smart, page, _) = Create();
