@@ -13,6 +13,11 @@ $smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub
 $sliderInspectorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Inspector/SliderInspectorView.axaml") -Raw
 $sliderViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/SliderItemViewModel.cs") -Raw
 $faderSource = (Get-ChildItem (Join-Path $engineRoot "src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
+$pickupSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/StarCitizen/StarCitizenFaderPickupState.cs") -Raw
+if ($pickupSource -notmatch "DisengageThreshold = 5" -or $pickupSource -notmatch "EngageThreshold = 8" -or
+    $pickupSource -notmatch "void Reset" -or $dialInputSource -notmatch "ResetStarCitizenFaderPickupStates") {
+    throw "Star Citizen faders must have an OFF zone, hysteresis, and fresh pickup after profile changes."
+}
 $iconResourcePath = Join-Path $engineRoot "src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
 if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId" -or $dialInputSource -notmatch "WheelUp" -or $dialInputSource -notmatch "WheelDown" -or $dialInputSource -notmatch "ScrollVertical") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
@@ -296,9 +301,19 @@ foreach ($item in $profiles) {
     if ($p.LedColorHex -eq $null -or $p.LedColorHex -notmatch "^#[0-9A-Fa-f]{6}$") {
         throw "$($item.Name) must have a valid profile LED color."
     }
-    $expectedAccent = if ($item.Id -eq "star-citizen-cockpit" -or $item.Id -eq "windows-controls") { "#28A9D6" } else { "#D49A4F" }
+    $expectedAccent = switch ($item.Id) {
+        "star-citizen-cockpit" { "#00A8FF" }
+        "windows-controls" { "#FFFFFF" }
+        "personal-controls" { "#FFAA00" }
+    }
     if ($p.LedColorHex -ne $expectedAccent -or $p.Dial.ColorHex -ne $expectedAccent) {
-        throw "$($item.Name) profile and dial accents must match the approved blue/amber identity."
+        throw "$($item.Name) profile and dial accents must match the approved neon palette."
+    }
+    $expectedTextAccent = if ($item.Id -eq "windows-controls") { "#FFFFFF" } elseif ($item.Id -eq "personal-controls") { "#FFAA00" } else { "#00A8FF" }
+    foreach ($key in $p.Keys) {
+        if ($key.BackgroundColorHex -ne "#050609" -or $key.TextColorHex -ne $expectedTextAccent -or $key.SubtitleColorHex -ne $expectedTextAccent) {
+            throw "$($item.Name) key $($key.Index) does not use the approved near-black/neon treatment."
+        }
     }
     Write-Host "PASS: $($item.Name) — 15 validated keys, correct default/smart-rule behavior, hardware modules and dial validated."
 }
@@ -318,6 +333,26 @@ foreach ($id in $vehicleProfileIds) {
     if (-not (Test-Path $path)) { throw "Missing vehicle profile: $id" }
     $p = Get-Content $path -Raw | ConvertFrom-Json
     if ($p.Id -ne $id -or $p.IsDefault) { throw "Vehicle profile $id has an invalid ID or Home/default flag." }
+    $vehicleAccents = @{
+        "ground-rover" = "#7CFF00"; "speeder-bike" = "#FF00D4"; "racing-vehicle" = "#FF4D00"
+        "industrial-mining" = "#E6FF00"; "cargo-logistics" = "#B000FF"; "ground-combat" = "#FF1744"
+        "medical-ground" = "#00FF9D"; "power-suit" = "#695CFF"
+    }
+    $vehicleTextAccents = @{
+        "ground-rover" = "#7CFF00"; "speeder-bike" = "#FF00D4"; "racing-vehicle" = "#FF4D00"
+        "industrial-mining" = "#E6FF00"; "cargo-logistics" = "#C65CFF"; "ground-combat" = "#FF315A"
+        "medical-ground" = "#00FF9D"; "power-suit" = "#8B83FF"
+    }
+    $expectedVehicleAccent = $vehicleAccents[$id]
+    $expectedVehicleText = $vehicleTextAccents[$id]
+    if ($p.LedColorHex -ne $expectedVehicleAccent -or $p.Dial.ColorHex -ne $expectedVehicleAccent) {
+        throw "Vehicle profile $id does not use its approved neon identity."
+    }
+    foreach ($key in $p.Keys) {
+        if ($key.BackgroundColorHex -ne "#050609" -or $key.TextColorHex -ne $expectedVehicleText -or $key.SubtitleColorHex -ne $expectedVehicleText) {
+            throw "Vehicle profile $id key $($key.Index) does not use its approved near-black/neon treatment."
+        }
+    }
     if (@($p.Keys).Count -ne 15 -or @($p.Pages).Count -ne 1 -or @($p.Pages[0].Keys).Count -ne 15) {
         throw "Vehicle profile $id must contain one complete 15-key page."
     }

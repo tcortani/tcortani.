@@ -13,7 +13,7 @@ The script is for a clean setup: it archives the existing `%APPDATA%\MasterHub` 
 
 Ship Controls and Personal Controls are exclusively for Star Citizen. Windows Controls is the desktop profile. The Command Bridge dial shows live telemetry when the game's local API is available and rotates through Flight, Combat, Navigation, Ground, Engineering, and Tactical. Telemetry is optional and patch-sensitive; unavailable telemetry should be shown as unavailable, not treated as a control failure.
 
-The Ship Controls profile assigns five 10-detent faders that send configured increase/decrease keyboard hotkeys while Star Citizen is the foreground application. They are not analog axes and do not synchronize to the game's current values. Personal Controls and Windows Controls leave the faders unassigned. All three knobs and both rollers remain unassigned.
+The Ship Controls profile assigns five 10-detent relative faders that send configured increase/decrease inputs only while Star Citizen is foreground. The bottom 5% is OFF; re-engagement begins at 8% and establishes a fresh pickup baseline, so the fader never sends a jump to zero or replays movement made outside the game. These are relative detent controls, not analog axes, and they do not read the game's current setting. Other vehicle/role faders remain unassigned until their exact current-game bindings and safe behavior are verified. The three knobs remain separate from slider functions; their selector/operational roles are being developed independently.
 
 ## Adding other game, home, or family profiles
 

@@ -4,7 +4,7 @@
   "Name": "Star Citizen - Personal Controls",
   "IsDefault": false,
   "AutoMade": false,
-  "LedColorHex": "#D49A4F",
+  "LedColorHex": "#FFAA00",
   "BaseBrightness": 65,
   "KeypadBrightness": 100,
   "MasterBrightness": 100,
@@ -15,8 +15,8 @@
       "ActionParameter": "F",
       "CustomTitle": "",
       "CustomSubtitle": "INTERACT",
-      "BackgroundColorHex": "#17343C",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 500,
       "PressMode": "OnPress",
@@ -26,7 +26,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/01_INTERACT.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#91E5DB"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 1,
@@ -34,8 +34,8 @@
       "ActionParameter": "I",
       "CustomTitle": "",
       "CustomSubtitle": "INVENTORY",
-      "BackgroundColorHex": "#172B3A",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -45,7 +45,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/02_INVENTORY.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#91DDF4"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 2,
@@ -53,8 +53,8 @@
       "ActionParameter": "F1",
       "CustomTitle": "",
       "CustomSubtitle": "MOBIGLAS",
-      "BackgroundColorHex": "#172B3A",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -64,7 +64,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/03_MOBIGLAS.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#91DDF4"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 3,
@@ -72,8 +72,8 @@
       "ActionParameter": "F2",
       "CustomTitle": "",
       "CustomSubtitle": "STARMAP",
-      "BackgroundColorHex": "#172B3A",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -83,7 +83,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/04_STARMAP.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#91DDF4"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 4,
@@ -91,8 +91,8 @@
       "ActionParameter": "F11",
       "CustomTitle": "",
       "CustomSubtitle": "COMMS",
-      "BackgroundColorHex": "#17343C",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -102,7 +102,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/05_COMMS.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#91E5DB"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 5,
@@ -110,8 +110,8 @@
       "ActionParameter": "F12",
       "CustomTitle": "",
       "CustomSubtitle": "CHAT",
-      "BackgroundColorHex": "#17343C",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -121,7 +121,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/06_CHAT.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#91E5DB"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 6,
@@ -129,8 +129,8 @@
       "ActionParameter": "3",
       "CustomTitle": "",
       "CustomSubtitle": "SIDEARM",
-      "BackgroundColorHex": "#3B2228",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -140,7 +140,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/07_SIDEARM.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#FFAAAA"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 7,
@@ -148,8 +148,8 @@
       "ActionParameter": "1",
       "CustomTitle": "",
       "CustomSubtitle": "PRIMARY",
-      "BackgroundColorHex": "#3B2228",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -159,7 +159,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/08_PRIMARY.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#FFAAAA"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 8,
@@ -167,8 +167,8 @@
       "ActionParameter": "2",
       "CustomTitle": "",
       "CustomSubtitle": "SECONDARY",
-      "BackgroundColorHex": "#3B2228",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -178,7 +178,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/09_SECONDARY.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#FFAAAA"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 9,
@@ -186,8 +186,8 @@
       "ActionParameter": "4",
       "CustomTitle": "",
       "CustomSubtitle": "GADGET",
-      "BackgroundColorHex": "#3A2F20",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -197,7 +197,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/10_GADGET.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#FFD58A"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 10,
@@ -205,8 +205,8 @@
       "ActionParameter": "G",
       "CustomTitle": "",
       "CustomSubtitle": "GRENADE",
-      "BackgroundColorHex": "#3B2228",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -216,7 +216,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/11_GRENADE.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#FFAAAA"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 11,
@@ -224,8 +224,8 @@
       "ActionParameter": "R",
       "CustomTitle": "",
       "CustomSubtitle": "RELOAD",
-      "BackgroundColorHex": "#3B2228",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -235,7 +235,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/12_RELOAD.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#FFAAAA"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 12,
@@ -243,8 +243,8 @@
       "ActionParameter": "T",
       "CustomTitle": "",
       "CustomSubtitle": "FLASHLIGHT",
-      "BackgroundColorHex": "#3A2F20",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -254,7 +254,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/13_FLASHLIGHT.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#FFD58A"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 13,
@@ -262,8 +262,8 @@
       "ActionParameter": "Space",
       "CustomTitle": "",
       "CustomSubtitle": "JUMP",
-      "BackgroundColorHex": "#24352E",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -273,7 +273,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/14_JUMP.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A8EBC7"
+      "SubtitleColorHex": "#FFAA00"
     },
     {
       "Index": 14,
@@ -281,8 +281,8 @@
       "ActionParameter": "Ctrl",
       "CustomTitle": "",
       "CustomSubtitle": "PRONE",
-      "BackgroundColorHex": "#24352E",
-      "TextColorHex": "#F3F7FA",
+      "BackgroundColorHex": "#050609",
+      "TextColorHex": "#FFAA00",
       "HotkeySendMode": "ForGames",
       "HotkeyHoldMs": 50,
       "PressMode": "OnPress",
@@ -292,7 +292,7 @@
       "IsBold": true,
       "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/15_PRONE.png",
       "ImageFitMode": "Contain",
-      "SubtitleColorHex": "#A8EBC7"
+      "SubtitleColorHex": "#FFAA00"
     }
   ],
   "Sliders": [
@@ -301,7 +301,7 @@
       "TargetType": "Process",
       "TargetProcessName": "SC|OPTIC ZOOM|WheelUp|WheelDown",
       "DisplayTarget": "OPTIC ZOOM",
-      "ColorHex": "#91E5DB",
+      "ColorHex": "#FFAA00",
       "Brightness": 75
     },
     {
@@ -309,7 +309,7 @@
       "TargetType": "Process",
       "TargetProcessName": "SC|WEAPON ZEROING|PageUp|PageDown",
       "DisplayTarget": "ZEROING DISTANCE",
-      "ColorHex": "#91DDF4",
+      "ColorHex": "#FFAA00",
       "Brightness": 75
     },
     {
@@ -317,7 +317,7 @@
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "UNASSIGNED",
-      "ColorHex": "#C8B7FF",
+      "ColorHex": "#FFAA00",
       "Brightness": 75
     },
     {
@@ -325,7 +325,7 @@
       "TargetType": "Process",
       "TargetProcessName": "SC|MOVEMENT SPEED|WheelUp|WheelDown",
       "DisplayTarget": "MOVEMENT SPEED",
-      "ColorHex": "#FFD58A",
+      "ColorHex": "#FFAA00",
       "Brightness": 75
     },
     {
@@ -333,7 +333,7 @@
       "TargetType": "None",
       "TargetProcessName": "",
       "DisplayTarget": "LOOK SENSITIVITY (UNBOUND)",
-      "ColorHex": "#A8EBC7",
+      "ColorHex": "#FFAA00",
       "Brightness": 75
     }
   ],
@@ -341,13 +341,13 @@
     {
       "Index": 0,
       "Action": "None",
-      "ColorHex": "#C58B45",
+      "ColorHex": "#FFAA00",
       "Brightness": 0
     },
     {
       "Index": 1,
       "Action": "None",
-      "ColorHex": "#E0A75B",
+      "ColorHex": "#FFAA00",
       "Brightness": 0
     }
   ],
@@ -358,7 +358,7 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#91E5DB",
+      "ColorHex": "#FFAA00",
       "Brightness": 70,
       "Speed": 50
     },
@@ -368,7 +368,7 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#FFD58A",
+      "ColorHex": "#FFAA00",
       "Brightness": 70,
       "Speed": 50
     },
@@ -378,7 +378,7 @@
       "PressAction": "None",
       "PressActionParameter": "",
       "LedMode": "Static",
-      "ColorHex": "#A8EBC7",
+      "ColorHex": "#FFAA00",
       "Brightness": 70,
       "Speed": 50
     }
@@ -389,7 +389,7 @@
     "PressAction": "None",
     "PressActionParameter": "",
     "Brightness": 80,
-    "ColorHex": "#D49A4F",
+    "ColorHex": "#FFAA00",
     "DisplayWidget": "CommandBridge"
   },
   "Pages": [
@@ -403,8 +403,8 @@
           "ActionParameter": "F",
           "CustomTitle": "",
           "CustomSubtitle": "INTERACT",
-          "BackgroundColorHex": "#17343C",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 500,
           "PressMode": "OnPress",
@@ -414,7 +414,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/01_INTERACT.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#91E5DB"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 1,
@@ -422,8 +422,8 @@
           "ActionParameter": "I",
           "CustomTitle": "",
           "CustomSubtitle": "INVENTORY",
-          "BackgroundColorHex": "#172B3A",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -433,7 +433,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/02_INVENTORY.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#91DDF4"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 2,
@@ -441,8 +441,8 @@
           "ActionParameter": "F1",
           "CustomTitle": "",
           "CustomSubtitle": "MOBIGLAS",
-          "BackgroundColorHex": "#172B3A",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -452,7 +452,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/03_MOBIGLAS.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#91DDF4"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 3,
@@ -460,8 +460,8 @@
           "ActionParameter": "F2",
           "CustomTitle": "",
           "CustomSubtitle": "STARMAP",
-          "BackgroundColorHex": "#172B3A",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -471,7 +471,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/04_STARMAP.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#91DDF4"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 4,
@@ -479,8 +479,8 @@
           "ActionParameter": "F11",
           "CustomTitle": "",
           "CustomSubtitle": "COMMS",
-          "BackgroundColorHex": "#17343C",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -490,7 +490,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/05_COMMS.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#91E5DB"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 5,
@@ -498,8 +498,8 @@
           "ActionParameter": "F12",
           "CustomTitle": "",
           "CustomSubtitle": "CHAT",
-          "BackgroundColorHex": "#17343C",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -509,7 +509,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/06_CHAT.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#91E5DB"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 6,
@@ -517,8 +517,8 @@
           "ActionParameter": "3",
           "CustomTitle": "",
           "CustomSubtitle": "SIDEARM",
-          "BackgroundColorHex": "#3B2228",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -528,7 +528,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/07_SIDEARM.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FFAAAA"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 7,
@@ -536,8 +536,8 @@
           "ActionParameter": "1",
           "CustomTitle": "",
           "CustomSubtitle": "PRIMARY",
-          "BackgroundColorHex": "#3B2228",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -547,7 +547,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/08_PRIMARY.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FFAAAA"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 8,
@@ -555,8 +555,8 @@
           "ActionParameter": "2",
           "CustomTitle": "",
           "CustomSubtitle": "SECONDARY",
-          "BackgroundColorHex": "#3B2228",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -566,7 +566,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/09_SECONDARY.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FFAAAA"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 9,
@@ -574,8 +574,8 @@
           "ActionParameter": "4",
           "CustomTitle": "",
           "CustomSubtitle": "GADGET",
-          "BackgroundColorHex": "#3A2F20",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -585,7 +585,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/10_GADGET.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FFD58A"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 10,
@@ -593,8 +593,8 @@
           "ActionParameter": "G",
           "CustomTitle": "",
           "CustomSubtitle": "GRENADE",
-          "BackgroundColorHex": "#3B2228",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -604,7 +604,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/11_GRENADE.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FFAAAA"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 11,
@@ -612,8 +612,8 @@
           "ActionParameter": "R",
           "CustomTitle": "",
           "CustomSubtitle": "RELOAD",
-          "BackgroundColorHex": "#3B2228",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -623,7 +623,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/12_RELOAD.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FFAAAA"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 12,
@@ -631,8 +631,8 @@
           "ActionParameter": "T",
           "CustomTitle": "",
           "CustomSubtitle": "FLASHLIGHT",
-          "BackgroundColorHex": "#3A2F20",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -642,7 +642,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/13_FLASHLIGHT.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FFD58A"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 13,
@@ -650,8 +650,8 @@
           "ActionParameter": "Space",
           "CustomTitle": "",
           "CustomSubtitle": "JUMP",
-          "BackgroundColorHex": "#24352E",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -661,7 +661,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/14_JUMP.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A8EBC7"
+          "SubtitleColorHex": "#FFAA00"
         },
         {
           "Index": 14,
@@ -669,8 +669,8 @@
           "ActionParameter": "Ctrl",
           "CustomTitle": "",
           "CustomSubtitle": "PRONE",
-          "BackgroundColorHex": "#24352E",
-          "TextColorHex": "#F3F7FA",
+          "BackgroundColorHex": "#050609",
+          "TextColorHex": "#FFAA00",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -680,7 +680,7 @@
           "IsBold": true,
           "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/15_PRONE.png",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#A8EBC7"
+          "SubtitleColorHex": "#FFAA00"
         }
       ],
       "WallpaperMode": "PerKey"

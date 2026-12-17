@@ -83,6 +83,7 @@ public partial class CanvasViewModel
             }
         }
 
+        ResetStarCitizenFaderPickupStates();
         _autoSaveTimer.Stop();
         _isApplyingProfile = true;
 
