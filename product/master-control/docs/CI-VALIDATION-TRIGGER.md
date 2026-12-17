@@ -1,0 +1,1 @@
+Temporary documentation-only branch used to trigger the Windows validation workflow for the current Master Control 2.0 implementation. This file is not part of the product package and will not be merged.
