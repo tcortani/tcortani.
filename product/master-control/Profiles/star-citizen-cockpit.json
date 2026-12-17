@@ -2,7 +2,7 @@
   "SchemaVersion": 1,
   "Id": "star-citizen-cockpit",
   "Name": "Star Citizen - Ship Controls",
-  "IsDefault": false,
+  "IsDefault": true,
   "AutoMade": false,
   "LedColorHex": "#28A9D6",
   "BaseBrightness": 65,
