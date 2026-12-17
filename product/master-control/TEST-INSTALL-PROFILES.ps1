@@ -44,61 +44,27 @@ try {
     if ($settings.ActiveProfileId -ne "windows-controls") { throw "Clean install did not set Windows Controls as active." }
     if ($settings.AppSettings.AutoSwitchProfiles -ne $true) { throw "Clean install did not enable automatic profile switching." }
 
-    $assets = @(Get-ChildItem -Path (Join-Path $dataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse)
+    $assetRoot = Join-Path $dataRoot "assets/StarCitizen"
+    $assets = @(Get-ChildItem -Path $assetRoot -Filter "*.png" -File -Recurse)
     if ($assets.Count -ne 30) { throw "Clean install copied $($assets.Count) artwork files; expected 30." }
-    $manifestPath = Join-Path $dataRoot "assets/StarCitizen/SHA256SUMS.txt"
+
+    $manifestPath = Join-Path $assetRoot "SHA256SUMS.txt"
     if (-not (Test-Path $manifestPath)) { throw "Installed artwork checksum manifest is missing." }
     $manifestLines = @(Get-Content -LiteralPath $manifestPath)
     if ($manifestLines.Count -ne 30) { throw "Installed artwork checksum manifest must contain 30 entries." }
     foreach ($line in $manifestLines) {
-        if ($line -notmatch '^(?<hash>[0-9a-fA-F]{64})\s+(?<path>.+)
-    function Assert-NeonArtwork([string]$folder, [string]$pattern, [string]$profile) {
-        $images = @(Get-ChildItem -Path (Join-Path $dataRoot "assets/StarCitizen/$folder") -Filter "*.png" -File)
-        if ($images.Count -ne 15) { throw "$profile must have 15 artwork images." }
-        foreach ($image in $images) {
-            $bitmap = [System.Drawing.Bitmap]::new($image.FullName)
-            try {
-                $background = $bitmap.GetPixel(0, 0)
-                if ($background.R -ne 5 -or $background.G -ne 6 -or $background.B -ne 9) {
-                    throw "$profile artwork $($image.Name) does not preserve the near-black background."
-                }
-                $matches = 0
-                for ($y = 0; $y -lt $bitmap.Height; $y += 4) {
-                    for ($x = 0; $x -lt $bitmap.Width; $x += 4) {
-                        $pixel = $bitmap.GetPixel($x, $y)
-                        if ($profile -eq "Ship Controls") {
-                            if ($pixel.B -gt 100 -and $pixel.G -gt 45 -and $pixel.R -lt 10) { $matches++ }
-                        } else {
-                            if ($pixel.R -gt 100 -and $pixel.G -gt 55 -and $pixel.B -lt 10) { $matches++ }
-                        }
-                    }
-                }
-                if ($matches -lt 10) { throw "$profile artwork $($image.Name) is missing its neon profile color." }
-            } finally {
-                $bitmap.Dispose()
-            }
-        }
-    }
-    Assert-NeonArtwork "Ship_Controls" "blue" "Ship Controls"
-    Assert-NeonArtwork "Personal_Controls" "amber" "Personal Controls"
-
-    Write-Host "PASS: updates preserve settings and existing profile customizations."
-    Write-Host "PASS: clean install archives previous data and creates the Windows Controls baseline."
-}
-finally {
-    $env:APPDATA = $originalAppData
-    if (Test-Path $testRoot) { Remove-Item -LiteralPath $testRoot -Recurse -Force }
-}
-) { throw "Invalid installed artwork checksum entry: $line" }
-        $imagePath = Join-Path (Join-Path $dataRoot "assets/StarCitizen") $Matches.path.Replace('/', [IO.Path]::DirectorySeparatorChar)
-        if (-not (Test-Path $imagePath)) { throw "Checksum manifest references missing artwork: $($Matches.path)." }
+        $parts = $line.Split([string[]]@("  "), 2, [StringSplitOptions]::None)
+        if ($parts.Count -ne 2) { throw "Invalid installed artwork checksum entry: $line" }
+        $relativePath = $parts[1].Replace([char]92, [char]47)
+        $imagePath = Join-Path $assetRoot ($relativePath.Replace([char]47, [IO.Path]::DirectorySeparatorChar))
+        if (-not (Test-Path $imagePath)) { throw "Checksum manifest references missing artwork: $relativePath." }
         $actualHash = (Get-FileHash -LiteralPath $imagePath -Algorithm SHA256).Hash.ToLowerInvariant()
-        if ($actualHash -ne $Matches.hash.ToLowerInvariant()) { throw "Installed artwork checksum mismatch: $($Matches.path)." }
+        if ($actualHash -ne $parts[0].ToLowerInvariant()) { throw "Installed artwork checksum mismatch: $relativePath." }
     }
 
     Add-Type -AssemblyName System.Drawing
-    function Assert-NeonArtwork([string]$folder, [string]$pattern, [string]$profile) {
-        $images = @(Get-ChildItem -Path (Join-Path $dataRoot "assets/StarCitizen/$folder") -Filter "*.png" -File)
+    function Assert-NeonArtwork([string]$folder, [string]$profile) {
+        $images = @(Get-ChildItem -Path (Join-Path $assetRoot $folder) -Filter "*.png" -File)
         if ($images.Count -ne 15) { throw "$profile must have 15 artwork images." }
         foreach ($image in $images) {
             $bitmap = [System.Drawing.Bitmap]::new($image.FullName)
@@ -124,11 +90,12 @@ finally {
             }
         }
     }
-    Assert-NeonArtwork "Ship_Controls" "blue" "Ship Controls"
-    Assert-NeonArtwork "Personal_Controls" "amber" "Personal Controls"
+    Assert-NeonArtwork "Ship_Controls" "Ship Controls"
+    Assert-NeonArtwork "Personal_Controls" "Personal Controls"
 
     Write-Host "PASS: updates preserve settings and existing profile customizations."
     Write-Host "PASS: clean install archives previous data and creates the Windows Controls baseline."
+    Write-Host "PASS: all 30 artwork images are neon-tinted, near-black, and checksum-verified."
 }
 finally {
     $env:APPDATA = $originalAppData
