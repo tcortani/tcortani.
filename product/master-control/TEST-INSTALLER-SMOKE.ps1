@@ -16,8 +16,8 @@ try {
     [IO.File]::WriteAllText((Join-Path $profileDir "windows-controls.json"), "stale-profile-sentinel")
     [IO.File]::WriteAllText((Join-Path $dataRoot "settings.json"), '{"ActiveProfileId":"stale-profile","AppSettings":{"AutoSwitchProfiles":false}}')
 
-    & $installer /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- "/DIR=$installDir"
-    if ($LASTEXITCODE -ne 0) { throw "First install failed with exit code $LASTEXITCODE." }
+    $firstInstall = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR=$installDir") -Wait -PassThru
+    if ($firstInstall.ExitCode -ne 0) { throw "First install failed with exit code $($firstInstall.ExitCode)." }
 
     $newArchives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter $backupPattern | Where-Object { $_.FullName -notin $existingArchives })
     if ($newArchives.Count -ne 1) { throw "First install did not create exactly one new archive of the previous data directory." }
@@ -39,8 +39,8 @@ try {
     $settings | Add-Member -NotePropertyName UserMarker -NotePropertyValue "preserve-on-update" -Force
     $settings | ConvertTo-Json -Depth 10 | Set-Content (Join-Path $dataRoot "settings.json") -Encoding utf8
 
-    & $installer /VERYSILENT /SUPPRESSMSGBOXES /NORESTART /SP- "/DIR=$installDir"
-    if ($LASTEXITCODE -ne 0) { throw "Update install failed with exit code $LASTEXITCODE." }
+    $updateInstall = Start-Process -FilePath $installer -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART", "/SP-", "/DIR=$installDir") -Wait -PassThru
+    if ($updateInstall.ExitCode -ne 0) { throw "Update install failed with exit code $($updateInstall.ExitCode)." }
     if ([IO.File]::ReadAllText((Join-Path $profileDir "windows-controls.json")) -ne $customProfile) {
         throw "Update overwrote a customized user profile."
     }
@@ -51,8 +51,8 @@ try {
     if (-not (Test-Path $installedApp)) { throw "Master Control application executable was not installed." }
     $uninstaller = Join-Path $installDir "unins000.exe"
     if (-not (Test-Path $uninstaller)) { throw "Uninstaller was not installed." }
-    & $uninstaller /VERYSILENT /SUPPRESSMSGBOXES /NORESTART
-    if ($LASTEXITCODE -ne 0) { throw "Uninstall failed with exit code $LASTEXITCODE." }
+    $uninstall = Start-Process -FilePath $uninstaller -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART") -Wait -PassThru
+    if ($uninstall.ExitCode -ne 0) { throw "Uninstall failed with exit code $($uninstall.ExitCode)." }
     if (-not (Test-Path (Join-Path $dataRoot "settings.json"))) { throw "Uninstall removed user settings." }
     if (-not (Test-Path (Join-Path $profileDir "windows-controls.json"))) { throw "Uninstall removed user profiles." }
     $remainingArtwork = @(Get-ChildItem (Join-Path $dataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse).Count
