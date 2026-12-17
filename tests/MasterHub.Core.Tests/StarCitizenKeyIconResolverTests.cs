@@ -55,5 +55,8 @@ public sealed class StarCitizenKeyIconResolverTests
     {
         Assert.Null(StarCitizenKeyIconResolver.Resolve("PRIMARY", Live(gear: true, vtol: true)));
         Assert.Null(StarCitizenKeyIconResolver.Resolve("LIGHTS", Live(gear: true, vtol: true)));
+        Assert.Null(StarCitizenKeyIconResolver.Resolve("WEAPONS", Live(gear: true, vtol: true)));
+        Assert.Null(StarCitizenKeyIconResolver.Resolve("MAGAZINE", Live(gear: true, vtol: true)));
+        Assert.Null(StarCitizenKeyIconResolver.Resolve("AMMUNITION", Live(gear: true, vtol: true)));
     }
 }
