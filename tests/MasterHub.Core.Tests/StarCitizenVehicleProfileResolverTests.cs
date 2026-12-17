@@ -67,12 +67,14 @@ public sealed class StarCitizenVehicleProfileResolverTests
         var profiles = new[] { Vehicle("ground-rover", "ursa", "cyclone"), Vehicle("racing-vehicle", "cyclone rc", "dragonfly black") };
         var coordinator = new StarCitizenProfileCoordinator();
 
-        Assert.False(coordinator.TryResolveVehicleProfile(Live("Unknown Experimental Vehicle"), profiles, out _));
+        Assert.True(coordinator.TryResolveVehicleProfile(Live("Unknown Experimental Vehicle"), profiles, out var unknownFallback));
+        Assert.Equal(StarCitizenProfileCoordinator.ShipProfileId, unknownFallback);
         Assert.True(coordinator.TryResolveVehicleProfile(Live("Mule", "Cutlass Black"), profiles, out var baseline),
             "An identified but unclassified canonical vehicle class should return to Ship Controls.");
         Assert.Equal(StarCitizenProfileCoordinator.ShipProfileId, baseline);
-        Assert.False(coordinator.TryResolveVehicleProfile(Live("Mule"), profiles, out _),
-            "An unrecognized display name without a canonical class must not guess.");
+        Assert.True(coordinator.TryResolveVehicleProfile(Live("Mule"), profiles, out var nameFallback),
+            "An identified display name without a canonical class should return to the Ship Controls baseline.");
+        Assert.Equal(StarCitizenProfileCoordinator.ShipProfileId, nameFallback);
         Assert.True(coordinator.TryResolveVehicleProfile(Live("My Custom Name", "Tumbril Cyclone RC"), profiles, out var racing));
         Assert.Equal("racing-vehicle", racing);
         Assert.False(coordinator.TryResolveVehicleProfile(
