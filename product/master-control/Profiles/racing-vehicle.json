@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Id": "racing-vehicle",
-  "Name": "Star Citizen - Racing",
+  "Name": "Star Citizen - Racing Vehicle",
   "IsDefault": false,
   "AutoMade": false,
   "LedColorHex": "#FF4D00",
