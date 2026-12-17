@@ -96,7 +96,14 @@ public sealed class StarCitizenProfileCoordinator
             .OrderByDescending(x => x.Alias.Length)
             .ToList();
 
-        if (candidates.Count == 0) return false;
+        if (candidates.Count == 0)
+        {
+            // Ship Controls is the safe baseline for every identified but unclassified craft.
+            // This prevents leaving rover/bike/combat bindings active after entering a ship,
+            // while unknown future ground vehicles still get the general Ship Controls baseline.
+            profileId = ShipProfileId;
+            return true;
+        }
         profileId = candidates[0].ProfileId;
         return true;
     }

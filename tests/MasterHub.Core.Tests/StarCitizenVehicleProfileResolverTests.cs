@@ -62,7 +62,7 @@ public sealed class StarCitizenVehicleProfileResolverTests
     }
 
     [Fact]
-    public void UnknownOrUnavailableVehicleTelemetryNeverGuesses()
+    public void UnknownVehicleUsesShipBaselineAndUnavailableTelemetryNeverGuesses()
     {
         var profiles = new[] { Vehicle("ground-rover", "ursa", "cyclone"), Vehicle("racing-vehicle", "cyclone rc", "dragonfly black") };
         var coordinator = new StarCitizenProfileCoordinator();
