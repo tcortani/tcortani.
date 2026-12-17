@@ -157,7 +157,6 @@ public partial class CanvasViewModel
         // Preserve the user's current page/folder context while replacing the complete profile state.
         int pageIndex = CurrentPageIndex;
         string? folderId = CurrentFolderId;
-        string folderName = CurrentFolderName;
         var navigationStack = _navStack.ToArray();
 
         _profileService.SaveProfile(restored);
