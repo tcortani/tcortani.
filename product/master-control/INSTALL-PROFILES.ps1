@@ -79,7 +79,14 @@ public static class MasterControlArtworkColorizer
     }
 }
 '@
-    Add-Type -TypeDefinition $colorizerSource
+    $drawingAssembly = [System.Drawing.Bitmap].Assembly
+    $drawingReferences = @($drawingAssembly.Location)
+    foreach ($reference in $drawingAssembly.GetReferencedAssemblies()) {
+        if ($reference.Name -eq "System.Private.Windows.GdiPlus") {
+            $drawingReferences += [System.Reflection.Assembly]::Load($reference).Location
+        }
+    }
+    Add-Type -TypeDefinition $colorizerSource -ReferencedAssemblies $drawingReferences
 }
 
 $files = @(Get-ChildItem -Path $source -Filter "*.json" -File | Sort-Object Name | Select-Object -ExpandProperty Name)
