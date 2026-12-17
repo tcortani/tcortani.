@@ -73,11 +73,13 @@ public partial class CanvasViewModel
         MasterHub.Core.Audio.ISoundboardService? soundboard = null,
         MasterHub.Core.Profiles.Auto.IPressCounter? pressCounter = null,
         MasterHub.Core.Status.IStatusBoard? statusBoard = null,
-        MasterHub.Core.StarCitizen.IStarCitizenTelemetryService? starCitizenTelemetry = null)
+        MasterHub.Core.StarCitizen.IStarCitizenTelemetryService? starCitizenTelemetry = null,
+        StarCitizenProfileCoordinator? starCitizenProfiles = null)
     {
         _pressCounter = pressCounter;
         _statusBoard = statusBoard;
         _starCitizenTelemetry = starCitizenTelemetry;
+        _starCitizenProfiles = starCitizenProfiles;
         _deviceService = deviceService ?? throw new ArgumentNullException(nameof(deviceService));
         _keyRenderer = keyRenderer ?? throw new ArgumentNullException(nameof(keyRenderer));
         _animatedKeyRenderer = animatedKeyRenderer ?? throw new ArgumentNullException(nameof(animatedKeyRenderer));
