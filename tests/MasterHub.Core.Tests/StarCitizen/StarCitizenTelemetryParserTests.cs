@@ -85,6 +85,25 @@ public sealed class StarCitizenTelemetryParserTests
     }
 
     [Fact]
+    public void ParsePower_ReportsShieldsOnlineOnlyWhenBothComponentsArePowered()
+    {
+        var power = new List<byte>();
+        WriteFieldVarint(power, 8, 1); // shield generators on
+        WriteFieldVarint(power, 9, 1); // shield emitters on
+
+        var vehicle = new List<byte>();
+        WriteFieldBytes(vehicle, 9, power.ToArray());
+        var frame = new List<byte>();
+        WriteFieldBytes(frame, 2, vehicle.ToArray());
+        var response = new List<byte>();
+        WriteFieldBytes(response, 3, frame.ToArray());
+
+        var snapshot = StarCitizenTelemetryService.ParseResponse(response.ToArray());
+
+        Assert.True(snapshot.ShieldsOnline);
+    }
+
+    [Fact]
     public void ParseResponse_RejectsTruncatedLengthDelimitedField()
     {
         Assert.Throws<InvalidDataException>(() =>
