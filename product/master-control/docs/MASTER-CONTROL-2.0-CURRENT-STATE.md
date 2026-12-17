@@ -1,7 +1,7 @@
 # Master Control 2.0 — Current-State Repository Inventory
 
-Status: Source inventory complete; product transition and installer integration staged; Windows build/CI validation pending  
-Inspected: 2026-12-17  
+Status: Product transition and installer integration staged; Windows build, tests, installer smoke test, and artifact inspection passed  
+Inspected: 2026-12-17; validated by Windows Actions run 50095408398  
 Scope: default branches of `tcortani/MasterHub` and `tcortani/tcortani.`
 
 ## Executive finding
@@ -113,8 +113,7 @@ Preserve the standalone engine repository history, license, NOTICE, and upstream
 
 ## Remaining release gates
 
-- Obtain a successful run of `.github/workflows/master-control-build.yml`. The repository currently reports no workflow run for the branch head; code changes must not be described as compiled or tested until a run is observed.
-- Review and fix any compiler, test, PowerShell, or Inno Setup failures reported by that workflow.
-- Verify the produced installer and portable ZIP artifacts and their contents.
-- Only after CI passes, decide whether to merge the unified-product PR into the preserved Draft 2 integration branch. Do not merge Draft 2 into production master or install on the user's PC until the release artifact is verified.
-- Physical Creator Kit, live Star Citizen telemetry, personal keybinds, LCD rendering, and fader behavior remain target-PC acceptance tests; CI cannot prove them.
+- Windows Actions run 50095408398 passed on PR head `0e5313ae88d39de2d5fcb5f2b8c50e24f03551bc`: solution build, automated tests, product-profile validation, profile install/update tests, self-contained publish, artwork staging, Inno Setup compile, clean-install/update/uninstall smoke test, portable packaging, and artifact upload.
+- The uploaded `Master-Control-Windows-x64` artifact was downloaded and inspected. It contains the 102.9 MB installer and 104.3 MB portable ZIP. The portable package contains both x64 executables, all three profiles, Windows Controls startup settings, and exactly 30 artwork PNGs. All 30 artwork hashes match the bundled manifest. The outer artifact SHA-256 matches GitHub's published digest.
+- The unified-product PR remains draft and unmerged. Do not merge Draft 2 into production master or install on the user's PC without explicit approval.
+- Physical Creator Kit behavior, live Star Citizen telemetry on the current patch, personal keybinds, LCD rendering, and fader response remain target-PC acceptance tests; CI cannot prove them.
