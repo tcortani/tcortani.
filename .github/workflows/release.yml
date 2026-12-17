@@ -22,6 +22,12 @@ jobs:
       - name: Test
         shell: pwsh
         run: ./.github/scripts/run-tests.ps1
+      - name: Validate Master Control profiles
+        shell: pwsh
+        run: ./product/master-control/TEST-PROFILES.ps1
+      - name: Validate profile installer behavior
+        shell: pwsh
+        run: ./product/master-control/TEST-INSTALL-PROFILES.ps1 -BundlePath ./product/master-control
 
       - name: Publish (self-contained, one file per program)
         shell: pwsh
