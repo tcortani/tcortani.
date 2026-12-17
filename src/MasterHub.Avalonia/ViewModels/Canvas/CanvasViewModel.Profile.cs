@@ -302,11 +302,11 @@ public partial class CanvasViewModel
         UpdateShipStateIcons(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable());
     }
 
-    public void ApplyProfile(ProfileModel? profile, bool saveCurrent = true)
+    public void ApplyProfile(ProfileModel? profile, bool saveCurrent = true, bool preserveHistory = false)
     {
         if (profile == null) return;
 
-        ClearEditHistory(); // undo does not cross a profile switch
+        if (!preserveHistory) ClearEditHistory(); // undo does not cross a profile switch
         _lightsOverride = false; // lights set from the CLI last until the profile changes
 
         if (saveCurrent && _hasLoadedProfile)
