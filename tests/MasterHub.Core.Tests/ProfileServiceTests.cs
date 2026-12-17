@@ -145,6 +145,10 @@ public sealed class ProfileServiceTests : IDisposable
         Assert.Equal(StarCitizenProfileCoordinator.DesktopProfileId, reopened.GetActiveProfile().Id);
         Assert.True(reopened.GetAllProfiles().Single(p => p.Id == StarCitizenProfileCoordinator.ShipProfileId).IsDefault);
         Assert.False(reopened.GetAllProfiles().Single(p => p.Id == StarCitizenProfileCoordinator.DesktopProfileId).IsDefault);
+        var settings = reopened.GetAppSettings();
+        Assert.Equal(StarCitizenProfileCoordinator.ShipProfileId, settings.HomeProfileId);
+        Assert.Equal(StarCitizenProfileCoordinator.DesktopProfileId, settings.DesktopFallbackProfileId);
+        Assert.Equal(StarCitizenProfileCoordinator.DesktopProfileId, reopened.GetActiveProfile().Id);
     }
 
     [Fact]
