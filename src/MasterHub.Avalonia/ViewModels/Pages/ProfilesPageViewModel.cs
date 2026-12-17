@@ -133,9 +133,10 @@ public partial class ProfilesPageViewModel : ObservableObject
 
         InitializeSmartProfiles();
         RefreshProfiles();
-        // Evaluate once at startup so an already-open Star Citizen window activates Personal Controls immediately.
-        _smart?.CheckForegroundWindowNow();
     }
+
+    /// <summary>Run once after the shell has wired profile activation to the hardware canvas.</summary>
+    public void CheckForegroundWindowNow() => _smart?.CheckForegroundWindowNow();
 
     public void RefreshProfiles()
     {
