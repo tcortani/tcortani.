@@ -29,26 +29,65 @@ public partial class CanvasViewModel
         });
     }
 
-    // Only use explicit, live telemetry booleans. Unknown/offline values restore the profile artwork.
-    // This is a transient render override: it never changes the saved key assignment or the button layout.
+    // These are transient render overrides, never profile edits. Only explicit values from a live
+    // telemetry snapshot are allowed to change an icon; unknown/offline data restores profile art.
     private void UpdateShipStateIcons(StarCitizenTelemetrySnapshot snapshot)
     {
-        bool shipProfile = string.Equals(_profileService.GetActiveProfile().Id, "star-citizen-cockpit", StringComparison.OrdinalIgnoreCase);
-        string? gearIcon = shipProfile && snapshot.Status == StarCitizenTelemetryStatus.Live
-            ? snapshot.GearDeployed switch { true => "lucide:plane-landing", false => "lucide:plane-takeoff", _ => null }
-            : null;
-        string? vtolIcon = shipProfile && snapshot.Status == StarCitizenTelemetryStatus.Live
-            ? snapshot.VtolDeployed switch { true => "lucide:plane-takeoff", false => "lucide:plane", _ => null }
-            : null;
+        bool liveShipProfile =
+            string.Equals(_profileService.GetActiveProfile().Id, "star-citizen-cockpit", StringComparison.OrdinalIgnoreCase) &&
+            snapshot.Status == StarCitizenTelemetryStatus.Live;
 
-        SetTelemetryIcon(4, gearIcon);
-        SetTelemetryIcon(5, vtolIcon);
+        // Clear stale overrides first, including when changing to Personal Controls or losing telemetry.
+        foreach (var key in Keys)
+            SetTelemetryIcon(key, null);
+
+        if (!liveShipProfile) return;
+
+        SetTelemetryIcon("LANDING", snapshot.GearDeployed switch
+        {
+            true => "lucide:plane-landing",
+            false => "lucide:plane-takeoff",
+            _ => null
+        });
+        SetTelemetryIcon("VTOL", snapshot.VtolDeployed switch
+        {
+            true => "lucide:plane-takeoff",
+            false => "lucide:plane",
+            _ => null
+        });
+        SetTelemetryIcon("NAV MODE", snapshot.MasterMode switch
+        {
+            "NAV" => "lucide:navigation",
+            "SCM" => "lucide:crosshair",
+            _ => null
+        });
+        SetTelemetryIcon("ENGINES", snapshot.EnginesOnline switch
+        {
+            true => "lucide:gauge",
+            false => "lucide:power",
+            _ => null
+        });
+        SetTelemetryIcon("SHIELDS", snapshot.ShieldsOnline switch
+        {
+            true => "lucide:shield-check",
+            false => "lucide:shield-off",
+            _ => null
+        });
     }
 
-    private void SetTelemetryIcon(int keyIndex, string? imagePath)
+    private void SetTelemetryIcon(string keyLabel, string? imagePath)
     {
-        if (keyIndex < 0 || keyIndex >= Keys.Count) return;
-        var key = Keys[keyIndex];
+        foreach (var key in Keys)
+        {
+            if (!string.Equals(key.CustomSubtitle?.Trim(), keyLabel, StringComparison.OrdinalIgnoreCase))
+                continue;
+            SetTelemetryIcon(key, imagePath);
+            return;
+        }
+    }
+
+    private void SetTelemetryIcon(KeyItemViewModel key, string? imagePath)
+    {
         if (string.Equals(key.TelemetryImagePath, imagePath, StringComparison.Ordinal)) return;
         key.TelemetryImagePath = imagePath;
         RenderKeyVisual(key, sendToHardware: true);
