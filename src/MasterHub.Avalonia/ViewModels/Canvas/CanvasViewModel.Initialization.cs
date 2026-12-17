@@ -239,6 +239,8 @@ public partial class CanvasViewModel
         {
             Dispatcher.UIThread.Post(() =>
             {
+                if (sliderReconnected)
+                    ResetStarCitizenFaderPickupStates();
                 PushAllHardwareState();
             });
         }
