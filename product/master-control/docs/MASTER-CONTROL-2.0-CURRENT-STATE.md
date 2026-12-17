@@ -1,5 +1,7 @@
 # Master Control 2.0 — Current-State Repository Inventory
 
+> Historical source-branch snapshot. This document records the repository state before migration to `master-control-2.0/clean-foundation`; it is not the current build or acceptance status. The current migration audit, manifest, and foundation exit criteria in this folder supersede this snapshot.
+
 Status: Eight-profile vehicle expansion passed Windows CI and installer validation; physical Creator Kit acceptance pending  
 Inspected: 2026-12-17; vehicle expansion validated by Windows Actions run 50116391971  
 Scope: default branches of `tcortani/MasterHub` and `tcortani/tcortani.`
