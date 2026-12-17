@@ -70,7 +70,7 @@ public sealed class StarCitizenProfileCoordinator
         }
     }
 
-    /// <summary>Tracks explicit manual selection so a later valid toggle starts from the real deck state.</summary>
+    /// <summary>A manual selection outside the in-game pair ends the Star Citizen profile context.</summary>
     public void RecordManualProfileSelection(string profileId)
     {
         if (string.IsNullOrWhiteSpace(profileId)) return;
