@@ -68,7 +68,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 14 | PORT LOCK | `RightAlt+K` | `lock` |
 | 15 | SYSTEMS READY | `RightAlt+R` | `power` |
 
-## Racing
+## Racing Vehicle
 
 **Automatic vehicle aliases:** `cyclone rc`, `ranger rc`, `pulse lx`, `x1 velocity`, `g12r`, `dragonfly black`, `dragonfly star kitten`, `dragonfly yellowjacket`
 
@@ -156,7 +156,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 14 | PORT LOCK | `RightAlt+K` | `lock` |
 | 15 | SYSTEMS READY | `RightAlt+R` | `power` |
 
-## Medical Ground Vehicle
+## Medical Ground
 
 **Automatic vehicle aliases:** `ursa medivac`, `ursa medivac wikelo special`
 
