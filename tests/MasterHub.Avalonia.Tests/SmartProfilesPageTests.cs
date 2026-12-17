@@ -151,6 +151,10 @@ public sealed class SmartProfilesPageTests : IDisposable
 
         Assert.Equal(windows.Id, smart.FallbackProfileId);
         Assert.True(service.GetAllProfiles().Single(p => p.Id == windows.Id).IsDefault);
+
+        // A manual Star Citizen profile must not become the next desktop startup profile.
+        var restarted = new ProfileService(_dir, new PlainProtection());
+        Assert.Equal(windows.Id, restarted.GetActiveProfile().Id);
     }
 
     [AvaloniaFact]
