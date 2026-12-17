@@ -27,6 +27,11 @@ public partial class CanvasViewModel
     private bool _cancelRoleSelectionOnTimeout;
     private bool _roleSelectorPreviewActive;
 
+    private bool IsStarCitizenRoleSelectorContextActive =>
+        _starCitizenProfiles?.IsStarCitizenForeground == true &&
+        StarCitizenProfileCoordinator.IsStarCitizenProfile(_profileService.GetActiveProfile().Id) &&
+        _profileSelectorPreviewIndex < 0;
+
     private StarCitizenRoleSelectionCoordinator RoleSelection
     {
         get
@@ -195,7 +200,7 @@ public partial class CanvasViewModel
         CancelRoleSelectorPreview();
         var snapshot = _starCitizenTelemetry?.Latest;
         string vehicleIdentity = snapshot?.Status == StarCitizenTelemetryStatus.Live
-            ? snapshot.ShipClass ?? snapshot.ShipName ?? ""
+            ? (!string.IsNullOrWhiteSpace(snapshot.ShipClass) ? snapshot.ShipClass : snapshot.ShipName ?? "")
             : "";
         RoleSelection.SelectVehicle(profileId, vehicleIdentity);
         UpdateCommandBridgeModeForRole();
@@ -242,6 +247,7 @@ public partial class CanvasViewModel
     {
         if (!RoleSelection.ConfirmStation()) return;
         _profileService.SaveAppSettings(_profileService.GetAppSettings());
+        UpdateCommandBridgeModeForRole();
         ApplyRoleFaderConfiguration();
         var job = RoleSelection.ActiveJob;
         var station = RoleSelection.ActiveStation;
@@ -352,7 +358,9 @@ public partial class CanvasViewModel
 
     private void UpdateCommandBridgeModeForRole()
     {
-        string mode = RoleSelection.ActiveJob?.Id switch
+        string jobId = RoleSelection.ActiveJob?.Id ?? "";
+        string stationId = RoleSelection.ActiveStation?.Id ?? "";
+        string mode = jobId switch
         {
             "engineering" => "ENGINEERING",
             "turret-gunner" or "bombardier" => "COMBAT",
@@ -361,6 +369,8 @@ public partial class CanvasViewModel
             "mining-operator" or "cargo-operator" or "medical-operator" or "driver" or "power-suit-operator" or "on-foot" => "GROUND",
             _ => "FLIGHT"
         };
+        if (jobId == "salvage-operator" && stationId == "salvage-remote-turret")
+            mode = "COMBAT";
         int index = Array.FindIndex(_commandBridgeModes, x => string.Equals(x, mode, StringComparison.OrdinalIgnoreCase));
         if (index >= 0) _commandBridgeModeIndex = index;
     }
@@ -424,7 +434,11 @@ public partial class CanvasViewModel
         _lastCommandBridgeRender = now;
         try
         {
-            var jpeg = ButtonImageRenderer.RenderCommandBridgeDial(snapshot, _commandBridgeModes[_commandBridgeModeIndex]);
+            var jpeg = ButtonImageRenderer.RenderCommandBridgeDial(
+                snapshot,
+                _commandBridgeModes[_commandBridgeModeIndex],
+                RoleSelection.ActiveJob?.Name,
+                RoleSelection.ActiveStation?.Name);
             _ = _deviceService.SetDialImageAsync(jpeg);
         }
         catch (Exception ex)

@@ -253,7 +253,7 @@ public partial class CanvasViewModel
             // In Star Citizen, knob 1 previews jobs and knob 2 previews stations.
             // The main dial remains the vehicle selector; knob 3 is deliberately not
             // assigned any of the continuous functions reserved for the five faders.
-            if (_starCitizenProfiles?.IsStarCitizenForeground == true && _profileSelectorPreviewIndex < 0)
+            if (IsStarCitizenRoleSelectorContextActive)
             {
                 if (knobIndex == 0 && PreviewStarCitizenJob(delta)) return;
                 if (knobIndex == 1 && PreviewStarCitizenStation(delta)) return;
@@ -270,8 +270,7 @@ public partial class CanvasViewModel
             var knob = Knobs[knobIndex];
             knob.IsPressed = isPressed;
 
-            if (_starCitizenProfiles?.IsStarCitizenForeground == true &&
-                _profileSelectorPreviewIndex < 0 && knobIndex is 0 or 1)
+            if (IsStarCitizenRoleSelectorContextActive && knobIndex is 0 or 1)
             {
                 if (isPressed)
                 {

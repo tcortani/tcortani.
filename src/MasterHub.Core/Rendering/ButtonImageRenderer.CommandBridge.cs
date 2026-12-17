@@ -16,7 +16,7 @@ public static partial class ButtonImageRenderer
     private static readonly SKColor BridgeRed = new(255, 76, 91);
 
     /// <summary>Renders the real, read-only Star Citizen snapshot on the 240 px Command Bridge dial.</summary>
-    public static byte[] RenderCommandBridgeDial(StarCitizenTelemetrySnapshot s, string mode)
+    public static byte[] RenderCommandBridgeDial(StarCitizenTelemetrySnapshot s, string mode, string? roleLabel = null, string? stationLabel = null)
     {
         using var surface = SKSurface.Create(new SKImageInfo(DialWidth, DialHeight, SKColorType.Rgba8888, SKAlphaType.Premul));
         var c = surface.Canvas;
@@ -34,7 +34,14 @@ public static partial class ButtonImageRenderer
         c.DrawArc(new SKRect(17, 17, 223, 223), 135, 270, false, accent);
         DrawSystemRing(c, s);
         DrawText(c, "MASTERHUB / STAR CITIZEN", 120, 31, 10, BridgeText, bold: true);
-        DrawText(c, (mode ?? "FLIGHT").ToUpperInvariant(), 120, 48, 9, BridgeMuted);
+        string contextLine = (mode ?? "FLIGHT").ToUpperInvariant();
+        if (!string.IsNullOrWhiteSpace(roleLabel))
+        {
+            contextLine += " • " + Short(roleLabel, 16);
+            if (!string.IsNullOrWhiteSpace(stationLabel))
+                contextLine += " • " + Short(stationLabel, 16);
+        }
+        DrawText(c, Short(contextLine, 48).ToUpperInvariant(), 120, 48, 7, BridgeAccent, bold: true);
         c.DrawCircle(205, 31, 3.5f, liveDot);
         DrawSystemLegend(c, s);
 

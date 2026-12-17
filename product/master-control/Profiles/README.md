@@ -22,3 +22,12 @@ Use the Master Control **Profiles** page to create a new blank profile or start 
 For button art, select a key in the deck editor and use its **Image** tab. For dial art, select the Dial module and use **Upload image** in the Dial inspector. Export as `.mhdeck` to include supported pictures when backing up or sharing.
 
 During installation, the source archive's 30 PNG checksums are verified first. The 15 Ship Controls PNGs are then tinted electric blue (#00A8FF) and the 15 Personal Controls PNGs neon amber (#FFAA00), while the dark artwork background remains near-black; the installed checksum manifest is regenerated and tested. Vehicle-profile Lucide icons use their profile's neon accent. See [VEHICLE-PROFILE-LAYOUT.md](../StarCitizen/VEHICLE-PROFILE-LAYOUT.md) for every vehicle profile's key mapping, artwork icon, and telemetry alias. See the full [customization guide](../CUSTOMIZING-PROFILES.md). Profiles in one Windows account are not private from other people using that same account. Separate Windows user accounts provide separate profile folders and account permissions.
+
+
+## In-game selector hierarchy
+
+The main dial selects the vehicle/profile. Knob 1 previews and confirms the job; knob 2 previews and confirms a station within that job. The same control must be pressed to confirm its own preview. A preview cancels after five seconds or when the main dial is pressed. The third knob remains unassigned until a distinct, verified operational function is available.
+
+Job and station choices are stored per detected vehicle class when live telemetry supplies one; otherwise they fall back to the vehicle-profile key. Specialist crew roles are manual selections and are visibly marked for station verification because the current telemetry feed does not identify the operator's seat. The dial shows active and pending choices separately, then returns to the live dashboard with the confirmed role and station shown in its context line. Salvage remote-turret station selection switches the dashboard to the combat page.
+
+Role-specific fader labels are attached to the five fixed slider positions. Candidate functions for other roles remain unbound and display **BIND REQUIRED** until checked against the user's installed Star Citizen action map. Unsupported roles stay unassigned rather than receiving guessed commands.
