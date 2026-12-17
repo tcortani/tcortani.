@@ -15,10 +15,6 @@ permissions:
 jobs:
   build-test:
     runs-on: windows-latest
-    defaults:
-      run:
-        shell: pwsh
-        working-directory: ${{ runner.temp }}\master-control-source
     steps:
       # The canonical repository name ends in a period. Windows normalizes that
       # trailing-period path, so download the exact workflow commit into RUNNER_TEMP
@@ -27,6 +23,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           SOURCE_SHA: ${{ github.sha }}
+        shell: pwsh
         run: |
           $ErrorActionPreference = 'Stop'
           $source = Join-Path $env:RUNNER_TEMP 'master-control-source'
@@ -52,6 +49,14 @@ jobs:
         with:
           dotnet-version: 10.0.x
       - name: Build
-        run: dotnet build MasterHub.slnx --nologo -c Release
+        shell: pwsh
+        run: |
+          Set-Location (Join-Path $env:RUNNER_TEMP 'master-control-source')
+          dotnet build MasterHub.slnx --nologo -c Release
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
       - name: Test
-        run: ./.github/scripts/run-tests.ps1
+        shell: pwsh
+        run: |
+          Set-Location (Join-Path $env:RUNNER_TEMP 'master-control-source')
+          ./.github/scripts/run-tests.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
