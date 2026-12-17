@@ -36,6 +36,55 @@ public sealed class StarCitizenTelemetryParserTests
     }
 
     [Fact]
+    public void Accumulator_MergesIndependentSectionsAndExpiresStaleVehicleState()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 17, 0, 0, 0, TimeSpan.Zero);
+
+        var vehicle = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateResponse()), start);
+        Assert.Equal(false, vehicle.GearDeployed);
+        Assert.Equal(true, vehicle.VtolDeployed);
+
+        var actor = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateActorResponse()), start.AddSeconds(1));
+        Assert.Equal(false, actor.GearDeployed);
+        Assert.Equal(true, actor.VtolDeployed);
+        Assert.Equal("NAV", actor.MasterMode);
+        Assert.Equal("FLIGHT", actor.OperatorMode);
+
+        var expired = accumulator.Apply(
+            StarCitizenTelemetryService.ParseFrame(Array.Empty<byte>()),
+            start.AddSeconds(5));
+
+        Assert.Null(expired.GearDeployed);
+        Assert.Null(expired.VtolDeployed);
+        Assert.Null(expired.MasterMode);
+        Assert.Null(expired.OperatorMode);
+    }
+
+    [Fact]
+    public void ParsePower_TreatsOmittedProto3BooleansAsOffWhenPowerSectionExists()
+    {
+        var power = new List<byte>();
+        WriteFieldVarint(power, 2, 1); // engines on; omitted booleans default to false
+
+        var vehicle = new List<byte>();
+        WriteFieldBytes(vehicle, 9, power.ToArray());
+
+        var frame = new List<byte>();
+        WriteFieldBytes(frame, 2, vehicle.ToArray());
+
+        var response = new List<byte>();
+        WriteFieldBytes(response, 3, frame.ToArray());
+
+        var snapshot = StarCitizenTelemetryService.ParseResponse(response.ToArray());
+
+        Assert.True(snapshot.EnginesOnline);
+        Assert.False(snapshot.WeaponsOnline);
+        Assert.False(snapshot.ShieldsOnline);
+        Assert.False(snapshot.CoolersOnline);
+    }
+
+    [Fact]
     public void ParseResponse_RejectsTruncatedLengthDelimitedField()
     {
         Assert.Throws<InvalidDataException>(() =>
@@ -51,6 +100,19 @@ public sealed class StarCitizenTelemetryParserTests
 
         Assert.Throws<InvalidDataException>(() =>
             StarCitizenTelemetryService.ParseResponse(malformed));
+    }
+
+    private static byte[] CreateActorResponse()
+    {
+        var actorState = new List<byte>();
+        WriteFieldVarint(actorState, 5, 2); // actor operator mode FLIGHT
+
+        var actor = new List<byte>();
+        WriteFieldBytes(actor, 2, actorState.ToArray());
+
+        var response = new List<byte>();
+        WriteFieldBytes(response, 6, actor.ToArray());
+        return response.ToArray();
     }
 
     private static byte[] CreateResponse()
