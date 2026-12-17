@@ -81,9 +81,14 @@ public static class MasterControlArtworkColorizer
 '@
     $drawingAssembly = [System.Drawing.Bitmap].Assembly
     $drawingReferences = @($drawingAssembly.Location)
-    foreach ($reference in $drawingAssembly.GetReferencedAssemblies()) {
-        if ($reference.Name -eq "System.Private.Windows.GdiPlus") {
-            $drawingReferences += [System.Reflection.Assembly]::Load($reference).Location
+    foreach ($assemblyName in @("System.Private.Windows.GdiPlus", "System.Private.Windows.Core")) {
+        try {
+            $dependency = [System.Reflection.Assembly]::Load($assemblyName)
+            if (-not [string]::IsNullOrWhiteSpace($dependency.Location)) {
+                $drawingReferences += $dependency.Location
+            }
+        } catch {
+            # .NET Framework's System.Drawing implementation does not use these private .NET runtime assemblies.
         }
     }
     Add-Type -TypeDefinition $colorizerSource -ReferencedAssemblies $drawingReferences
