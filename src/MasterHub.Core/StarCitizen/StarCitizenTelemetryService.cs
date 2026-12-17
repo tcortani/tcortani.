@@ -351,9 +351,18 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
         // Proto3 omits default false values. Presence of the optional power message means an omitted
         // boolean is off; absence of the entire power message remains unknown.
         engines = weapons = shields = coolers = false;
+        bool shieldGenerators = false, shieldEmitters = false;
         var r = new ProtoReader(data);
         while (r.TryRead(out int f, out int w, out ulong v, out float n, out byte[]? b))
-            if (w == 0) { if (f == 2) engines = v != 0; else if (f == 3) weapons = v != 0; else if (f == 4) coolers = v != 0; else if (f == 8 || f == 9) shields = v != 0; }
+        {
+            if (w != 0) continue;
+            if (f == 2) engines = v != 0;
+            else if (f == 3) weapons = v != 0;
+            else if (f == 4) coolers = v != 0;
+            else if (f == 8) shieldGenerators = v != 0;
+            else if (f == 9) shieldEmitters = v != 0;
+        }
+        shields = shieldGenerators && shieldEmitters;
     }
 
     private static float? ParseShield(byte[] data)
