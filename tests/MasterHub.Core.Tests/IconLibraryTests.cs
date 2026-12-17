@@ -26,6 +26,18 @@ public class IconLibraryTests
         Assert.NotNull(Library.Find("plane-takeoff"));
     }
 
+    [Theory]
+    [InlineData("navigation")]
+    [InlineData("crosshair")]
+    [InlineData("gauge")]
+    [InlineData("power")]
+    [InlineData("shield-check")]
+    [InlineData("shield-off")]
+    public void SmartShipStateIcons_AreBundled(string iconName)
+    {
+        Assert.NotNull(Library.Find(iconName));
+    }
+
     [Fact]
     public void Icons_AreSortedByName_AndUnique()
     {
