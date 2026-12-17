@@ -1,6 +1,6 @@
 # Master Control 2.0 — Profile Transition Truth Table
 
-Status: Acceptance contract for implementation and tests  
+Status: Acceptance contract; core policy tests and Windows package validation pass; physical acceptance pending  
 Baseline source inspected: Draft 2 integration-hardening branch
 
 ## Product profile identities
@@ -38,8 +38,8 @@ Only the Ship Controls profile may display live telemetry icon substitutions, an
 3. `SmartProfileService` remains the foreground watcher and generic rule/fallback engine. The product's `ProfilesPageViewModel.GetFallbackProfileId()` chooses Windows Controls whenever it exists, so Star Citizen exit returns to Windows Controls in the normal product configuration. Generic profile sets retain their established fallback behavior.
 4. `ProfilesPageViewModel` receives `AutoSwitchProfileRequested` and applies automatic selections with `SetActiveProfile(id, persist: false)`. The new `StarCitizenProfileCoordinator` is fed these observations and tracks whether Star Citizen is foreground.
 5. The staged Ship and Personal profile JSON files already configure the main dial as opposite-profile `GoToProfile` actions. The canvas now routes this transition through the coordinator. While Star Citizen is foreground and the configured target is the opposite in-game profile, activation uses `persist: false`; all other `GoToProfile` actions retain their previous persistent behavior.
-6. The coordinator, DI registration, dial route, and ProfileService restart/transient semantics have unit-test coverage added. These tests have not yet been executed in a successful Windows CI run.
-7. Remaining edge cases: foreground watcher behavior when the foreground handle/process is zero or unknown, the Master Control editor guard, and foreground/encoder ordering on real hardware. These need CI-level policy tests where possible and physical validation on the Creator Kit.
+6. The coordinator, DI registration, dial route, and ProfileService restart/transient semantics have unit-test coverage; the full suite passed in Windows Actions run 50095408398. Product profile validation, profile install/update tests, Inno compile, and installer first-install/update/uninstall smoke tests also passed.
+7. Remaining edge cases: foreground watcher behavior when the foreground handle/process is zero or unknown, the Master Control editor guard, foreground/encoder ordering on real hardware, and actual device telemetry/rendering. These still require Creator Kit acceptance testing.
 8. Generic Smart Profile tests must continue to pass. Do not replace generic fallback semantics with a Master Control-only rule.
 
 ## Required implementation shape
