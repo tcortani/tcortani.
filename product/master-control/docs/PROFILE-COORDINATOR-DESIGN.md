@@ -74,9 +74,10 @@ A profile repository should own persistence and migration. The coordinator shoul
 - `SetDefaultProfile()` updates profile `IsDefault` metadata independently of active selection.
 - `EnsureDirectoryAndDefaultProfile()` currently prefers `windows-controls` at startup and stores that choice in `ActiveProfileId`.
 - `SmartProfileService` owns Win32 foreground detection, rule matching, matched-rule de-duplication, and a mutable `FallbackProfileId`. It emits `AutoSwitchProfileRequested` for both matching rules and fallback restoration.
-- Generic Smart Profile tests assert restoration to the last manually selected fallback. Preserve that generic behavior; do not rewrite it to the Master Control-specific Windows fallback without a compatibility plan.
-- The inspected input path `CanvasViewModel.ControlInput.cs` forwards dial and knob presses to their configured `PressAction`. It does not currently demonstrate a dedicated Personal/Ship profile toggle. Confirm which physical encoder is intended and where its input is raised before binding it to the coordinator.
-- `AppServices.cs` registers ProfileService and SmartProfileService as separate singletons. The complete event-subscription path still needs tracing.
+- The product layer already configures `FallbackProfileId` to `windows-controls` when that profile exists (`ProfilesPageViewModel.Smart.cs:GetFallbackProfileId`). Generic profile sets retain the last manually selected profile. This behavior already satisfies the product's Windows fallback requirement in the normal configured case and should be preserved, not reimplemented gratuitously.
+- `ProfilesPageViewModel.Smart.cs` subscribes to `AutoSwitchProfileRequested`, activates automatic selections with `SetActiveProfile(id, persist: false)`, and updates the canvas. `MainViewModel` calls `CheckForegroundWindowNow()` during startup. This is the existing event path to migrate behind a coordinator, not an absent integration.
+- The input path exposes `DialPressed` and `KnobPressed` from the hardware manager through `MasterHubDeviceService`; `CanvasViewModel.ControlInput.cs` forwards these to their configured `PressAction`. It does not demonstrate a dedicated Personal/Ship profile toggle. Confirm the exact physical encoder and reserve its press behavior before binding it to the coordinator.
+- `AppServices.cs` registers ProfileService and SmartProfileService as separate singletons; the product event subscription is owned by `ProfilesPageViewModel`, so transition orchestration currently sits in a UI view model rather than a single application-level coordinator.
 
 ## Implementation sequence
 
