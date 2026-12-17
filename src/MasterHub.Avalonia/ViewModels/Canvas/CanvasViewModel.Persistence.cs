@@ -50,10 +50,13 @@ public partial class CanvasViewModel
 
     public void SaveCurrentStateToActiveProfile()
     {
+        if (_isApplyingProfile) return;
+
         try
         {
             var profile = ResolveProfileOnCanvas();
             if (profile == null) return;
+            string before = System.Text.Json.JsonSerializer.Serialize(profile);
 
             EnsurePagesInitialized(profile);
             profile.Folders ??= new List<KeyFolderModel>();
@@ -138,6 +141,7 @@ public partial class CanvasViewModel
             profile.ManualRotationAngle = ManualRotationAngle;
 
             _profileService.SaveProfile(profile);
+            RecordProfileChange(profile.Id, before, System.Text.Json.JsonSerializer.Serialize(profile));
         }
         catch (Exception ex)
         {
