@@ -41,6 +41,8 @@ Source: "{#SourceDir}\masterhub-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
 ; Seed the built-in defaults only when the profile does not exist. Never overwrite a user's edited profile on update.
 ; The clean-install workflow archives the old %APPDATA%\MasterHub folder first, so a clean install still gets fresh defaults.
 Source: "{#SourceDir}\profiles\star-citizen-cockpit.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "{#SourceDir}\profiles\windows-controls.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "{#SourceDir}\assets\StarCitizen\*"; DestDir: "{userappdata}\MasterHub\assets\StarCitizen"; Flags: ignoreversion recursesubdirs createallsubdirs uninsneveruninstall
 Source: "{#SourceDir}\profiles\personal-controls.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
