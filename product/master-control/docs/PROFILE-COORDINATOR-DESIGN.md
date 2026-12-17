@@ -1,11 +1,13 @@
 # Master Control 2.0 — Profile Coordinator Design
 
+> Design note: this document describes the coordinator/state-ownership design, not a complete implementation claim. The current runtime also includes vehicle-class resolution and manual job/station selection; see the migration audit and transition truth table for the active acceptance contract.
+
 Status: Design contract and runtime integration staged; Windows build/tests/installer smoke test passed; hardware acceptance pending  
 Baseline: `draft-2/integration-hardening` (engine revision `1c8a28730b21f0834d7526cdd0c4269f2c8b3773`)
 
 ## Objective
 
-Make one application-level component the authority for Master Control's three product profile identities and all product-specific transitions. Preserve generic Smart Profiles behavior for other profiles/features unless a test proves the product configuration must adapt it.
+Make one application-level component the authority for Master Control's three distinct profile policy roles (Home/default, desktop fallback, and active runtime selection) across the ten-profile Star Citizen catalog and Windows Controls. Preserve generic Smart Profiles behavior for other profiles/features unless a test proves the product configuration must adapt it.
 
 ## State model
 
