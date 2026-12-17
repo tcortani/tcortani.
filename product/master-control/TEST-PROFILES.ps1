@@ -38,7 +38,7 @@ if ($roleCoordinatorSource -notmatch "PreviewJob" -or $roleCoordinatorSource -no
     $roleCoordinatorSource -notmatch "PreviewStation" -or $roleCoordinatorSource -notmatch "ConfirmStation" -or
     $roleCoordinatorSource -notmatch "SelectVehicle" -or $appSettingsSource -notmatch "StarCitizenRoleSelections" -or
     $dialInputSource -notmatch "PreviewStarCitizenJob" -or $dialInputSource -notmatch "ConfirmStarCitizenStation" -or
-    $profileLoadSource -notmatch "LoadStarCitizenRoleSelection" -or $profileLoadSource -notmatch "RenderCommandBridge";
+    $profileLoadSource -notmatch "LoadStarCitizenRoleSelection" -or $profileLoadSource -notmatch "RenderCommandBridge" -or
     $bridgeSource -notmatch "RenderRoleSelectorDial" -or $bridgeSource -notmatch "ACTIVE JOB" -or
     $bridgeSource -notmatch "PENDING SELECTION" -or $bridgeSource -notmatch "MAIN DIAL") {
     throw "Star Citizen vehicle/job/station selectors must preview, confirm, persist per vehicle, and clearly distinguish active from pending choices."
