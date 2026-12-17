@@ -92,6 +92,7 @@ public partial class CanvasViewModel
     {
         var profile = _profileService.GetActiveProfile();
         if (profile == null) return;
+        string before = JsonSerializer.Serialize(profile);
 
         profile.WallpaperMode = WallpaperMode;
         profile.PanoramicWallpaperPath = PanoramicWallpaperPath;
@@ -113,6 +114,7 @@ public partial class CanvasViewModel
         }
 
         _profileService.SaveProfile(profile);
+        RecordProfileChange(profile.Id, before, JsonSerializer.Serialize(profile));
     }
 
     public void ClearPanoramicWallpaper()
