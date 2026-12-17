@@ -262,8 +262,16 @@ public partial class CanvasViewModel
                         Dispatcher.UIThread.Post(() =>
                         {
                             DeselectAll();
-                            _profileService.SetActiveProfile(targetProf.Id);
-                            ApplyProfile(targetProf);
+                            var currentProfileId = _profileService.GetActiveProfile()?.Id ?? string.Empty;
+                            bool transientGameToggle = _starCitizenProfiles != null &&
+                                _starCitizenProfiles.TryResolveInGameToggle(currentProfileId, targetProf.Id, out var coordinatedTarget);
+                            var selected = transientGameToggle
+                                ? _profileService.GetAllProfiles().FirstOrDefault(p => string.Equals(p.Id, coordinatedTarget, StringComparison.OrdinalIgnoreCase))
+                                : targetProf;
+                            if (selected == null) return;
+
+                            _profileService.SetActiveProfile(selected.Id, persist: !transientGameToggle);
+                            ApplyProfile(selected);
                         });
                     }
                 }
