@@ -117,6 +117,20 @@ public sealed class StarCitizenRoleSelectionCoordinatorTests
     }
 
     [Fact]
+    public void InvalidSavedStationKeepsValidJobAndUsesThatJobsDefaultStation()
+    {
+        var saved = new Dictionary<string, StarCitizenRoleSelectionSetting>
+        {
+            [StarCitizenProfileCoordinator.ShipProfileId] = new() { JobId = "turret-gunner", StationId = "missing-station" }
+        };
+        var coordinator = new StarCitizenRoleSelectionCoordinator(saved);
+        coordinator.SelectVehicle(StarCitizenProfileCoordinator.ShipProfileId);
+
+        Assert.Equal("turret-gunner", coordinator.ActiveJob?.Id);
+        Assert.Equal("turret-1", coordinator.ActiveStation?.Id);
+    }
+
+    [Fact]
     public void UnknownProfileHasNoRoleCatalog()
     {
         var coordinator = new StarCitizenRoleSelectionCoordinator();

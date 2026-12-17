@@ -131,15 +131,14 @@ public sealed class StarCitizenRoleSelectionCoordinator
         }
 
         if (_saved.TryGetValue(_selectionKey, out var saved) &&
-            !string.IsNullOrWhiteSpace(saved.JobId) &&
-            !string.IsNullOrWhiteSpace(saved.StationId))
+            !string.IsNullOrWhiteSpace(saved.JobId))
         {
             var savedJob = jobs.FirstOrDefault(x => EqualsId(x.Id, saved.JobId));
-            var savedStation = savedJob?.Stations.FirstOrDefault(x => EqualsId(x.Id, saved.StationId));
-            if (savedJob != null && savedStation != null)
+            if (savedJob != null && savedJob.Stations.Count > 0)
             {
+                var savedStation = savedJob.Stations.FirstOrDefault(x => EqualsId(x.Id, saved.StationId));
                 _activeJobId = savedJob.Id;
-                _activeStationId = savedStation.Id;
+                _activeStationId = (savedStation ?? savedJob.Stations[0]).Id;
                 return;
             }
         }
