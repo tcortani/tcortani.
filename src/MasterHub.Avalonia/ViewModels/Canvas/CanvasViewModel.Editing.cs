@@ -15,18 +15,18 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 /// </summary>
 public partial class CanvasViewModel
 {
-    private readonly EditHistory<string> _editHistory = new(50);
+    private readonly EditHistory<string> _profileHistory = new(50);
     private string _historyView = "";
     private KeyAssignmentModel? _keyClipboard;
 
     public bool HasKeyClipboard => _keyClipboard != null;
-    public bool CanUndoEdit => _editHistory.CanUndo;
-    public bool CanRedoEdit => _editHistory.CanRedo;
+    public bool CanUndoEdit => _profileHistory.CanUndo;
+    public bool CanRedoEdit => _profileHistory.CanRedo;
 
     /// <summary>Forgets undo/redo (a profile was applied or switched).</summary>
     public void ClearEditHistory()
     {
-        _editHistory.Clear();
+        _profileHistory.Clear();
         _historyView = "";
         NotifyEditState();
     }
@@ -120,13 +120,45 @@ public partial class CanvasViewModel
     public void UndoEdit()
     {
         EnsureHistoryView();
-        if (_editHistory.TryUndo(Snapshot(), out var previous)) Restore(previous);
+        var active = _profileService.GetActiveProfile();
+        if (_profileHistory.TryUndo(JsonSerializer.Serialize(active), out var previous))
+            RestoreProfile(previous);
     }
 
     public void RedoEdit()
     {
         EnsureHistoryView();
-        if (_editHistory.TryRedo(Snapshot(), out var next)) Restore(next);
+        var active = _profileService.GetActiveProfile();
+        if (_profileHistory.TryRedo(JsonSerializer.Serialize(active), out var next))
+            RestoreProfile(next);
+    }
+
+    /// <summary>Records any saved control change as a whole-profile transaction.</summary>
+    private void RecordProfileChange(string profileId, string before, string after)
+    {
+        if (string.Equals(before, after, StringComparison.Ordinal))
+            return;
+
+        if (!string.Equals(_historyView, profileId, StringComparison.Ordinal))
+        {
+            _profileHistory.Clear();
+            _historyView = profileId;
+        }
+
+        _profileHistory.Record(before);
+        NotifyEditState();
+    }
+
+    private void RestoreProfile(string snapshot)
+    {
+        var restored = JsonSerializer.Deserialize<ProfileModel>(snapshot);
+        if (restored == null)
+            return;
+
+        _profileService.SaveProfile(restored);
+        ApplyProfile(restored, saveCurrent: false, preserveHistory: true);
+        _historyView = restored.Id;
+        NotifyEditState();
     }
 
     // ── plumbing ────────────────────────────────────────────────────────────────────────────
@@ -134,16 +166,13 @@ public partial class CanvasViewModel
     /// <summary>Inside a folder key 1 is the locked "back" key.</summary>
     private bool CanEditKey(int index) => !(IsInsideFolder && index == 0);
 
-    private string CurrentViewId() =>
-        (IsInsideFolder ? $"folder:{CurrentFolderId}" : $"page:{CurrentPageIndex}") + ":" + _profileService.GetActiveProfile().Id;
-
     private void EnsureHistoryView()
     {
-        string view = CurrentViewId();
-        if (view == _historyView) return;
+        string profileId = _profileService.GetActiveProfile().Id;
+        if (profileId == _historyView) return;
 
-        _editHistory.Clear();
-        _historyView = view;
+        _profileHistory.Clear();
+        _historyView = profileId;
         NotifyEditState();
     }
 
@@ -158,7 +187,6 @@ public partial class CanvasViewModel
         mutate(models);
         if (JsonSerializer.Serialize(models) == before) return; // nothing changed: no history entry
 
-        _editHistory.Record(before);
         ApplyKeyModels(models);
         if (selectIndex is int i && i >= 0 && i < Keys.Count) SelectKey(Keys[i]);
     }
