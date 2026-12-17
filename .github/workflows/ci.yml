@@ -14,18 +14,44 @@ permissions:
 
 jobs:
   build-test:
-    # Ubuntu permits the canonical repository's trailing-period directory name.
-    # Windows runners reject that path before checkout can honor its path input.
-    runs-on: ubuntu-latest
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: ${{ runner.temp }}\master-control-source
     steps:
-      - uses: actions/checkout@v4
+      # The canonical repository name ends in a period. Windows normalizes that
+      # trailing-period path, so download the exact workflow commit into RUNNER_TEMP
+      # instead of using the runner's GITHUB_WORKSPACE checkout directory.
+      - name: Download source into a Windows-safe path
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SOURCE_SHA: ${{ github.sha }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $source = Join-Path $env:RUNNER_TEMP 'master-control-source'
+          New-Item -ItemType Directory -Force -Path $source | Out-Null
+          $archive = Join-Path $env:RUNNER_TEMP 'master-control-source.zip'
+          $headers = @{
+            Authorization = "Bearer $env:GH_TOKEN"
+            Accept = 'application/vnd.github+json'
+            'X-GitHub-Api-Version' = '2022-11-28'
+          }
+          $uri = "https://api.github.com/repos/tcortani/tcortani./zipball/$env:SOURCE_SHA"
+          Invoke-WebRequest -Uri $uri -Headers $headers -OutFile $archive
+          Expand-Archive -LiteralPath $archive -DestinationPath $source -Force
+          $root = Get-ChildItem -LiteralPath $source -Directory | Select-Object -First 1
+          if (-not $root) { throw 'GitHub source archive did not contain a repository root.' }
+          Get-ChildItem -LiteralPath $root.FullName -Force | Move-Item -Destination $source -Force
+          Remove-Item -LiteralPath $root.FullName -Recurse -Force
+          Remove-Item -LiteralPath $archive -Force
+          if (-not (Test-Path (Join-Path $source 'MasterHub.slnx'))) {
+            throw 'The downloaded source does not contain MasterHub.slnx.'
+          }
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
-          cache: true
-          cache-dependency-path: '**/*.csproj'
       - name: Build
         run: dotnet build MasterHub.slnx --nologo -c Release
       - name: Test
-        shell: pwsh
         run: ./.github/scripts/run-tests.ps1
