@@ -14,7 +14,6 @@ public sealed class StarCitizenProfileCoordinator
 
     private readonly object _gate = new();
     private bool _isStarCitizenForeground;
-    private string _lastInGameProfileId = PersonalProfileId;
 
     public bool IsStarCitizenForeground
     {
@@ -36,7 +35,6 @@ public sealed class StarCitizenProfileCoordinator
             if (EqualsId(profileId, PersonalProfileId))
             {
                 _isStarCitizenForeground = true;
-                _lastInGameProfileId = PersonalProfileId;
             }
             else if (EqualsId(profileId, DesktopProfileId))
             {
@@ -67,7 +65,6 @@ public sealed class StarCitizenProfileCoordinator
 
             if (!EqualsId(configuredTargetProfileId, expected)) return false;
 
-            _lastInGameProfileId = expected;
             targetProfileId = expected;
             return true;
         }
@@ -80,8 +77,8 @@ public sealed class StarCitizenProfileCoordinator
         lock (_gate)
         {
             if (EqualsId(profileId, ShipProfileId) || EqualsId(profileId, PersonalProfileId))
-                _lastInGameProfileId = profileId;
-            else if (EqualsId(profileId, DesktopProfileId))
+                return;
+            if (EqualsId(profileId, DesktopProfileId))
                 _isStarCitizenForeground = false;
         }
     }
