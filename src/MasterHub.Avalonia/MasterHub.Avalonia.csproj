@@ -19,7 +19,7 @@
   <ItemGroup>
     <ProjectReference Include="..\MasterHub.Core\MasterHub.Core.csproj" />
     <!-- masterhub-cli.exe (T-24) is built together with the app and placed next to it, so it shares the app's DLLs. -->
-    <ProjectReference Include="..\MasterHub.Cli\MasterHub.Cli.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\MasterHub.Cli\MasterHub.Cli.csproj" ReferenceOutputAssembly="false" Condition="'$(PublishSingleFile)' != 'true'" />
   </ItemGroup>
 
   <Target Name="CopyCliNextToTheApp" AfterTargets="Build" Condition="'$(PublishSingleFile)' != 'true'">
