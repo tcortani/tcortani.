@@ -13,7 +13,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\MasterHub.Core\MasterHub.Core.csproj" />
-    <!-- masterhub-cli.exe (T-24) is built together with the app and placed next to it, so it shares the app's DLLs. -->
+    <!-- Build the CLI alongside the app so its managed files can be deployed next to the app. -->
     <ProjectReference Include="..\MasterHub.Cli\MasterHub.Cli.csproj" ReferenceOutputAssembly="false" Condition="'$(PublishSingleFile)' != 'true'" />
   </ItemGroup>
 
@@ -22,9 +22,11 @@
       <CliOut>$(MSBuildThisFileDirectory)..\MasterHub.Cli\bin\$(Configuration)\$(TargetFramework)\</CliOut>
     </PropertyGroup>
     <ItemGroup>
-      <CliFiles Include="$(CliOut)masterhub-cli.exe;$(CliOut)masterhub-cli.dll;$(CliOut)masterhub-cli.pdb;$(CliOut)masterhub-cli.runtimeconfig.json;$(CliOut)masterhub-cli.deps.json" />
+      <!-- Copy only files actually produced by this host. Windows emits an apphost .exe;
+           non-Windows cross-builds may emit only the managed DLL and runtime metadata. -->
+      <CliFiles Include="$(CliOut)masterhub-cli.*" />
     </ItemGroup>
-    <Copy SourceFiles="@(CliFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" Condition="Exists('$(CliOut)masterhub-cli.dll')" />
+    <Copy SourceFiles="@(CliFiles)" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true" />
   </Target>
 
   <ItemGroup>
