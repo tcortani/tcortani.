@@ -94,10 +94,15 @@ public partial class ProfileService : IProfileService
             }
             else
             {
-                var def = existing.FirstOrDefault(p => p.IsDefault) ?? existing.FirstOrDefault(p => p.Id == "default") ?? existing[0];
-                // Uwaga: usunięto dawną "migrację", która przy KAŻDYM starcie zerowała kolor i jasność
-                // profilu domyślnego, jeśli użytkownik wybrał paletowy kolor #00FFCC (utrata ustawień).
-                if (string.IsNullOrWhiteSpace(_activeProfileId) || existing.All(p => p.Id != _activeProfileId))
+                var windowsControls = existing.FirstOrDefault(p =>
+                    string.Equals(p.Id, "windows-controls", StringComparison.OrdinalIgnoreCase));
+                var def = windowsControls ?? existing.FirstOrDefault(p => p.IsDefault) ?? existing.FirstOrDefault(p => p.Id == "default") ?? existing[0];
+                // A packaged Windows Controls profile is the desktop start state on every app launch.
+                // Smart Profiles can immediately move to Personal Controls if Star Citizen is already foreground.
+                // Automatic game-profile choices remain transient and never replace this persisted startup choice.
+                // The existing color/brightness values are never reset here.
+                if ((windowsControls != null && !string.Equals(_activeProfileId, windowsControls.Id, StringComparison.OrdinalIgnoreCase)) ||
+                    string.IsNullOrWhiteSpace(_activeProfileId) || existing.All(p => p.Id != _activeProfileId))
                 {
                     _activeProfileId = def.Id;
                     SaveSettings();
