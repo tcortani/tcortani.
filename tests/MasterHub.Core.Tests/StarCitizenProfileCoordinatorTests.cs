@@ -76,7 +76,8 @@ public sealed class StarCitizenProfileCoordinatorTests
             {
                 return coordinator.TryResolveInGameToggle(
                     StarCitizenProfileCoordinator.PersonalProfileId,
-                    StarCitizenProfileCoordinator.ShipProfileId, out var ignoredTarget);
+                    StarCitizenProfileCoordinator.ShipProfileId, out var target) &&
+                    target == StarCitizenProfileCoordinator.ShipProfileId;
             })));
 
         Assert.All(results, result => Assert.True(result));
