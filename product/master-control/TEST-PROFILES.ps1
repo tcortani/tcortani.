@@ -20,7 +20,7 @@ if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch 
 if ($profileLoadSource -notmatch "targetSlider.SetTarget\(s.TargetType, s.TargetProcessName" -or $profileLoadSource -match "targetSlider.SelectedTarget = s.DisplayTarget") {
     throw "Loading a profile must preserve the typed fader target and Star Citizen hotkey payload."
 }
-if ($coordinatorSource -notmatch "TryResolveInGameToggle" -or $coordinatorSource -notmatch "DesktopProfileId" -or $keyActionSource -notmatch "persist: !transientGameToggle" -or $smartProfileViewModelSource -notmatch "ObserveAutomaticProfileRequest") {
+if ($coordinatorSource -notmatch "TryResolveInGameToggle" -or $coordinatorSource -notmatch "DesktopProfileId" -or $coordinatorSource -notmatch "profileId = ShipProfileId" -or $keyActionSource -notmatch "persist: !transientGameToggle" -or $smartProfileViewModelSource -notmatch "ObserveAutomaticProfileRequest") {
     throw "The Star Citizen profile coordinator must own foreground context and make only validated in-game dial toggles transient."
 }
 if ($sliderInspectorSource -notmatch "StarCitizenIncreaseHotkey" -or $sliderInspectorSource -notmatch "StarCitizenDecreaseHotkey" -or $sliderInspectorSource -notmatch "Binding Red" -or $sliderInspectorSource -notmatch "Binding Green" -or $sliderInspectorSource -notmatch "Binding Blue") {

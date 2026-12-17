@@ -25,7 +25,7 @@ try {
         throw "First-install archive did not preserve the old profile."
     }
 
-    foreach ($name in @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json")) {
+    foreach ($name in @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json", "ground-rover.json", "speeder-bike.json", "racing-vehicle.json", "industrial-mining.json", "cargo-logistics.json", "ground-combat.json", "medical-ground.json", "power-suit.json")) {
         if (-not (Test-Path (Join-Path $profileDir $name))) { throw "Clean install did not seed $name." }
     }
     $settings = Get-Content (Join-Path $dataRoot "settings.json") -Raw | ConvertFrom-Json
