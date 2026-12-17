@@ -62,19 +62,18 @@ public sealed class StarCitizenVehicleProfileResolverTests
     }
 
     [Fact]
-    public void UnknownVehicleUsesShipBaselineAndUnavailableTelemetryNeverGuesses()
+    public void UnknownCanonicalClassUsesShipBaselineButDisplayNameAloneNeverGuesses()
     {
         var profiles = new[] { Vehicle("ground-rover", "ursa", "cyclone"), Vehicle("racing-vehicle", "cyclone rc", "dragonfly black") };
         var coordinator = new StarCitizenProfileCoordinator();
 
-        Assert.True(coordinator.TryResolveVehicleProfile(Live("Unknown Experimental Vehicle"), profiles, out var unknownFallback));
-        Assert.Equal(StarCitizenProfileCoordinator.ShipProfileId, unknownFallback);
+        Assert.False(coordinator.TryResolveVehicleProfile(Live("Unknown Experimental Vehicle"), profiles, out _),
+            "An unknown display name without a canonical class must not guess.");
         Assert.True(coordinator.TryResolveVehicleProfile(Live("Mule", "Cutlass Black"), profiles, out var baseline),
             "An identified but unclassified canonical vehicle class should return to Ship Controls.");
         Assert.Equal(StarCitizenProfileCoordinator.ShipProfileId, baseline);
-        Assert.True(coordinator.TryResolveVehicleProfile(Live("Mule"), profiles, out var nameFallback),
-            "An identified display name without a canonical class should return to the Ship Controls baseline.");
-        Assert.Equal(StarCitizenProfileCoordinator.ShipProfileId, nameFallback);
+        Assert.False(coordinator.TryResolveVehicleProfile(Live("Mule"), profiles, out _),
+            "A user-customized display name without a matching alias must not trigger the Ship baseline.");
         Assert.True(coordinator.TryResolveVehicleProfile(Live("My Custom Name", "Tumbril Cyclone RC"), profiles, out var racing));
         Assert.Equal("racing-vehicle", racing);
         Assert.False(coordinator.TryResolveVehicleProfile(
