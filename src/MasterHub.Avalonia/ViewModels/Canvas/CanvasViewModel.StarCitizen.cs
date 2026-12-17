@@ -39,7 +39,11 @@ public partial class CanvasViewModel
 
         // Clear stale overrides first, including when changing to Personal Controls or losing telemetry.
         foreach (var key in Keys)
-            SetTelemetryIcon(key, null);
+        {
+            if (key.TelemetryImagePath == null) continue;
+            key.TelemetryImagePath = null;
+            RenderKeyVisual(key, sendToHardware: true);
+        }
 
         if (!liveShipProfile) return;
 
@@ -81,16 +85,11 @@ public partial class CanvasViewModel
         {
             if (!string.Equals(key.CustomSubtitle?.Trim(), keyLabel, StringComparison.OrdinalIgnoreCase))
                 continue;
-            SetTelemetryIcon(key, imagePath);
+            if (string.Equals(key.TelemetryImagePath, imagePath, StringComparison.Ordinal)) return;
+            key.TelemetryImagePath = imagePath;
+            RenderKeyVisual(key, sendToHardware: true);
             return;
         }
-    }
-
-    private void SetTelemetryIcon(KeyItemViewModel key, string? imagePath)
-    {
-        if (string.Equals(key.TelemetryImagePath, imagePath, StringComparison.Ordinal)) return;
-        key.TelemetryImagePath = imagePath;
-        RenderKeyVisual(key, sendToHardware: true);
     }
 
     private void CycleCommandBridgeMode(int direction)
