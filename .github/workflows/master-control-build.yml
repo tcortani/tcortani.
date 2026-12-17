@@ -68,6 +68,10 @@ jobs:
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=2.0.0-dev" "/DSourceDir=$((Resolve-Path publish).Path)" installer\MasterHub.iss
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
 
+      - name: Smoke test clean install, update, and uninstall
+        shell: pwsh
+        run: ./product/master-control/TEST-INSTALLER-SMOKE.ps1
+
       - name: Create portable package
         shell: pwsh
         run: |
