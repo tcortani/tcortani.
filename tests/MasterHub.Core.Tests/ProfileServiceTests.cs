@@ -152,6 +152,41 @@ public sealed class ProfileServiceTests : IDisposable
     }
 
     [Fact]
+    public void DeleteProfile_RepairsHomeAndDesktopFallbackIdentities()
+    {
+        var svc = Create();
+        var ship = ProfileModel.CreateEmpty("Star Citizen - Ship Controls", isDefault: false);
+        ship.Id = StarCitizenProfileCoordinator.ShipProfileId;
+        var personal = ProfileModel.CreateEmpty("Star Citizen - Personal Controls", isDefault: false);
+        personal.Id = StarCitizenProfileCoordinator.PersonalProfileId;
+        var windows = ProfileModel.CreateEmpty("Windows Controls", isDefault: false);
+        windows.Id = StarCitizenProfileCoordinator.DesktopProfileId;
+
+        svc.SaveProfile(ship);
+        svc.SaveProfile(personal);
+        svc.SaveProfile(windows);
+        svc.SetDefaultProfile(ship.Id);
+        var settings = svc.GetAppSettings();
+        settings.DesktopFallbackProfileId = windows.Id;
+        svc.SaveAppSettings(settings);
+        svc.SetActiveProfile(windows.Id);
+
+        svc.DeleteProfile(ship.Id);
+
+        settings = svc.GetAppSettings();
+        Assert.Equal(personal.Id, settings.HomeProfileId);
+        Assert.Equal(windows.Id, settings.DesktopFallbackProfileId);
+        Assert.True(svc.GetAllProfiles().Single(p => p.Id == personal.Id).IsDefault);
+
+        svc.DeleteProfile(windows.Id);
+
+        settings = svc.GetAppSettings();
+        Assert.Equal(personal.Id, settings.HomeProfileId);
+        Assert.Equal("", settings.DesktopFallbackProfileId);
+        Assert.Equal(personal.Id, svc.GetActiveProfile().Id);
+    }
+
+    [Fact]
     public void Settings_RoundTripWithEncryptedSecrets()
     {
         var svc = Create();
