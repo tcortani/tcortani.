@@ -183,21 +183,18 @@ public static partial class ButtonImageRenderer
     private static void DrawCombat(SKCanvas c, StarCitizenTelemetrySnapshot s)
     {
         DrawText(c, "COMBAT", 120, 78, 20, BridgeText, bold: true);
-        DrawText(c, s.WeaponsReady.HasValue ? $"{s.WeaponsReady}/{s.WeaponsTotal}" : "—", 120, 119, 34, BridgeText, bold: true);
-        DrawText(c, "WEAPONS READY", 120, 137, 9, BridgeMuted);
-        DrawGaugeRow(c, "SHIELDS", Percent(s.ShieldLevel), s.ShieldLevel, 158);
-        DrawGaugeRow(c, "HULL", Percent(s.HullHealth), s.HullHealth, 184);
-        DrawPair(c, "DECOYS", Value(s.Decoys), "NOISE", Value(s.Noise), 211);
+        DrawGaugeRow(c, "SHIELDS", Percent(s.ShieldLevel), s.ShieldLevel, 119);
+        DrawGaugeRow(c, "HULL", Percent(s.HullHealth), s.HullHealth, 149);
+        DrawPair(c, "DECOYS", Value(s.Decoys), "NOISE", Value(s.Noise), 190);
     }
 
     private static void DrawTactical(SKCanvas c, StarCitizenTelemetrySnapshot s)
     {
         DrawText(c, "TACTICAL", 120, 80, 20, BridgeText, bold: true);
-        DrawStatus(c, "WEAPONS", s.WeaponsOnline, 108);
-        DrawStatus(c, "SHIELDS", s.ShieldsOnline, 132);
-        DrawGaugeRow(c, "SHIELD LEVEL", Percent(s.ShieldLevel), s.ShieldLevel, 157);
-        DrawGaugeRow(c, "HULL", Percent(s.HullHealth), s.HullHealth, 184);
-        DrawPair(c, "MASTER", s.MasterMode ?? "—", "OPERATOR", s.OperatorMode ?? "—", 210);
+        DrawStatus(c, "SHIELDS", s.ShieldsOnline, 108);
+        DrawGaugeRow(c, "SHIELD LEVEL", Percent(s.ShieldLevel), s.ShieldLevel, 137);
+        DrawGaugeRow(c, "HULL", Percent(s.HullHealth), s.HullHealth, 167);
+        DrawPair(c, "MASTER", s.MasterMode ?? "—", "OPERATOR", s.OperatorMode ?? "—", 207);
     }
 
     private static void DrawGround(SKCanvas c, StarCitizenTelemetrySnapshot s)
@@ -215,10 +212,9 @@ public static partial class ButtonImageRenderer
     {
         DrawText(c, "ENGINEERING", 120, 83, 20, BridgeText, bold: true);
         DrawStatus(c, "ENGINES", s.EnginesOnline, 104);
-        DrawStatus(c, "WEAPONS", s.WeaponsOnline, 128);
-        DrawStatus(c, "SHIELDS", s.ShieldsOnline, 152);
-        DrawStatus(c, "COOLERS", s.CoolersOnline, 176);
-        DrawPair(c, "HYDROGEN", Percent(s.HydrogenFuel), "QUANTUM FUEL", Percent(s.QuantumFuel), 207);
+        DrawStatus(c, "SHIELDS", s.ShieldsOnline, 132);
+        DrawStatus(c, "COOLERS", s.CoolersOnline, 160);
+        DrawPair(c, "HYDROGEN", Percent(s.HydrogenFuel), "QUANTUM FUEL", Percent(s.QuantumFuel), 196);
     }
 
     private static void DrawNavigation(SKCanvas c, StarCitizenTelemetrySnapshot s)
@@ -239,20 +235,16 @@ public static partial class ButtonImageRenderer
         using var track = new SKPaint { IsAntialias = true, Color = new SKColor(28, 47, 64), Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round };
         using var shield = new SKPaint { IsAntialias = true, Color = LevelColor(s.ShieldLevel, s.ShieldsOnline), Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round };
         using var engines = new SKPaint { IsAntialias = true, Color = StatusColor(s.EnginesOnline), Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round };
-        using var weapons = new SKPaint { IsAntialias = true, Color = StatusColor(s.WeaponsOnline), Style = SKPaintStyle.Stroke, StrokeWidth = 6, StrokeCap = SKStrokeCap.Round };
         c.DrawArc(bounds, 140, 40, false, track);
         c.DrawArc(bounds, 260, 40, false, track);
-        c.DrawArc(bounds, 20, 40, false, track);
         c.DrawArc(bounds, 140, 40, false, shield);
         c.DrawArc(bounds, 260, 40, false, engines);
-        c.DrawArc(bounds, 20, 40, false, weapons);
     }
 
     private static void DrawSystemLegend(SKCanvas c, StarCitizenTelemetrySnapshot s)
     {
-        DrawText(c, "SHD", 48, 65, 8, LevelColor(s.ShieldLevel, s.ShieldsOnline), bold: true);
-        DrawText(c, "ENG", 120, 65, 8, StatusColor(s.EnginesOnline), bold: true);
-        DrawText(c, "WPN", 192, 65, 8, StatusColor(s.WeaponsOnline), bold: true);
+        DrawText(c, "SHD", 80, 65, 8, LevelColor(s.ShieldLevel, s.ShieldsOnline), bold: true);
+        DrawText(c, "ENG", 160, 65, 8, StatusColor(s.EnginesOnline), bold: true);
     }
 
     private static SKColor StatusColor(bool? online) => online == true ? BridgeAccent : online == false ? BridgeRed : BridgeAmber;
