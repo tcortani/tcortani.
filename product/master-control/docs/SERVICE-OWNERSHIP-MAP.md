@@ -22,7 +22,11 @@ Baseline inspected: Draft 2 integration-hardening branch
 
 ### ProfileService is a high-risk responsibility cluster
 
-The constructor currently creates the backup service, takes a daily snapshot, ensures profile directories/default profile, loads settings, and initializes drafts. The same service owns active-profile state and persistent settings. That makes it easy for installer assumptions, Home/default designation, and runtime profile fallback to become coupled.
+Source inspection confirms that `ProfileService` currently owns `_activeProfileId` (persisted in `settings.json`) and `_transientActiveProfileId` (in-memory automatic selection). `GetActiveProfile()` resolves a live draft first, then the transient ID, then the persisted ID, then the first `IsDefault` profile. `SetActiveProfile(id, persist: true)` clears the transient ID and persists the ID; `persist: false` only changes the transient ID. `SetDefaultProfile()` changes `IsDefault` on profile files but does not itself select the profile.
+
+The constructor creates the backup service, takes a daily snapshot, ensures profile directories/default profile, loads settings, and initializes drafts. `EnsureDirectoryAndDefaultProfile()` currently prefers the `windows-controls` profile at startup and writes it into the same persisted `_activeProfileId`. This behavior is the current desktop-startup policy, but it is not a separate Home/default concept. `GetActiveProfile()` also falls back to `IsDefault` if the saved ID is invalid, so a future schema/policy change must make this fallback explicit and deterministic.
+
+`SaveSettings()` persists only `ActiveProfileId` for profile selection; there are no separate persisted `HomeProfileId` or `DesktopFallbackProfileId` fields today. This is the exact persistence seam for the 2.0 coordinator/repository boundary.
 
 2.0 must separate at least:
 - profile file persistence and schema migration;
@@ -36,7 +40,9 @@ These values may be stored in a common schema, but they must have distinct names
 
 ### SmartProfileService currently owns too much policy
 
-It combines Windows foreground detection with matching rules and fallback selection. Its documented fallback is the last manually selected profile, while the product requires Windows Controls after Star Citizen loses foreground. A future process-detection adapter should report foreground changes only; the ProfileCoordinator should apply the product transition policy.
+It combines Windows foreground detection, rule matching, de-duplication of matched rules, and fallback selection. `FallbackProfileId` is a mutable in-memory property; when a previously matched rule stops matching, the service emits that fallback ID. Its own documentation and tests define this as the last manually selected profile. The product requires Windows Controls after Star Citizen loses foreground. The coordinator should own fallback policy and the foreground adapter should report observations only.
+
+The watcher deliberately ignores Master Control's own process to avoid switching while editing a profile. That guard is important to preserve, but the exact foreground-loss behavior for Star Citizen exit, desktop shell focus, lock screen, and other zero/unknown-process cases needs explicit tests before replacing the adapter.
 
 ### App startup/shutdown is a second orchestration location
 
