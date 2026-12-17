@@ -53,7 +53,7 @@ try {
     $manifestLines = @(Get-Content -LiteralPath $manifestPath)
     if ($manifestLines.Count -ne 30) { throw "Installed artwork checksum manifest must contain 30 entries." }
     foreach ($line in $manifestLines) {
-        $parts = $line.Split([string[]]@("  "), 2, [StringSplitOptions]::None)
+        $parts = $line.Split([string[]]@("  "), 2, [System.StringSplitOptions]::None)
         if ($parts.Count -ne 2) { throw "Invalid installed artwork checksum entry: $line" }
         $relativePath = $parts[1].Replace([char]92, [char]47)
         $imagePath = Join-Path $assetRoot ($relativePath.Replace([char]47, [IO.Path]::DirectorySeparatorChar))

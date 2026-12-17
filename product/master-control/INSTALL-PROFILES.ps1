@@ -105,7 +105,7 @@ try {
     if (-not (Test-Path $checksumManifest)) { throw "Artwork archive is missing SHA256SUMS.txt." }
     $expectedHashes = @{}
     foreach ($line in Get-Content -LiteralPath $checksumManifest) {
-        $parts = $line.Split([string[]]@("  "), 2, [StringSplitOptions]::None)
+        $parts = $line.Split([string[]]@("  "), 2, [System.StringSplitOptions]::None)
         if ($parts.Count -ne 2 -or $parts[0] -notmatch '^[0-9a-fA-F]{64}$') {
             throw "Artwork checksum manifest contains an invalid line: $line"
         }
