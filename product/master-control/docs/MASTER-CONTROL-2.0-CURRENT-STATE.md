@@ -1,7 +1,7 @@
 # Master Control 2.0 — Current-State Repository Inventory
 
-Status: Baseline package validated; eight-profile vehicle expansion staged and awaiting fresh Windows CI; physical acceptance pending  
-Inspected: 2026-12-17; baseline validated by Windows Actions run 50095408398; vehicle expansion not yet validated  
+Status: Eight-profile vehicle expansion passed Windows CI and installer validation; physical Creator Kit acceptance pending  
+Inspected: 2026-12-17; vehicle expansion validated by Windows Actions run 50116391971  
 Scope: default branches of `tcortani/MasterHub` and `tcortani/tcortani.`
 
 ## Executive finding
@@ -114,12 +114,13 @@ Preserve the standalone engine repository history, license, NOTICE, and upstream
 ## Vehicle-profile expansion staged on `v2/star-citizen-profile-expansion`
 
 - Added eight editable vehicle profiles: Ground Rover, Speeder Bike, Racing, Industrial & Mining, Cargo & Logistics, Ground Combat, Medical Ground Vehicle, and Power Suit. Each has 15 mapped keys, Lucide artwork, a distinct accent, and profile-declared vehicle identity aliases covering current vehicle variants.
-- Extended `ProfileModel` and `StarCitizenProfileCoordinator` to resolve live `ShipName`/`ShipClass` telemetry using the longest matching alias; unknown/stale identity does not guess.
+- Extended `ProfileModel` and `StarCitizenProfileCoordinator` to resolve live `ShipName`/`ShipClass` telemetry using the longest matching alias; a present but unclassified canonical class falls back to Ship Controls; absent/stale identity does not guess.
 - Replaced the two-profile encoder toggle with an in-game profile browser: rotation previews, press selects, and press without a pending preview advances the Command Bridge view.
 - Extended the dynamic icon resolver and tests for all five approved Ship Controls states.
 - Changed installer and profile-seeding scripts to include all 11 JSON profiles; updated the installer smoke test to verify all profiles survive uninstall.
 - Assigned Windows faders to master output, mic input, foreground-app volume, other-app audio, and Spotify. Personal Fader 3 remains blank; unsupported personal/vehicle analog functions remain unassigned.
-- Updated profile catalog, quick-start, vehicle key/icon/alias map, and transition-policy documentation. The branch is not yet Windows-CI validated; no target-PC installation or physical Creator Kit test has occurred.
+- Updated profile catalog, quick-start, vehicle key/icon/alias map, and transition-policy documentation. Windows Actions run 50116391971 passed the full solution build, automated tests, profile/source validation, profile install/update tests, self-contained publishing, installer compilation, clean-install/update/uninstall smoke test, portable packaging, and artifact upload.
+- Independently downloaded the artifact. Its SHA-256 matches GitHub's published digest; the portable package contains all 11 profiles, all 30 artwork PNGs with matching manifest hashes, both x64 executables, and Windows startup settings. No target-PC installation or physical Creator Kit test has occurred.
 
 ## Remaining release gates
 

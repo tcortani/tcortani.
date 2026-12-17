@@ -40,7 +40,7 @@ Windows Controls is the separate desktop startup/fallback profile. The encoder b
 2. Press to activate the highlighted profile.
 3. Press without a pending preview to advance the Command Bridge telemetry page.
 
-A recognized, fresh telemetry vehicle class can automatically select its matching vehicle profile. The canonical class is matched first; the display name is used only if the class field is absent. An identified but unclassified craft returns to Ship Controls. If identity is absent or telemetry is stale, the current profile is left unchanged.
+A recognized, fresh telemetry vehicle class can automatically select its matching vehicle profile. The canonical class is matched first; the display name is used only if the class field is absent. An identified but unclassified canonical class returns to Ship Controls. An unknown display name without a class, absent identity, or stale telemetry leaves the current profile unchanged.
 
 ## 4. Verify key bindings before gameplay
 

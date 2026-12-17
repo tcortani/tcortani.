@@ -26,8 +26,10 @@ Ship Controls remains `IsDefault: true`. Windows Controls remains the persisted 
 |---|---|---|---|
 | Fresh first install, Star Citizen not foreground | Application starts | Windows Controls | Persist desktop runtime selection; preserve Ship Controls Home/default |
 | Star Citizen becomes foreground | Foreground process detected | Personal Controls | Transient automatic selection |
-| Personal Controls or another Star Citizen profile active | Fresh telemetry identifies a known vehicle class | Select the most-specific matching vehicle profile | Transient automatic selection |
-| Vehicle identity is unknown, absent, stale, or unavailable | Telemetry update | Keep current profile; do not guess | No profile change |
+| Personal Controls or another Star Citizen profile active | Fresh canonical vehicle class matches a profile alias | Select the most-specific matching vehicle profile | Transient automatic selection |
+| Personal Controls or another Star Citizen profile active | Fresh canonical vehicle class is present but no alias matches | Fall back to Ship Controls so unrelated ground bindings are not left active | Transient automatic selection |
+| Canonical class is absent; fresh ShipName matches a known alias | Telemetry update | Select the matching vehicle profile | Transient automatic selection |
+| Canonical class is absent and ShipName is unknown/absent, or telemetry is stale/unavailable | Telemetry update | Keep current profile; do not guess | No profile change |
 | Star Citizen foreground; no profile preview pending | Encoder rotates | Preview adjacent Star Citizen profile on dial display | No profile change |
 | Star Citizen foreground; preview pending | Encoder rotates | Move preview to adjacent profile | No profile change |
 | Star Citizen foreground; preview pending | Encoder pressed | Activate highlighted profile | Transient in-session selection |
@@ -38,7 +40,7 @@ Ship Controls remains `IsDefault: true`. Windows Controls remains the persisted 
 
 ## Vehicle-aware Smart Profile rules
 
-Vehicle aliases are stored in each vehicle profile's `StarCitizenVehicleMatch` list. Fresh telemetry `ShipClass` is matched first; `ShipName` is used only when the canonical class field is absent, so a user-customized display name cannot override a known class. The longest matching alias wins so a specific variant such as a racing or combat model takes priority over its generic family. Unknown or unavailable telemetry never selects a guessed profile.
+Vehicle aliases are stored in each vehicle profile's `StarCitizenVehicleMatch` list. Fresh telemetry `ShipClass` is matched first; `ShipName` is used only when the canonical class field is absent, so a user-customized display name cannot override a known class. The longest matching alias wins so a specific variant such as a racing or combat model takes priority over its generic family. A present but unclassified canonical class falls back to Ship Controls. If the class field is absent, only a known ShipName alias selects a vehicle profile; an unknown display name, absent identity, stale data, or unavailable telemetry never guesses.
 
 The general StarCitizen.exe foreground rule remains attached to Personal Controls. Vehicle profiles do not add competing process-only SmartRules because every vehicle runs under the same game process. They use the telemetry vehicle identity instead.
 

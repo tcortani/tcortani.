@@ -82,9 +82,11 @@ public sealed class StarCitizenProfileCoordinator
 
         // Prefer the telemetry vehicle class over the display name: the latter may be user-customized.
         // Fall back to ShipName only when the canonical class field is absent.
-        string identity = NormalizeVehicleIdentity(snapshot.ShipClass ?? string.Empty);
-        if (identity.Length == 0)
-            identity = NormalizeVehicleIdentity(snapshot.ShipName ?? string.Empty);
+        string classIdentity = NormalizeVehicleIdentity(snapshot.ShipClass ?? string.Empty);
+        bool hasCanonicalClass = classIdentity.Length > 0;
+        string identity = hasCanonicalClass
+            ? classIdentity
+            : NormalizeVehicleIdentity(snapshot.ShipName ?? string.Empty);
         if (identity.Length == 0) return false;
 
         var candidates = profiles
@@ -98,9 +100,9 @@ public sealed class StarCitizenProfileCoordinator
 
         if (candidates.Count == 0)
         {
-            // Ship Controls is the safe baseline for every identified but unclassified craft.
-            // This prevents leaving rover/bike/combat bindings active after entering a ship,
-            // while unknown future ground vehicles still get the general Ship Controls baseline.
+            // Only a non-empty canonical class is strong enough to trigger the Ship baseline.
+            // A display name alone may be user-customized, so an unrecognized name never guesses.
+            if (!hasCanonicalClass) return false;
             profileId = ShipProfileId;
             return true;
         }
