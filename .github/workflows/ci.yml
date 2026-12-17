@@ -5,6 +5,7 @@ on:
     branches:
       - master
       - feature/star-citizen-studio-overhaul
+      - master-control-2.0/clean-foundation
   pull_request:
   workflow_dispatch:
 
