@@ -40,6 +40,7 @@ jobs:
           $product = "product/master-control"
           New-Item -ItemType Directory -Path "publish/profiles", "publish/assets/StarCitizen" -Force | Out-Null
           Copy-Item "$product/Profiles/*.json" "publish/profiles/" -Force
+          Copy-Item "$product/settings.default.json" "publish/settings.json" -Force
           $extract = Join-Path $env:RUNNER_TEMP "master-control-artwork"
           Expand-Archive -LiteralPath "$product/assets/StarCitizen/Master-Control-Artwork-Source.zip" -DestinationPath $extract -Force
           $artwork = Join-Path $extract "Master-Control-Artwork"
