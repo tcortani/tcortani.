@@ -1,7 +1,7 @@
 name: Release
 
 # Push a tag such as v0.1.2: builds, tests, and publishes a GitHub release with
-#   - MasterHub-Setup-<version>.exe  (installer)
+#   - Master-Control-Setup-<version>.exe  (installer)
 #   - MasterHub-<tag>-win-x64.zip    (portable: just two exe files, nothing else)
 on:
   push:
@@ -64,12 +64,12 @@ jobs:
         run: |
           $tag = "${{ github.ref_name }}"
           $version = $tag.TrimStart('v')
-          $setup = "installer-out\MasterHub-Setup-$version.exe"
+          $setup = "installer-out\Master-Control-Setup-$version.exe"
           $zip = "MasterHub-$tag-win-x64.zip"
           Compress-Archive -Path publish\MasterHub.Avalonia.exe, publish\masterhub-cli.exe -DestinationPath $zip -CompressionLevel Optimal
           $setupHash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
           $zipHash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-          "$setupHash  MasterHub-Setup-$version.exe`n$zipHash  $zip" | Out-File -Encoding ascii SHA256SUMS.txt
+          "$setupHash  Master-Control-Setup-$version.exe`n$zipHash  $zip" | Out-File -Encoding ascii SHA256SUMS.txt
 
           # Release notes = the matching section of CHANGELOG.md
           $lines = Get-Content CHANGELOG.md
@@ -83,7 +83,7 @@ jobs:
           }
           if ($notes.Count -eq 0) { $notes = @("See CHANGELOG.md.") }
           $notes += ""
-          $notes += "**Installer** (``MasterHub-Setup-$version.exe``): installs for the current user, no administrator rights needed. **Portable zip**: two exe files, run ``MasterHub.Avalonia.exe``. Checksums are in ``SHA256SUMS.txt``."
+          $notes += "**Installer** (``Master-Control-Setup-$version.exe``): installs for the current user, no administrator rights needed. **Portable zip**: includes the app, profiles, and artwork; run ``MasterHub.Avalonia.exe``. Checksums are in ``SHA256SUMS.txt``."
           $notes | Set-Content release-notes.md -Encoding utf8
 
           $flags = @()
