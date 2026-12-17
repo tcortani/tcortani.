@@ -409,6 +409,7 @@ public partial class CanvasViewModel
             _hasLoadedProfile = true;
             _loadedProfileId = profile.Id;
             PushAllHardwareState();
+            RenderCommandBridge(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable(), force: true);
             NotifyNavProperties();
         }
         finally

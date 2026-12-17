@@ -135,8 +135,9 @@ public static partial class ButtonImageRenderer
         }
         else
         {
-            DrawText(c, "TURN  •  BROWSE", 120, 190, 9, BridgeMuted);
-            DrawText(c, "PRESS  •  CONFIRM", 120, 205, 9, BridgeGreen, bold: true);
+            DrawText(c, "TURN  •  BROWSE", 120, 181, 8, BridgeMuted);
+            DrawText(c, "PRESS  •  CONFIRM", 120, 194, 8, BridgeGreen, bold: true);
+            DrawText(c, "MAIN DIAL  •  CANCEL", 120, 207, 8, BridgeMuted);
             DrawText(c, $"{index + 1} / {total}", 120, 219, 8, BridgeMuted);
         }
         return EncodeDial(c, surface);
