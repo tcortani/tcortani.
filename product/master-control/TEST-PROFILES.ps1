@@ -10,7 +10,7 @@ $profileLoadSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/
 $sliderInspectorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Inspector/SliderInspectorView.axaml") -Raw
 $sliderViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/SliderItemViewModel.cs") -Raw
 $faderSource = (Get-ChildItem (Join-Path $engineRoot "src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
-$iconResourcePath = Join-Path $root "engine/src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
+$iconResourcePath = Join-Path $engineRoot "src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
 if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
 }
