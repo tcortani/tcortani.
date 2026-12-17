@@ -36,7 +36,7 @@ OutputBaseFilename=Master-Control-Setup-{#AppVersion}
 Name: "desktopicon"; Description: "Create a &desktop shortcut"; Flags: unchecked
 ; On a first install, archive any orphaned/incomplete prior data and start with clean product defaults.
 ; On an in-place upgrade, this task is hidden and existing profiles/settings are preserved.
-Name: "cleanprofiledata"; Description: "Start fresh: archive previous Master Control profiles and settings"; Check: not FileExists(ExpandConstant('{app}\\MasterHub.Avalonia.exe'))
+Name: "cleanprofiledata"; Description: "Start fresh: archive previous Master Control profiles and settings"; Check: not FileExists(ExpandConstant('{app}\MasterHub.Avalonia.exe'))
 
 [Files]
 Source: "{#SourceDir}\MasterHub.Avalonia.exe"; DestDir: "{app}"; Flags: ignoreversion
@@ -66,12 +66,12 @@ procedure BackupOneProfile(const FileName: String);
 var
   ExistingPath, BackupDir, BackupPath: String;
 begin
-  ExistingPath := ExpandConstant('{userappdata}\\MasterHub\\profiles\\') + FileName;
+  ExistingPath := ExpandConstant('{userappdata}\MasterHub\profiles\') + FileName;
   if not FileExists(ExistingPath) then exit;
-  BackupDir := ExpandConstant('{userappdata}\\MasterHub\\profiles\\backup-before-setup');
+  BackupDir := ExpandConstant('{userappdata}\MasterHub\profiles\backup-before-setup');
   if not ForceDirectories(BackupDir) then
     RaiseException('Could not create profile backup folder: ' + BackupDir);
-  BackupPath := BackupDir + '\\' + FileName + '.' + GetDateTimeString('yyyymmdd-hhnnss', '-', '-');
+  BackupPath := BackupDir + '\' + FileName + '.' + GetDateTimeString('yyyymmdd-hhnnss', '-', '-');
   if not CopyFile(ExistingPath, BackupPath, False) then
     RaiseException('Could not back up existing profile: ' + ExistingPath);
 end;
@@ -80,9 +80,9 @@ procedure ArchivePreviousMasterHubData;
 var
   DataDir, BackupDir: String;
 begin
-  DataDir := ExpandConstant('{userappdata}\\MasterHub');
+  DataDir := ExpandConstant('{userappdata}\MasterHub');
   if not DirExists(DataDir) then exit;
-  BackupDir := ExpandConstant('{userappdata}\\MasterHub-backup-before-clean-install-') +
+  BackupDir := ExpandConstant('{userappdata}\MasterHub-backup-before-clean-install-') +
     GetDateTimeString('yyyymmdd-hhnnss', '-', '-');
   if not RenameFile(DataDir, BackupDir) then
     RaiseException('Could not archive existing Master Control data: ' + DataDir);
