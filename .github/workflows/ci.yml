@@ -14,22 +14,18 @@ permissions:
 
 jobs:
   build-test:
-    runs-on: windows-latest
+    # Ubuntu permits the canonical repository's trailing-period directory name.
+    # Windows runners reject that path before checkout can honor its path input.
+    runs-on: ubuntu-latest
     steps:
-      # The repository name ends with a period. Use an explicit checkout
-      # directory so Windows does not normalize/reject the default path.
-      - uses: actions/checkout@v7
-        with:
-          path: source
-      - uses: actions/setup-dotnet@v6
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
           cache: true
-          cache-dependency-path: 'source/**/*.csproj'
+          cache-dependency-path: '**/*.csproj'
       - name: Build
-        working-directory: source
         run: dotnet build MasterHub.slnx --nologo -c Release
       - name: Test
-        working-directory: source
         shell: pwsh
-        run: ./\.github/scripts/run-tests.ps1
+        run: ./.github/scripts/run-tests.ps1
