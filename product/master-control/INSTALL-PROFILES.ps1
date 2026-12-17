@@ -198,6 +198,8 @@ if ($CleanInstall -or -not (Test-Path $settingsPath)) {
         AppSettings = @{
             LanguageCode = "en"
             AutoSwitchProfiles = $true
+            HomeProfileId = "star-citizen-cockpit"
+            DesktopFallbackProfileId = "windows-controls"
         }
     }
     $json = $firstRunSettings | ConvertTo-Json -Depth 5
