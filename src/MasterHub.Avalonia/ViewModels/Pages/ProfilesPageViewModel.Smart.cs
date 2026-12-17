@@ -68,8 +68,15 @@ public partial class ProfilesPageViewModel
 
     private string GetFallbackProfileId(string lastManualProfileId)
     {
-        var windowsControls = _profileService.GetAllProfiles()
-            .FirstOrDefault(p => string.Equals(p.Id, "windows-controls", StringComparison.OrdinalIgnoreCase));
+        var profiles = _profileService.GetAllProfiles();
+        var configuredFallbackId = _profileService.GetAppSettings().DesktopFallbackProfileId;
+        var configuredFallback = profiles.FirstOrDefault(p =>
+            !string.IsNullOrWhiteSpace(configuredFallbackId) &&
+            string.Equals(p.Id, configuredFallbackId, StringComparison.OrdinalIgnoreCase));
+        if (configuredFallback != null) return configuredFallback.Id;
+
+        var windowsControls = profiles.FirstOrDefault(p =>
+            string.Equals(p.Id, "windows-controls", StringComparison.OrdinalIgnoreCase));
         return windowsControls?.Id ?? lastManualProfileId;
     }
 
