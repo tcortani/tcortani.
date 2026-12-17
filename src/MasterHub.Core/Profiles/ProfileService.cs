@@ -90,23 +90,60 @@ public partial class ProfileService : IProfileService
                 defaultProf.Id = "default";
                 SaveProfile(defaultProf);
                 _activeProfileId = defaultProf.Id;
+                _appSettings.HomeProfileId = defaultProf.Id;
+                _appSettings.DesktopFallbackProfileId = "";
                 SaveSettings();
             }
             else
             {
                 var windowsControls = existing.FirstOrDefault(p =>
                     string.Equals(p.Id, "windows-controls", StringComparison.OrdinalIgnoreCase));
-                var def = windowsControls ?? existing.FirstOrDefault(p => p.IsDefault) ?? existing.FirstOrDefault(p => p.Id == "default") ?? existing[0];
-                // A packaged Windows Controls profile is the desktop start state on every app launch.
-                // Smart Profiles can immediately move to Personal Controls if Star Citizen is already foreground.
-                // Automatic game-profile choices remain transient and never replace this persisted startup choice.
-                // The existing color/brightness values are never reset here.
-                if ((windowsControls != null && !string.Equals(_activeProfileId, windowsControls.Id, StringComparison.OrdinalIgnoreCase)) ||
-                    string.IsNullOrWhiteSpace(_activeProfileId) || existing.All(p => p.Id != _activeProfileId))
+                var home = existing.FirstOrDefault(p =>
+                    !string.IsNullOrWhiteSpace(_appSettings.HomeProfileId) &&
+                    string.Equals(p.Id, _appSettings.HomeProfileId, StringComparison.OrdinalIgnoreCase))
+                    ?? existing.FirstOrDefault(p => p.IsDefault)
+                    ?? existing.FirstOrDefault(p => string.Equals(p.Id, StarCitizenProfileCoordinator.ShipProfileId, StringComparison.OrdinalIgnoreCase))
+                    ?? existing[0];
+                bool policyChanged = false;
+
+                if (!string.Equals(_appSettings.HomeProfileId, home.Id, StringComparison.OrdinalIgnoreCase))
                 {
-                    _activeProfileId = def.Id;
-                    SaveSettings();
+                    _appSettings.HomeProfileId = home.Id;
+                    policyChanged = true;
                 }
+                foreach (var profile in existing)
+                {
+                    bool shouldBeHome = string.Equals(profile.Id, home.Id, StringComparison.OrdinalIgnoreCase);
+                    if (profile.IsDefault != shouldBeHome)
+                    {
+                        profile.IsDefault = shouldBeHome;
+                        SaveProfile(profile);
+                    }
+                }
+
+                var configuredFallback = existing.FirstOrDefault(p =>
+                    !string.IsNullOrWhiteSpace(_appSettings.DesktopFallbackProfileId) &&
+                    string.Equals(p.Id, _appSettings.DesktopFallbackProfileId, StringComparison.OrdinalIgnoreCase));
+                var desktopFallback = configuredFallback ?? windowsControls;
+                string fallbackId = desktopFallback?.Id ?? "";
+                if (!string.Equals(_appSettings.DesktopFallbackProfileId, fallbackId, StringComparison.OrdinalIgnoreCase))
+                {
+                    _appSettings.DesktopFallbackProfileId = fallbackId;
+                    policyChanged = true;
+                }
+
+                // Desktop fallback and Home are separate policy values. At startup, the active
+                // profile is the configured desktop fallback when available; game auto-switches
+                // remain transient and never rewrite either policy identity.
+                var startup = desktopFallback ?? home;
+                if (string.IsNullOrWhiteSpace(_activeProfileId) ||
+                    existing.All(p => !string.Equals(p.Id, _activeProfileId, StringComparison.OrdinalIgnoreCase)) ||
+                    (desktopFallback != null && !string.Equals(_activeProfileId, desktopFallback.Id, StringComparison.OrdinalIgnoreCase)))
+                {
+                    _activeProfileId = startup.Id;
+                    policyChanged = true;
+                }
+                if (policyChanged) SaveSettings();
             }
         }
         catch (Exception ex) { System.Diagnostics.Debug.WriteLine($"[Profiles] Profile initialization failed: {ex.Message}"); }
@@ -642,20 +679,51 @@ public partial class ProfileService : IProfileService
 
             if (_transientActiveProfileId == profileId) _transientActiveProfileId = null;
             var remaining = GetAllProfiles();
+            bool settingsChanged = false;
             if (remaining.Count == 0)
             {
                 var def = ProfileModel.CreateEmpty("Domyślny", isDefault: true);
                 def.Id = "default";
                 SaveProfile(def);
                 _activeProfileId = def.Id;
-                SaveSettings();
+                _appSettings.HomeProfileId = def.Id;
+                _appSettings.DesktopFallbackProfileId = "";
+                settingsChanged = true;
             }
-            else if (_activeProfileId == profileId)
+            else
             {
-                var fallback = remaining.FirstOrDefault(p => p.IsDefault) ?? remaining[0];
-                _activeProfileId = fallback.Id;
-                SaveSettings();
+                if (string.Equals(_appSettings.HomeProfileId, profileId, StringComparison.OrdinalIgnoreCase))
+                {
+                    var home = remaining.FirstOrDefault(p => p.IsDefault) ?? remaining[0];
+                    _appSettings.HomeProfileId = home.Id;
+                    foreach (var profile in remaining)
+                    {
+                        bool shouldBeHome = string.Equals(profile.Id, home.Id, StringComparison.OrdinalIgnoreCase);
+                        if (profile.IsDefault != shouldBeHome)
+                        {
+                            profile.IsDefault = shouldBeHome;
+                            SaveProfile(profile);
+                        }
+                    }
+                    settingsChanged = true;
+                }
+                if (string.Equals(_appSettings.DesktopFallbackProfileId, profileId, StringComparison.OrdinalIgnoreCase))
+                {
+                    _appSettings.DesktopFallbackProfileId =
+                        remaining.FirstOrDefault(p => string.Equals(p.Id, "windows-controls", StringComparison.OrdinalIgnoreCase))?.Id ?? "";
+                    settingsChanged = true;
+                }
+                if (string.Equals(_activeProfileId, profileId, StringComparison.OrdinalIgnoreCase))
+                {
+                    var activeFallback = remaining.FirstOrDefault(p =>
+                        string.Equals(p.Id, _appSettings.DesktopFallbackProfileId, StringComparison.OrdinalIgnoreCase))
+                        ?? remaining.FirstOrDefault(p => p.IsDefault)
+                        ?? remaining[0];
+                    _activeProfileId = activeFallback.Id;
+                    settingsChanged = true;
+                }
             }
+            if (settingsChanged) SaveSettings();
         }
     }
 
@@ -679,14 +747,23 @@ public partial class ProfileService : IProfileService
     public void SetDefaultProfile(string profileId)
     {
         var all = GetAllProfiles();
+        var target = all.FirstOrDefault(p => string.Equals(p.Id, profileId, StringComparison.OrdinalIgnoreCase));
+        if (target == null) return;
+
         foreach (var p in all)
         {
-            bool wasDefault = p.IsDefault;
-            p.IsDefault = (p.Id == profileId);
-            if (p.IsDefault != wasDefault)
+            bool shouldBeHome = string.Equals(p.Id, target.Id, StringComparison.OrdinalIgnoreCase);
+            if (p.IsDefault != shouldBeHome)
             {
+                p.IsDefault = shouldBeHome;
                 SaveProfile(p);
             }
+        }
+
+        if (!string.Equals(_appSettings.HomeProfileId, target.Id, StringComparison.OrdinalIgnoreCase))
+        {
+            _appSettings.HomeProfileId = target.Id;
+            SaveSettings();
         }
     }
 
