@@ -58,10 +58,12 @@ public sealed class StarCitizenProfileCoordinatorTests
         var coordinator = new StarCitizenProfileCoordinator();
         coordinator.ObserveAutomaticProfileRequest(StarCitizenProfileCoordinator.PersonalProfileId);
 
-        var results = await Task.WhenAll(Enumerable.Range(0, 32).Select(_ => Task.Run(() =>
-            coordinator.TryResolveInGameToggle(
-                StarCitizenProfileCoordinator.PersonalProfileId,
-                StarCitizenProfileCoordinator.ShipProfileId, out _))));
+        var results = await Task.WhenAll(Enumerable.Range(0, 32).Select(index => Task.Run(() =>
+            {
+                return coordinator.TryResolveInGameToggle(
+                    StarCitizenProfileCoordinator.PersonalProfileId,
+                    StarCitizenProfileCoordinator.ShipProfileId, out var ignoredTarget);
+            })));
 
         Assert.All(results, result => Assert.True(result));
     }
