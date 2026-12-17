@@ -23,6 +23,7 @@ public enum DeckActionType
     OpenWebsite = 21,       // 🌐 Otwórz URL w domyślnej przeglądarce
     OpenFile = 22,          // 📂 Otwórz plik lub folder w eksploratorze
     CloseApplication = 23,  // ❌ Zamknij aktywną lub wskazaną aplikację
+    FocusApplication = 24,  // 🎯 Przywróć i pokaż istniejące okno aplikacji
 
     // --- ETAP 1: TEKST, SKRÓTY I SEKWENCJE ---
     TextPaste = 30,         // 📋 Wklej predefiniowany tekst (SendKeys/Clipboard)

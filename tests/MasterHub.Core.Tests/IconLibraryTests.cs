@@ -22,6 +22,20 @@ public class IconLibraryTests
         Assert.NotNull(Library.Find("house"));
         Assert.NotNull(Library.Find("mic"));
         Assert.NotNull(Library.Find("PLAY"));   // case does not matter
+        Assert.NotNull(Library.Find("plane-landing"));
+        Assert.NotNull(Library.Find("plane-takeoff"));
+    }
+
+    [Theory]
+    [InlineData("navigation")]
+    [InlineData("crosshair")]
+    [InlineData("gauge")]
+    [InlineData("power")]
+    [InlineData("shield-check")]
+    [InlineData("shield-off")]
+    public void SmartShipStateIcons_AreBundled(string iconName)
+    {
+        Assert.NotNull(Library.Find(iconName));
     }
 
     [Fact]

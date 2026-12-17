@@ -90,6 +90,7 @@ public class MasterHubManager : IMasterHubManager
     private Thread? _pollThread;
     private readonly CancellationTokenSource _cts = new();
     private CancellationTokenSource? _hotPlugCts;
+    private Task? _hotPlugTask;
     private bool _disposed = false;
 
     // Events
@@ -208,7 +209,7 @@ public class MasterHubManager : IMasterHubManager
         _pollThread.Start();
 
         _hotPlugCts = new CancellationTokenSource();
-        Task.Run(() => HotPlugBackgroundLoop(_hotPlugCts.Token));
+        _hotPlugTask = Task.Run(() => HotPlugBackgroundLoop(_hotPlugCts.Token));
     }
 
     private void OnPowerModeChanged(object sender, PowerModeChangedEventArgs e)
@@ -1723,13 +1724,30 @@ public class MasterHubManager : IMasterHubManager
 
         _hotPlugCts?.Cancel();
         _cts.Cancel();
-        // A poll thread that is still blocked (e.g. in a USB read) would touch a disposed token source: leave it to the GC then.
-        bool pollStopped = _pollThread?.Join(500) ?? true;
-        if (pollStopped)
+
+        // The poller uses device handles directly; do not release those handles until its final iteration has stopped.
+        if (_pollThread != null && !_pollThread.Join(TimeSpan.FromSeconds(2)))
         {
-            _hotPlugCts?.Dispose();
-            _cts.Dispose();
+            Log("Waiting for the USB polling thread to finish before releasing device handles.");
+            _pollThread.Join();
         }
+
+        // Hot-plug discovery also opens and closes handles. Cancellation wakes its 2-second wait immediately.
+        try
+        {
+            if (_hotPlugTask != null && !_hotPlugTask.Wait(TimeSpan.FromSeconds(3)))
+            {
+                Log("Waiting for the hot-plug worker to finish before releasing device handles.");
+                _hotPlugTask.GetAwaiter().GetResult();
+            }
+        }
+        catch (Exception ex)
+        {
+            Log($"Hot-plug worker stopped with an error: {ex.GetBaseException().Message}");
+        }
+
+        _hotPlugCts?.Dispose();
+        _cts.Dispose();
 
         EnterStandby();
         Thread.Sleep(200);

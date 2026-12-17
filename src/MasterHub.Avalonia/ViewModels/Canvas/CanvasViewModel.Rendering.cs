@@ -64,10 +64,9 @@ public partial class CanvasViewModel
 
             var key = Keys[keyIndex];
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
-            string effectiveImagePath = !string.IsNullOrWhiteSpace(key.LiveImagePath) ? key.LiveImagePath : key.ImagePath;
-            string effectiveMedia = (isStateActive && key.HasActiveImage)
-                ? key.ActiveImagePath
-                : effectiveImagePath;
+            string effectiveMedia = !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                ? key.TelemetryImagePath
+                : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath;
 
             if (!MediaValidationService.IsAnimatedOrVideo(effectiveMedia)) return;
 
@@ -97,10 +96,9 @@ public partial class CanvasViewModel
         try
         {
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
-            string effectiveImagePath = !string.IsNullOrWhiteSpace(key.LiveImagePath) ? key.LiveImagePath : key.ImagePath;
-            string effectiveMedia = (isStateActive && key.HasActiveImage)
-                ? key.ActiveImagePath
-                : effectiveImagePath;
+            string effectiveMedia = !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                ? key.TelemetryImagePath
+                : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath;
 
             string effectiveFit = (isStateActive && key.HasActiveImage)
                 ? key.ActiveImageFitMode
@@ -147,12 +145,12 @@ public partial class CanvasViewModel
                     effectiveSubtitle,
                     key.RenderBackgroundHex,
                     key.RenderTextColorHex,
-                    effectiveImagePath,
+                    !string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.TelemetryImagePath : key.ImagePath,
                     key.FontFamily,
                     key.FontSize,
                     key.IsPressed,
-                    key.ActiveImagePath,
-                    key.IsActiveToggleState,
+                    string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.ActiveImagePath : "",
+                    string.IsNullOrWhiteSpace(key.TelemetryImagePath) && key.IsActiveToggleState,
                     key.RenderSubtitleColorHex,
                     key.IsBold,
                     key.IsItalic,

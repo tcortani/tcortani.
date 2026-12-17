@@ -26,6 +26,7 @@ using MasterHub.Core.Monitoring;
 using MasterHub.Core.Profiles;
 using MasterHub.Core.Razer;
 using MasterHub.Core.Rendering;
+using MasterHub.Core.StarCitizen;
 using MasterHub.Core.SystemControl;
 using MasterHub.Core.Wooting;
 using MasterHub.Core.Localization;
@@ -298,13 +299,14 @@ public partial class CanvasViewModel
         }
 
         UpdateMonitoringDemand();   // nowy widok decka = nowy zestaw wyświetlanych metryk
+        UpdateShipStateIcons(_starCitizenTelemetry?.Latest ?? StarCitizenTelemetrySnapshot.Unavailable());
     }
 
-    public void ApplyProfile(ProfileModel? profile, bool saveCurrent = true)
+    public void ApplyProfile(ProfileModel? profile, bool saveCurrent = true, bool preserveHistory = false)
     {
         if (profile == null) return;
 
-        ClearEditHistory(); // undo does not cross a profile switch
+        if (!preserveHistory) ClearEditHistory(); // undo does not cross a profile switch
         _lightsOverride = false; // lights set from the CLI last until the profile changes
 
         if (saveCurrent && _hasLoadedProfile)
@@ -332,7 +334,9 @@ public partial class CanvasViewModel
                 if (s.Index >= 0 && s.Index < Sliders.Count)
                 {
                     var targetSlider = Sliders[s.Index];
-                    targetSlider.SelectedTarget = s.DisplayTarget;
+                    // Restore the typed target and raw process payload. SelectedTarget only restores its display label;
+                    // using it alone discards the SC|...|increase|decrease fader mapping on every profile load.
+                    targetSlider.SetTarget(s.TargetType, s.TargetProcessName ?? "", s.DisplayTarget ?? "");
                     targetSlider.ColorHex = string.IsNullOrEmpty(s.ColorHex) ? "#38BDF8" : s.ColorHex;
                     targetSlider.Brightness = (byte)Math.Clamp(s.Brightness, 0, 100);
                 }

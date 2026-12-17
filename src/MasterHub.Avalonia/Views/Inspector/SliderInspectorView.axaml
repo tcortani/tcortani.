@@ -22,10 +22,30 @@
             </Grid>
         </Border>
 
-        <!-- Cel audio -->
+        <!-- Cel audio / opis przypisania -->
         <StackPanel Spacing="4">
             <TextBlock Text="{loc:Loc Slider_AudioTargetLabel}" Classes="caption" />
-            <TextBox Text="{Binding SelectedTarget}" PlaceholderText="{loc:Loc Slider_AudioTargetPlaceholder}" />
+            <TextBlock Text="{Binding SelectedTarget}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- Edytowalne pary klawiszy dla pięciu profili Star Citizen -->
+        <StackPanel Spacing="6" IsVisible="{Binding IsStarCitizenFader}">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+                <TextBlock Text="STAR CITIZEN" Classes="caption" />
+                <TextBlock Text="{Binding StarCitizenControlName}" Classes="caption" FontWeight="Bold" />
+            </StackPanel>
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="8">
+                <StackPanel Grid.Column="0" Spacing="3">
+                    <TextBlock Text="Increase" Classes="caption" />
+                    <TextBox Text="{Binding StarCitizenIncreaseHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             PlaceholderText="F6" />
+                </StackPanel>
+                <StackPanel Grid.Column="1" Spacing="3">
+                    <TextBlock Text="Decrease" Classes="caption" />
+                    <TextBox Text="{Binding StarCitizenDecreaseHotkey, Mode=TwoWay, UpdateSourceTrigger=PropertyChanged}"
+                             PlaceholderText="Alt+F6" />
+                </StackPanel>
+            </Grid>
         </StackPanel>
 
         <!-- Poziom suwaka (Odczyt fizyczny ze sprzętu) -->
@@ -62,6 +82,26 @@
                     </DataTemplate>
                 </ItemsControl.ItemTemplate>
             </ItemsControl>
+        </StackPanel>
+
+        <!-- Bezpośrednie kanały RGB: zawsze widoczne, bez konieczności otwierania popupu -->
+        <StackPanel Spacing="4" Margin="0,2,0,0">
+            <TextBlock Text="RGB CHANNELS" Classes="caption" />
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                <TextBlock Text="R" Foreground="#FF8585" VerticalAlignment="Center" FontWeight="Bold" />
+                <Slider Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Red, Mode=TwoWay}" />
+                <TextBlock Grid.Column="2" Text="{Binding Red}" Classes="caption" MinWidth="28" TextAlignment="Right" />
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                <TextBlock Text="G" Foreground="#83DDAA" VerticalAlignment="Center" FontWeight="Bold" />
+                <Slider Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Green, Mode=TwoWay}" />
+                <TextBlock Grid.Column="2" Text="{Binding Green}" Classes="caption" MinWidth="28" TextAlignment="Right" />
+            </Grid>
+            <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="8">
+                <TextBlock Text="B" Foreground="#83B9FF" VerticalAlignment="Center" FontWeight="Bold" />
+                <Slider Grid.Column="1" Minimum="0" Maximum="255" Value="{Binding Blue, Mode=TwoWay}" />
+                <TextBlock Grid.Column="2" Text="{Binding Blue}" Classes="caption" MinWidth="28" TextAlignment="Right" />
+            </Grid>
         </StackPanel>
 
         <!-- Jasność diody LED faderu -->

@@ -172,6 +172,9 @@ public partial class CanvasViewModel
             case DeckActionType.CloseApplication:
                 _systemControl.CloseApplication(key.ActionParameter);
                 break;
+            case DeckActionType.FocusApplication:
+                _systemControl.FocusApplication(key.ActionParameter);
+                break;
             case DeckActionType.TextPaste:
                 if (!string.IsNullOrWhiteSpace(key.ActionParameter))
                     _systemControl.PasteText(key.ActionParameter);

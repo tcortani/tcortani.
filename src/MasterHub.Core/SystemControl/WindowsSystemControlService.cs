@@ -1,6 +1,7 @@
 using System;
 using System.Diagnostics;
 using System.Runtime.InteropServices;
+using Microsoft.Win32;
 using System.Threading;
 
 namespace MasterHub.Core.SystemControl;
@@ -80,6 +81,12 @@ public class WindowsSystemControlService : ISystemControlService
 
     [DllImport("user32.dll", CharSet = CharSet.Auto)]
     private static extern IntPtr SendMessage(IntPtr hWnd, uint msg, IntPtr wParam, IntPtr lParam);
+
+    [DllImport("user32.dll")]
+    private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
+    [DllImport("user32.dll")]
+    private static extern bool SetForegroundWindow(IntPtr hWnd);
 
     private const uint WM_CLOSE = 0x0010;
 
@@ -213,7 +220,7 @@ public class WindowsSystemControlService : ISystemControlService
                 UseShellExecute = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     // --- ETAP 1: IMPLEMENTACJE ---
@@ -221,6 +228,20 @@ public class WindowsSystemControlService : ISystemControlService
     public void OpenApplication(string path)
     {
         if (string.IsNullOrWhiteSpace(path)) return;
+
+        // The packaged Windows Controls profile uses this logical target so it works
+        // with RSI Launcher installations in non-default folders as well.
+        if (string.Equals(path.Trim(), "rsi-launcher", StringComparison.OrdinalIgnoreCase))
+        {
+            path = FindRsiLauncherExecutable() ?? "";
+            if (string.IsNullOrWhiteSpace(path))
+            {
+                OpenWebsite("https://robertsspaceindustries.com/download");
+                return;
+            }
+        }
+
+        path = Environment.ExpandEnvironmentVariables(path);
         try
         {
             Process.Start(new ProcessStartInfo
@@ -229,7 +250,101 @@ public class WindowsSystemControlService : ISystemControlService
                 UseShellExecute = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
+    }
+
+    private static string? FindRsiLauncherExecutable()
+    {
+        string local = Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData);
+        string programFiles = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles);
+        string programFilesX86 = Environment.GetFolderPath(Environment.SpecialFolder.ProgramFilesX86);
+
+        var candidates = new System.Collections.Generic.List<string>
+        {
+            System.IO.Path.Combine(local, "Programs", "RSI Launcher", "RSI Launcher.exe"),
+            System.IO.Path.Combine(local, "Programs", "Roberts Space Industries", "RSI Launcher", "RSI Launcher.exe"),
+            System.IO.Path.Combine(local, "Roberts Space Industries", "RSI Launcher", "RSI Launcher.exe"),
+            System.IO.Path.Combine(programFiles, "Roberts Space Industries", "RSI Launcher", "RSI Launcher.exe"),
+            System.IO.Path.Combine(programFilesX86, "Roberts Space Industries", "RSI Launcher", "RSI Launcher.exe")
+        };
+
+        foreach (var hive in new[] { RegistryHive.CurrentUser, RegistryHive.LocalMachine })
+        {
+            foreach (var view in new[] { RegistryView.Registry64, RegistryView.Registry32 })
+            {
+                try
+                {
+                    using var root = RegistryKey.OpenBaseKey(hive, view);
+                    using (var appPath = root.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\RSI Launcher.exe"))
+                    {
+                        var registeredPath = appPath?.GetValue(null) as string;
+                        if (!string.IsNullOrWhiteSpace(registeredPath))
+                            candidates.Add(registeredPath.Trim().Trim('"'));
+                    }
+
+                    using var uninstall = root.OpenSubKey(@"SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall");
+                    if (uninstall == null) continue;
+
+                    foreach (var subKeyName in uninstall.GetSubKeyNames())
+                    {
+                        using var entry = uninstall.OpenSubKey(subKeyName);
+                        var displayName = entry?.GetValue("DisplayName") as string;
+                        if (string.IsNullOrWhiteSpace(displayName) ||
+                            !displayName.Contains("RSI Launcher", StringComparison.OrdinalIgnoreCase))
+                            continue;
+
+                        var installLocation = entry?.GetValue("InstallLocation") as string;
+                        if (!string.IsNullOrWhiteSpace(installLocation))
+                        {
+                            candidates.Add(System.IO.Path.Combine(installLocation, "RSI Launcher.exe"));
+                            candidates.Add(System.IO.Path.Combine(installLocation, "RSI Launcher", "RSI Launcher.exe"));
+                        }
+
+                        var displayIcon = entry?.GetValue("DisplayIcon") as string;
+                        if (!string.IsNullOrWhiteSpace(displayIcon))
+                        {
+                            string iconPath = displayIcon.Trim().Trim('"');
+                            int suffix = iconPath.IndexOf(".exe", StringComparison.OrdinalIgnoreCase);
+                            if (suffix >= 0) candidates.Add(iconPath[..(suffix + 4)].Trim('"'));
+                        }
+                    }
+                }
+                catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
+            }
+        }
+
+        foreach (string candidate in candidates)
+        {
+            try
+            {
+                if (!string.IsNullOrWhiteSpace(candidate) && System.IO.File.Exists(candidate))
+                    return candidate;
+            }
+            catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
+        }
+
+        return null;
+    }
+
+    public void FocusApplication(string processName)
+    {
+        if (string.IsNullOrWhiteSpace(processName)) return;
+        string name = System.IO.Path.GetFileNameWithoutExtension(processName.Trim());
+        try
+        {
+            foreach (var process in Process.GetProcessesByName(name))
+            {
+                using (process)
+                {
+                    IntPtr window = process.MainWindowHandle;
+                    if (window == IntPtr.Zero) continue;
+                    ShowWindow(window, 9); // SW_RESTORE
+                    SetForegroundWindow(window);
+                    return;
+                }
+            }
+        }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void OpenWebsite(string url)
@@ -249,7 +364,7 @@ public class WindowsSystemControlService : ISystemControlService
                 UseShellExecute = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void OpenFile(string path)
@@ -264,7 +379,7 @@ public class WindowsSystemControlService : ISystemControlService
                 UseShellExecute = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void CloseApplication(string processNameOrTitle = "")
@@ -304,12 +419,12 @@ public class WindowsSystemControlService : ISystemControlService
                                 proc.CloseMainWindow();
                             }
                         }
-                        catch { }
+                        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
                     }
                 }
             }
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void PasteText(string text)
@@ -367,7 +482,7 @@ public class WindowsSystemControlService : ISystemControlService
                 SendUnicode(text);   // fallback: type it
             }
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     /// <summary>T-17 c: types the text character by character (Unicode keystrokes); the clipboard is not touched.</summary>
@@ -378,7 +493,7 @@ public class WindowsSystemControlService : ISystemControlService
         {
             SendUnicode(text);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     private static void SendUnicode(string text)
@@ -417,7 +532,7 @@ public class WindowsSystemControlService : ISystemControlService
     public void SendHotkey(string hotkeyString, HotkeySendMode mode, int holdMs = 0)
     {
         if (mode == HotkeySendMode.Normal) { SendHotkey(hotkeyString); return; }
-        try { _gameHotkeys.Send(hotkeyString, mode, holdMs); } catch { }
+        try { _gameHotkeys.Send(hotkeyString, mode, holdMs); } catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SendHotkey(string hotkeyString)
@@ -523,7 +638,7 @@ public class WindowsSystemControlService : ISystemControlService
                 }
             }
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SystemSleep()
@@ -552,7 +667,7 @@ public class WindowsSystemControlService : ISystemControlService
                 CreateNoWindow = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SystemRestart()
@@ -567,7 +682,7 @@ public class WindowsSystemControlService : ISystemControlService
                 CreateNoWindow = true
             });
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SystemLockScreen()
@@ -576,7 +691,7 @@ public class WindowsSystemControlService : ISystemControlService
         {
             LockWorkStation();
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     public void SystemScreensaver()
@@ -586,7 +701,7 @@ public class WindowsSystemControlService : ISystemControlService
             // WM_SYSCOMMAND (0x0112), SC_SCREENSAVE (0xF140) to HWND_BROADCAST (0xFFFF)
             PostMessage(new IntPtr(0xFFFF), 0x0112, new IntPtr(0xF140), IntPtr.Zero);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }
 
     private void SendWinCtrlKey(byte vk)
@@ -602,7 +717,7 @@ public class WindowsSystemControlService : ISystemControlService
             SendKeyEvent(vk, true);
             Thread.Sleep(20);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
         finally
         {
             SendKeyEvent(VK_CONTROL, true);
@@ -627,7 +742,7 @@ public class WindowsSystemControlService : ISystemControlService
             SendKeyEvent(vk, true);
             Thread.Sleep(20);
         }
-        catch { }
+        catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
         finally
         {
             SendKeyEvent(VK_LWIN, true);

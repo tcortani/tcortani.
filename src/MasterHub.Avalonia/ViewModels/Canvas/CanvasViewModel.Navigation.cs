@@ -1,3 +1,4 @@
+using System.Text.Json;
 using System;
 using System.Collections.ObjectModel;
 using System.Diagnostics;
@@ -186,10 +187,12 @@ public partial class CanvasViewModel
         if (prof == null) return;
         EnsurePagesInitialized(prof);
 
+        string before = JsonSerializer.Serialize(prof);
         int newIdx = prof.Pages.Count;
         var newPage = KeyPageModel.Create(newIdx, $"Strona {newIdx + 1}");
         prof.Pages.Add(newPage);
         _profileService.SaveProfile(prof);
+        RecordProfileChange(prof.Id, before, JsonSerializer.Serialize(prof));
 
         CurrentPageIndex = newIdx;
         LoadCurrentViewKeys(prof);
@@ -201,10 +204,12 @@ public partial class CanvasViewModel
     {
         if (IsInsideFolder) return;
         if (!await _confirmDialog.ConfirmAsync(MasterHub.Avalonia.Services.ConfirmRequests.DeletePage())) return;
+        SaveCurrentStateToActiveProfile();
         var prof = _profileService.GetActiveProfile();
         if (prof == null || prof.Pages == null || prof.Pages.Count <= 1) return;
 
         DeselectAll();
+        string before = JsonSerializer.Serialize(prof);
         int toRemove = CurrentPageIndex;
         prof.Pages.RemoveAt(toRemove);
         for (int i = 0; i < prof.Pages.Count; i++)
@@ -218,6 +223,7 @@ public partial class CanvasViewModel
 
         CurrentPageIndex = Math.Clamp(toRemove > 0 ? toRemove - 1 : 0, 0, prof.Pages.Count - 1);
         _profileService.SaveProfile(prof);
+        RecordProfileChange(prof.Id, before, JsonSerializer.Serialize(prof));
         LoadCurrentViewKeys(prof);
         NotifyNavProperties();
     }
@@ -290,6 +296,8 @@ public partial class CanvasViewModel
         {
             folderNameOrId = "Nowy Folder";
         }
+        DeselectAll();
+        SaveCurrentStateToActiveProfile();
         var prof = _profileService.GetActiveProfile();
         if (prof == null) return;
 
@@ -300,15 +308,15 @@ public partial class CanvasViewModel
 
         if (folder == null)
         {
+            string before = JsonSerializer.Serialize(prof);
             folder = KeyFolderModel.Create(folderNameOrId, CurrentFolderId);
             prof.Folders.Add(folder);
             _profileService.SaveProfile(prof);
+            RecordProfileChange(prof.Id, before, JsonSerializer.Serialize(prof));
         }
 
         EnsureFolderKeysInitialized(folder);
 
-        DeselectAll();
-        SaveCurrentStateToActiveProfile();
         _navStack.Push((CurrentPageIndex, CurrentFolderId, CurrentFolderName));
         CurrentFolderId = folder.Id;
         CurrentFolderName = folder.Name;
@@ -327,6 +335,7 @@ public partial class CanvasViewModel
     public void DeleteFolder(string folderNameOrId)
     {
         if (string.IsNullOrWhiteSpace(folderNameOrId)) return;
+        SaveCurrentStateToActiveProfile();
         var prof = _profileService.GetActiveProfile();
         if (prof == null || prof.Folders == null) return;
 
@@ -336,6 +345,7 @@ public partial class CanvasViewModel
 
         if (folder == null) return;
 
+        string before = JsonSerializer.Serialize(prof);
         string targetId = folder.Id;
         string targetName = folder.Name;
 
@@ -378,6 +388,7 @@ public partial class CanvasViewModel
         }
 
         _profileService.SaveProfile(prof);
+        RecordProfileChange(prof.Id, before, JsonSerializer.Serialize(prof));
         DeselectAll();
 
         if (IsInsideFolder && (CurrentFolderId == targetId || CurrentFolderName.Equals(targetName, StringComparison.OrdinalIgnoreCase)))
