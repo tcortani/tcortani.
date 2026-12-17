@@ -1,6 +1,6 @@
 # Star Citizen MasterHUB layout
 
-The two Star Citizen profiles each have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. A separate Windows Controls profile is the default desktop layout outside Star Citizen. The icon library is packaged with MasterHub; no separate image files are required.
+The two Star Citizen profiles each have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. Ship Controls remains the Star Citizen Home/default profile; Windows Controls is the active desktop runtime layout whenever Star Citizen is not foreground. The icon library is packaged with MasterHub; no separate image files are required.
 
 ## Visual design and legibility
 
