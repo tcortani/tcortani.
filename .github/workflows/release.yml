@@ -2,7 +2,7 @@ name: Release
 
 # Push a tag such as v0.1.2: builds, tests, and publishes a GitHub release with
 #   - Master-Control-Setup-<version>.exe  (installer)
-#   - MasterHub-<tag>-win-x64.zip    (portable: just two exe files, nothing else)
+#   - MasterHub-<tag>-win-x64.zip    (portable: app, profiles, settings, and artwork)
 on:
   push:
     tags: ['v*']
