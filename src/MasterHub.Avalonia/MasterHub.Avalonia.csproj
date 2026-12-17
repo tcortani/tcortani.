@@ -1,22 +1,20 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
+    <AssemblyTitle>Master Control</AssemblyTitle>
+    <Product>Master Control</Product>
+    <Description>Master Control desktop control surface</Description>
     <TargetFramework>net10.0-windows</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <ServerGarbageCollection>false</ServerGarbageCollection>
-    <!-- Mały stos (~50 MB): blokujący GC trwa kilka ms, a nie utrzymujemy dodatkowego wątku GC w tle. -->
-    <ConcurrentGarbageCollection>false</ConcurrentGarbageCollection>
-    <RetainVM>false</RetainVM>
-    <!-- PGO dokłada instrumentację JIT (CPU + pamięć) - dla aplikacji głównie bezczynnej to koszt bez zysku. -->
-    <TieredPGO>false</TieredPGO>
+    <!-- Use .NET runtime defaults until application-specific benchmarks justify overrides. -->
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\MasterHub.Core\MasterHub.Core.csproj" />
     <!-- masterhub-cli.exe (T-24) is built together with the app and placed next to it, so it shares the app's DLLs. -->
-    <ProjectReference Include="..\MasterHub.Cli\MasterHub.Cli.csproj" ReferenceOutputAssembly="false" />
+    <ProjectReference Include="..\MasterHub.Cli\MasterHub.Cli.csproj" ReferenceOutputAssembly="false" Condition="'$(PublishSingleFile)' != 'true'" />
   </ItemGroup>
 
   <Target Name="CopyCliNextToTheApp" AfterTargets="Build" Condition="'$(PublishSingleFile)' != 'true'">

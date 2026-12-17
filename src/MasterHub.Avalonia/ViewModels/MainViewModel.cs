@@ -105,6 +105,7 @@ public partial class MainViewModel : ObservableObject
         _confirmOverlay = new ConfirmOverlayViewModel(confirmDialog ?? new MasterHub.Core.Dialogs.ConfirmDialogService());
 
         _profiles.ProfileActivatedCallback = ApplyProfileToCanvas;
+        _profiles.CheckForegroundWindowNow();
         Quarantine = new QuarantineBannerViewModel(profileService);
 
         // T-08: drafts, the setup tour, the template try-out

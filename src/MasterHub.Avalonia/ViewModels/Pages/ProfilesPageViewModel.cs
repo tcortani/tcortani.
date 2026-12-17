@@ -135,6 +135,9 @@ public partial class ProfilesPageViewModel : ObservableObject
         RefreshProfiles();
     }
 
+    /// <summary>Run once after the shell has wired profile activation to the hardware canvas.</summary>
+    public void CheckForegroundWindowNow() => _smart?.CheckForegroundWindowNow();
+
     public void RefreshProfiles()
     {
         Profiles.Clear();

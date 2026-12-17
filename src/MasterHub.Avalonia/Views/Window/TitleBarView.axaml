@@ -12,10 +12,10 @@
         <Border Grid.Column="0" Grid.ColumnSpan="2" Background="Transparent"
                 PointerPressed="OnTitleBarPointerPressed" />
 
-        <!-- Okruszki: MasterHub › bieżąca strona -->
+        <!-- Breadcrumb: Master Control › current page -->
         <StackPanel Grid.Column="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center"
                     IsHitTestVisible="False">
-            <TextBlock Text="MasterHub" FontSize="12.5" FontWeight="SemiBold"
+            <TextBlock Text="Master Control" FontSize="12.5" FontWeight="SemiBold"
                        Foreground="{StaticResource TextMutedBrush}" VerticalAlignment="Center" />
             <PathIcon Data="{StaticResource IconChevronRight}" Width="12" Height="12"
                       Foreground="{StaticResource TextDimBrush}" VerticalAlignment="Center" />

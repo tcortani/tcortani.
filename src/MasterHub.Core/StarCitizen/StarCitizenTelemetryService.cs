@@ -60,6 +60,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
 {
     private const string Endpoint = "http://127.0.0.1:2942/sc.game.telemetry.v1.GameTelemetryService/TelemetryStream";
     private const int MaxFrameBytes = 1_000_000;
+    private static readonly TimeSpan StreamIdleTimeout = TimeSpan.FromSeconds(10);
     private readonly HttpClient _http;
     private readonly CancellationTokenSource _stop = new();
     private readonly object _gate = new();
@@ -108,12 +109,20 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
                 while (!cancellationToken.IsCancellationRequested)
                 {
                     var header = new byte[5];
-                    if (!await ReadExactAsync(stream, header, cancellationToken).ConfigureAwait(false)) break;
+                    if (!await ReadExactAsync(stream, header, cancellationToken).ConfigureAwait(false))
+                    {
+                        Publish(StarCitizenTelemetrySnapshot.Unavailable("TELEMETRY STREAM ENDED"));
+                        break;
+                    }
                     if (header[0] != 0) throw new InvalidDataException("Compressed telemetry frames are not supported.");
                     int length = BinaryPrimitives.ReadInt32BigEndian(header.AsSpan(1, 4));
                     if (length < 0 || length > MaxFrameBytes) throw new InvalidDataException("Telemetry frame size is invalid.");
                     var payload = new byte[length];
-                    if (!await ReadExactAsync(stream, payload, cancellationToken).ConfigureAwait(false)) break;
+                    if (!await ReadExactAsync(stream, payload, cancellationToken).ConfigureAwait(false))
+                    {
+                        Publish(StarCitizenTelemetrySnapshot.Unavailable("TELEMETRY FRAME INCOMPLETE"));
+                        break;
+                    }
                     var snapshot = ParseResponse(payload);
                     Publish(snapshot with { Status = StarCitizenTelemetryStatus.Live, ReceivedAt = DateTimeOffset.UtcNow });
                 }
@@ -140,14 +149,25 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
         int offset = 0;
         while (offset < buffer.Length)
         {
-            int read = await stream.ReadAsync(buffer.AsMemory(offset, buffer.Length - offset), ct).ConfigureAwait(false);
+            using var idle = CancellationTokenSource.CreateLinkedTokenSource(ct);
+            idle.CancelAfter(StreamIdleTimeout);
+            int read;
+            try
+            {
+                read = await stream.ReadAsync(buffer.AsMemory(offset, buffer.Length - offset), idle.Token).ConfigureAwait(false);
+            }
+            catch (OperationCanceledException) when (!ct.IsCancellationRequested)
+            {
+                throw new TimeoutException($"Star Citizen telemetry stream was idle for {StreamIdleTimeout.TotalSeconds:0} seconds.");
+            }
+
             if (read == 0) return false;
             offset += read;
         }
         return true;
     }
 
-    private static StarCitizenTelemetrySnapshot ParseResponse(byte[] data)
+    internal static StarCitizenTelemetrySnapshot ParseResponse(byte[] data)
     {
         string? shipName = null, shipClass = null, masterMode = null, operatorMode = null, quantumState = null, destination = null, gameMode = null;
         float? speed = null, hydrogen = null, quantumFuel = null, altitude = null, vertical = null, heading = null, shields = null, hull = null, eta = null;
@@ -355,6 +375,10 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
                     ulong size = ReadVarint();
                     if (size > (ulong)(_data.Length - _position)) throw new InvalidDataException("Invalid protobuf length.");
                     bytes = _data.Slice(_position, (int)size).ToArray(); _position += (int)size; break;
+                case 3:
+                    SkipGroup(field); break;
+                case 4:
+                    throw new InvalidDataException("Unexpected protobuf end-group tag.");
                 case 5:
                     Ensure(4); number = BitConverter.Int32BitsToSingle(BinaryPrimitives.ReadInt32LittleEndian(_data.Slice(_position, 4))); _position += 4; break;
                 default: throw new InvalidDataException("Unsupported protobuf wire type.");
@@ -368,6 +392,8 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
             while (_position < _data.Length && shift < 64)
             {
                 byte b = _data[_position++];
+                if (shift == 63 && (b & 0xFE) != 0)
+                    throw new InvalidDataException("Protobuf varint exceeds 64 bits.");
                 result |= (ulong)(b & 0x7F) << shift;
                 if ((b & 0x80) == 0) return result;
                 shift += 7;
@@ -375,9 +401,42 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
             throw new InvalidDataException("Invalid protobuf varint.");
         }
 
+        private void SkipGroup(int groupField)
+        {
+            while (_position < _data.Length)
+            {
+                ulong tag = ReadVarint();
+                int field = (int)(tag >> 3);
+                int wire = (int)(tag & 7);
+                if (field == 0) throw new InvalidDataException("Invalid protobuf group field.");
+
+                if (wire == 4)
+                {
+                    if (field != groupField) throw new InvalidDataException("Mismatched protobuf end-group tag.");
+                    return;
+                }
+
+                switch (wire)
+                {
+                    case 0: ReadVarint(); break;
+                    case 1: Ensure(8); _position += 8; break;
+                    case 2:
+                        ulong size = ReadVarint();
+                        if (size > (ulong)(_data.Length - _position)) throw new InvalidDataException("Invalid protobuf length.");
+                        _position += (int)size;
+                        break;
+                    case 3: SkipGroup(field); break;
+                    case 5: Ensure(4); _position += 4; break;
+                    default: throw new InvalidDataException("Unsupported protobuf wire type.");
+                }
+            }
+            throw new InvalidDataException("Unterminated protobuf group.");
+        }
+
         private void Ensure(int count)
         {
-            if (_position + count > _data.Length) throw new InvalidDataException("Truncated protobuf field.");
+            if (count < 0 || _position > _data.Length - count)
+                throw new InvalidDataException("Truncated protobuf field.");
         }
     }
 

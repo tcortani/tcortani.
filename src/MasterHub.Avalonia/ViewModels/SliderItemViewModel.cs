@@ -107,6 +107,9 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
                 OnPropertyChanged(nameof(ColorBrush));
                 OnPropertyChanged(nameof(MeterBrush));
                 OnPropertyChanged(nameof(Color));
+                OnPropertyChanged(nameof(Red));
+                OnPropertyChanged(nameof(Green));
+                OnPropertyChanged(nameof(Blue));
                 OnPropertyChanged(nameof(GlowColor));
                 OnPropertyChanged(nameof(GlowBlurRadius));
                 OnPropertyChanged(nameof(GlowOpacity));
@@ -155,6 +158,75 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
     }
 
     public string BrightnessDisplay => $"{Brightness}%";
+
+    // Explicit RGB channels make the fader LED controls discoverable without opening the color-picker popup.
+    public int Red
+    {
+        get => ReadColorChannel(0);
+        set => WriteColorChannel(0, value);
+    }
+
+    public int Green
+    {
+        get => ReadColorChannel(1);
+        set => WriteColorChannel(1, value);
+    }
+
+    public int Blue
+    {
+        get => ReadColorChannel(2);
+        set => WriteColorChannel(2, value);
+    }
+
+    private int ReadColorChannel(int channel)
+    {
+        if (!Color.TryParse(_colorHex, out var color)) return 0;
+        return channel switch { 0 => color.R, 1 => color.G, _ => color.B };
+    }
+
+    private void WriteColorChannel(int channel, int value)
+    {
+        if (!Color.TryParse(_colorHex, out var color)) color = Colors.Black;
+        byte r = channel == 0 ? (byte)Math.Clamp(value, 0, 255) : color.R;
+        byte g = channel == 1 ? (byte)Math.Clamp(value, 0, 255) : color.G;
+        byte b = channel == 2 ? (byte)Math.Clamp(value, 0, 255) : color.B;
+        ColorHex = $"#{r:X2}{g:X2}{b:X2}";
+    }
+
+    // Star Citizen faders store their configured pair in the legacy SC|label|increase|decrease payload.
+    // Keep the file format backward compatible while exposing real editable fields in the inspector.
+    public bool IsStarCitizenFader => _targetType == AudioTargetType.Process &&
+        _targetProcessName.StartsWith("SC|", StringComparison.OrdinalIgnoreCase);
+
+    public string StarCitizenControlName => GetStarCitizenParts() is { Length: 4 } parts ? parts[1] : "";
+
+    public string StarCitizenIncreaseHotkey
+    {
+        get => GetStarCitizenParts() is { Length: 4 } parts ? parts[2] : "";
+        set => SetStarCitizenHotkey(2, value);
+    }
+
+    public string StarCitizenDecreaseHotkey
+    {
+        get => GetStarCitizenParts() is { Length: 4 } parts ? parts[3] : "";
+        set => SetStarCitizenHotkey(3, value);
+    }
+
+    private string[] GetStarCitizenParts() => (_targetProcessName ?? "").Split('|');
+
+    private void SetStarCitizenHotkey(int partIndex, string? value)
+    {
+        var parts = GetStarCitizenParts();
+        if (parts.Length != 4 || !parts[0].Equals("SC", StringComparison.OrdinalIgnoreCase)) return;
+        string next = (value ?? "").Trim();
+        if (parts[partIndex] == next) return;
+        parts[partIndex] = next;
+        _targetProcessName = string.Join("|", parts);
+        OnPropertyChanged(nameof(TargetProcessName));
+        OnPropertyChanged(nameof(StarCitizenIncreaseHotkey));
+        OnPropertyChanged(nameof(StarCitizenDecreaseHotkey));
+        TargetChangedCallback?.Invoke(this, SelectedTarget);
+    }
 
     public IBrush ColorBrush
     {
@@ -236,6 +308,10 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
         OnPropertyChanged(nameof(TargetType));
         OnPropertyChanged(nameof(TargetProcessName));
         OnPropertyChanged(nameof(HasTarget));
+        OnPropertyChanged(nameof(IsStarCitizenFader));
+        OnPropertyChanged(nameof(StarCitizenControlName));
+        OnPropertyChanged(nameof(StarCitizenIncreaseHotkey));
+        OnPropertyChanged(nameof(StarCitizenDecreaseHotkey));
         TargetChangedCallback?.Invoke(this, displayTarget);
     }
 

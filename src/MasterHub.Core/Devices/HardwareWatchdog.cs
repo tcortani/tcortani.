@@ -107,12 +107,9 @@ public static class HardwareWatchdog
                 // Assembly.Location is empty for assemblies bundled into a single-file app.
                 // AppContext.BaseDirectory remains valid for both single-file and framework-dependent runs.
                 string assemblyDirectory = AppContext.BaseDirectory;
-                string dllPath = typeof(HardwareWatchdog).Assembly.Location;
-                if (string.IsNullOrWhiteSpace(dllPath))
-                    dllPath = Path.Combine(assemblyDirectory, "MasterHub.Core.dll");
-
                 string avaloniaDll = Path.Combine(assemblyDirectory, "MasterHub.Avalonia.dll");
-                string watchdogAssembly = File.Exists(avaloniaDll) ? avaloniaDll : dllPath;
+                string coreDll = Path.Combine(assemblyDirectory, "MasterHub.Core.dll");
+                string watchdogAssembly = File.Exists(avaloniaDll) ? avaloniaDll : coreDll;
                 psi.Arguments = $"\"{watchdogAssembly}\" --watchdog {currentPid}";
             }
             else

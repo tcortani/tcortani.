@@ -643,7 +643,7 @@ public sealed class MasterHubDeviceHandle : IDisposable
             {
                 CancelIoEx(_handle, IntPtr.Zero);
             }
-            _readThread.Join(500);
+            _readThread.Join();
         }
         catch { }
 

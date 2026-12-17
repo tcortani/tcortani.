@@ -249,12 +249,19 @@ public partial class KeyItemViewModel
         }
     }
 
-    /// <summary>Transient telemetry-driven icon override. Never serialized into the profile.</summary>
-    private string? _liveImagePath;
-    public string? LiveImagePath
+    // Transient telemetry-driven image override. Never persisted into a profile.
+    private string? _telemetryImagePath;
+    public string? TelemetryImagePath
     {
-        get => _liveImagePath;
-        set => SetField(ref _liveImagePath, value);
+        get => _telemetryImagePath;
+        set
+        {
+            if (SetField(ref _telemetryImagePath, value))
+            {
+                OnPropertyChanged(nameof(CurrentDisplayBitmap));
+                OnPropertyChanged(nameof(HasAnyImage));
+            }
+        }
     }
 
     public string ImagePath

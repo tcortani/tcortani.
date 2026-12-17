@@ -26,7 +26,9 @@ public partial class ProfilesPageViewModel
         if (_smart == null) return;
 
         _smart.IsEnabled = AutoSwitchEnabled;
-        _smart.FallbackProfileId = _profileService.GetActiveProfile().Id; // the profile loaded at start is the last manual pick
+        // Master Control's Windows Controls profile is the fixed fallback when installed; older/user-created
+        // profile sets retain the established last-manual-pick behavior.
+        _smart.FallbackProfileId = GetFallbackProfileId(_profileService.GetActiveProfile().Id);
         _smart.AutoSwitchProfileRequested += OnAutoSwitchRequested;
         _smart.IsEnabledChanged += enabled => Dispatcher.UIThread.Post(() =>
         {
@@ -64,9 +66,16 @@ public partial class ProfilesPageViewModel
         _smart.UpdateRules(rules);
     }
 
+    private string GetFallbackProfileId(string lastManualProfileId)
+    {
+        var windowsControls = _profileService.GetAllProfiles()
+            .FirstOrDefault(p => string.Equals(p.Id, "windows-controls", StringComparison.OrdinalIgnoreCase));
+        return windowsControls?.Id ?? lastManualProfileId;
+    }
+
     private void RememberManualPick(string profileId)
     {
-        if (_smart != null) _smart.FallbackProfileId = profileId;
+        if (_smart != null) _smart.FallbackProfileId = GetFallbackProfileId(profileId);
     }
 
     private void OnAutoSwitchRequested(string profileId)

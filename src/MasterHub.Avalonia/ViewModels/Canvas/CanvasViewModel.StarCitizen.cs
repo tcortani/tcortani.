@@ -1,8 +1,8 @@
 using System;
 using System.Diagnostics;
 using System.ComponentModel;
+using System.Threading;
 using Avalonia.Threading;
-using MasterHub.Core.Models;
 using MasterHub.Core.Rendering;
 using MasterHub.Core.StarCitizen;
 
@@ -14,6 +14,8 @@ public partial class CanvasViewModel
     private readonly string[] _commandBridgeModes = { "FLIGHT", "COMBAT", "NAVIGATION", "GROUND", "ENGINEERING", "TACTICAL" };
     private int _commandBridgeModeIndex;
     private DateTimeOffset _lastCommandBridgeRender = DateTimeOffset.MinValue;
+    private StarCitizenTelemetrySnapshot? _pendingTelemetrySnapshot;
+    private int _telemetryDispatchPending;
 
     private void OnCommandBridgeDialPropertyChanged(object? sender, PropertyChangedEventArgs e)
     {
@@ -23,25 +25,95 @@ public partial class CanvasViewModel
 
     private void OnStarCitizenTelemetryUpdated(StarCitizenTelemetrySnapshot snapshot)
     {
+        Interlocked.Exchange(ref _pendingTelemetrySnapshot, snapshot);
+        ScheduleTelemetryDispatch();
+    }
+
+    private void ScheduleTelemetryDispatch()
+    {
+        if (Interlocked.Exchange(ref _telemetryDispatchPending, 1) != 0)
+            return;
+
         Dispatcher.UIThread.Post(() =>
         {
-            ApplyStarCitizenLiveKeyIcons(snapshot);
-            RenderCommandBridge(snapshot, force: false);
+            var latest = Interlocked.Exchange(ref _pendingTelemetrySnapshot, null);
+            Interlocked.Exchange(ref _telemetryDispatchPending, 0);
+
+            if (latest != null)
+            {
+                UpdateShipStateIcons(latest);
+                RenderCommandBridge(latest, force: false);
+            }
+
+            // Close the race where a new snapshot arrived while the dispatcher callback was running.
+            if (Volatile.Read(ref _pendingTelemetrySnapshot) != null)
+                ScheduleTelemetryDispatch();
         });
     }
 
-    private void ApplyStarCitizenLiveKeyIcons(StarCitizenTelemetrySnapshot snapshot)
+    // These are transient render overrides, never profile edits. Only explicit values from a live
+    // telemetry snapshot are allowed to change an icon; unknown/offline data restores profile art.
+    private void UpdateShipStateIcons(StarCitizenTelemetrySnapshot snapshot)
+    {
+        bool liveShipProfile =
+            string.Equals(_profileService.GetActiveProfile().Id, "star-citizen-cockpit", StringComparison.OrdinalIgnoreCase) &&
+            snapshot.Status == StarCitizenTelemetryStatus.Live;
+
+        // Clear stale overrides when leaving Ship Controls or losing the live telemetry stream.
+        // While live, update only changed keys so repeated telemetry frames do not flash the icons.
+        if (!liveShipProfile)
+        {
+            foreach (var key in Keys)
+            {
+                if (key.TelemetryImagePath == null) continue;
+                key.TelemetryImagePath = null;
+                RenderKeyVisual(key, sendToHardware: true);
+            }
+            return;
+        }
+
+        SetTelemetryIcon("LANDING", snapshot.GearDeployed switch
+        {
+            true => "lucide:plane-landing",
+            false => "lucide:plane-takeoff",
+            _ => null
+        });
+        SetTelemetryIcon("VTOL", snapshot.VtolDeployed switch
+        {
+            true => "lucide:plane-takeoff",
+            false => "lucide:plane",
+            _ => null
+        });
+        SetTelemetryIcon("NAV MODE", snapshot.MasterMode switch
+        {
+            "NAV" => "lucide:navigation",
+            "SCM" => "lucide:crosshair",
+            _ => null
+        });
+        SetTelemetryIcon("ENGINES", snapshot.EnginesOnline switch
+        {
+            true => "lucide:gauge",
+            false => "lucide:power",
+            _ => null
+        });
+        SetTelemetryIcon("SHIELDS", snapshot.ShieldsOnline switch
+        {
+            true => "lucide:shield-check",
+            false => "lucide:shield-off",
+            _ => null
+        });
+    }
+
+    private void SetTelemetryIcon(string keyLabel, string? imagePath)
     {
         foreach (var key in Keys)
         {
-            string? icon = key.StateMode == KeyStateMode.LiveFeedback &&
-                key.ImagePath.StartsWith("lucide:", StringComparison.OrdinalIgnoreCase)
-                    ? StarCitizenKeyIconResolver.Resolve(key.CustomSubtitle, snapshot)
-                    : null;
-
-            if (string.Equals(key.LiveImagePath, icon, StringComparison.Ordinal)) continue;
-            key.LiveImagePath = icon;
+            if (!string.Equals(key.CustomSubtitle?.Trim(), keyLabel, StringComparison.OrdinalIgnoreCase))
+                continue;
+            if (string.Equals(key.TelemetryImagePath, imagePath, StringComparison.Ordinal)) return;
+            key.TelemetryImagePath = imagePath;
             RenderKeyVisual(key, sendToHardware: true);
+            return;
         }
     }
 

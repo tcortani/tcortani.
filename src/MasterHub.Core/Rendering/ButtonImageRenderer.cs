@@ -10,7 +10,7 @@ namespace MasterHub.Core.Rendering;
 
 /// <summary>
 /// High-performance button image generator for the MasterHub 15 Key Deck LCD buttons.
-/// Utilizes SkiaSharp to render 72x72 JPEGs with zero-allocation in-memory caching.
+/// Utilizes SkiaSharp to render 72x72 JPEGs with a bounded in-memory image cache.
 /// Eliminates color bleeding outside borders, supports custom typography, font sizing, and multi-line text.
 /// </summary>
 public static partial class ButtonImageRenderer
@@ -69,26 +69,40 @@ public static partial class ButtonImageRenderer
     private static readonly SKTypeface s_arialBold = SKTypeface.FromFamilyName("Arial", SKFontStyle.Bold) ?? SKTypeface.Default;
     private static readonly SKTypeface s_emojiTypeface = SKTypeface.FromFamilyName("Segoe UI Emoji") ?? SKTypeface.Default;
     private static readonly SKTypeface s_symbolTypeface = SKTypeface.FromFamilyName("Segoe UI Symbol") ?? SKTypeface.Default;
+    private const int MaxCachedTypefaces = 128;
     private static readonly ConcurrentDictionary<string, SKTypeface> s_typefaceCache = new(StringComparer.OrdinalIgnoreCase);
+    private static readonly ConcurrentQueue<string> s_typefaceKeys = new();
 
     public static SKTypeface GetOrCreateTypeface(string? familyName, SKFontStyle? style = null)
     {
         var s = style ?? SKFontStyle.Normal;
         string family = !string.IsNullOrWhiteSpace(familyName) ? familyName : "Segoe UI";
         string key = $"{family}|{s.Weight}|{s.Width}|{s.Slant}";
-        return s_typefaceCache.GetOrAdd(key, _ =>
+        if (s_typefaceCache.TryGetValue(key, out var cached))
+            return cached;
+
+        SKTypeface created;
+        try
         {
-            try
-            {
-                return SKTypeface.FromFamilyName(family, s)
+            created = SKTypeface.FromFamilyName(family, s)
                        ?? SKTypeface.FromFamilyName("Segoe UI", s)
                        ?? SKTypeface.Default;
-            }
-            catch
-            {
-                return SKTypeface.Default;
-            }
-        });
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"[Renderer] Typeface lookup failed for '{family}': {ex.Message}");
+            created = SKTypeface.Default;
+        }
+
+        if (s_typefaceCache.TryAdd(key, created))
+        {
+            s_typefaceKeys.Enqueue(key);
+            while (s_typefaceCache.Count > MaxCachedTypefaces && s_typefaceKeys.TryDequeue(out var oldest))
+                s_typefaceCache.TryRemove(oldest, out _);
+            return created;
+        }
+
+        return s_typefaceCache.TryGetValue(key, out cached) ? cached : created;
     }
 
     static ButtonImageRenderer()
