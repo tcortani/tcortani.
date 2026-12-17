@@ -122,6 +122,30 @@ public sealed class ProfileServiceTests : IDisposable
     }
 
     [Fact]
+    public void PackagedProductProfiles_StartOnWindowsWhileShipRemainsHomeDefault()
+    {
+        var svc = Create();
+        var ship = ProfileModel.CreateEmpty("Star Citizen - Ship Controls", isDefault: false);
+        ship.Id = StarCitizenProfileCoordinator.ShipProfileId;
+        var personal = ProfileModel.CreateEmpty("Star Citizen - Personal Controls", isDefault: false);
+        personal.Id = StarCitizenProfileCoordinator.PersonalProfileId;
+        var windows = ProfileModel.CreateEmpty("Windows Controls", isDefault: false);
+        windows.Id = StarCitizenProfileCoordinator.DesktopProfileId;
+
+        svc.SaveProfile(ship);
+        svc.SaveProfile(personal);
+        svc.SaveProfile(windows);
+        svc.SetDefaultProfile(ship.Id);
+        svc.SetActiveProfile(ship.Id);
+
+        var reopened = Create();
+
+        Assert.Equal(StarCitizenProfileCoordinator.DesktopProfileId, reopened.GetActiveProfile().Id);
+        Assert.True(reopened.GetAllProfiles().Single(p => p.Id == StarCitizenProfileCoordinator.ShipProfileId).IsDefault);
+        Assert.False(reopened.GetAllProfiles().Single(p => p.Id == StarCitizenProfileCoordinator.DesktopProfileId).IsDefault);
+    }
+
+    [Fact]
     public void Settings_RoundTripWithEncryptedSecrets()
     {
         var svc = Create();
