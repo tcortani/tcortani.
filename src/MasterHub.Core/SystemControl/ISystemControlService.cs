@@ -36,6 +36,9 @@ public interface ISystemControlService
     /// <summary>Zamyka wskazaną aplikację (lub okno na pierwszym planie, jeśli parametr jest pusty)</summary>
     void CloseApplication(string processNameOrTitle = "");
 
+    /// <summary>Brings an already-running application's main window to the foreground.</summary>
+    void FocusApplication(string processName) { }
+
     /// <summary>Wkleja tekst do aktywnego okna przez schowek</summary>
     void PasteText(string text);
 
