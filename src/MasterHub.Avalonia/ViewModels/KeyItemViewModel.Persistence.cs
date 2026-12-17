@@ -17,6 +17,7 @@ using MasterHub.Core.Models;
 using MasterHub.Core.Monitoring;
 using MasterHub.Core.Profiles;
 using MasterHub.Core.Rendering;
+using MasterHub.Avalonia.Services;
 
 namespace MasterHub.Avalonia.ViewModels;
 
@@ -204,8 +205,8 @@ public partial class KeyItemViewModel
         ActiveBackgroundColorHex = model.ActiveBackgroundColorHex ?? "";
         ActiveTextColorHex = model.ActiveTextColorHex ?? "";
         ActiveSubtitleColorHex = model.ActiveSubtitleColorHex ?? "";
-        ImagePath = !string.IsNullOrWhiteSpace(model.ImagePath) ? model.ImagePath : (model.CustomIconPath ?? "");
-        ActiveImagePath = model.ActiveImagePath ?? "";
+        ImagePath = MediaPaths.ToStore(!string.IsNullOrWhiteSpace(model.ImagePath) ? model.ImagePath : (model.CustomIconPath ?? ""));
+        ActiveImagePath = MediaPaths.ToStore(model.ActiveImagePath ?? "");
         ImageFitMode = !string.IsNullOrWhiteSpace(model.ImageFitMode) ? model.ImageFitMode : "Cover";
         ImageScale = model.ImageScale > 0 ? model.ImageScale : 100;
         ImageOffsetX = model.ImageOffsetX;
