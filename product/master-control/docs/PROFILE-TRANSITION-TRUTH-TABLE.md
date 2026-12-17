@@ -1,6 +1,6 @@
 # Master Control 2.0 — Profile Transition Truth Table
 
-Status: Vehicle-profile expansion staged on `v2/star-citizen-profile-expansion`; automated validation pending; physical Creator Kit acceptance pending.
+Status: Product behavior specification for `master-control-2.0/clean-foundation`; automated verification is being run on the isolated branch; physical Creator Kit acceptance remains pending.
 
 ## Product profile identities
 
@@ -58,11 +58,11 @@ Only Ship Controls may display live telemetry icon substitutions for LANDING (Ge
 
 ## Fader policy
 
-- Ship Controls retains its five configured detent-based Star Citizen system faders.
+- All five Ship Controls faders remain unassigned until current-patch bindings, target behavior, and safe response are verified.
 - Windows Controls assigns master output, microphone input, foreground-app volume, other-app audio, and Spotify process volume.
-- Personal Controls Fader 3 remains blank as requested. The other proposed on-foot faders remain unassigned until the game exposes reliable bindings/analog behavior.
-- Vehicle profiles leave faders unassigned until a vehicle-specific analog function is proven.
-- No fader is represented as a true analog axis.
+- All five Personal Controls faders remain unassigned until current-patch bindings, target behavior, and safe response are verified.
+- All vehicle-profile faders remain unassigned until a vehicle-specific supported function and safe response are proven.
+- No fader is represented as a true analog axis. Discrete toggles remain on keys, not sliders.
 
 ## Required implementation shape
 
