@@ -44,7 +44,7 @@ A recognized, fresh telemetry vehicle class can automatically select its matchin
 
 ## 4. Verify key bindings before gameplay
 
-The vehicle profiles use the documented default ground-vehicle controls where available: W/S drive, A/D steering, X brake, Left Shift boost, Space horn, F4 camera, Z freelook, and Y exit seat. Some specialized vehicle actions vary by vehicle and game patch.
+The vehicle profiles use the documented default ground-vehicle controls where available: W/S drive, A/D steering, X brake, Left Shift boost, Space horn, F4 camera, Z freelook, Y exit seat, F1 MobiGlas, F2 Starmap, F11 toggle cursor input, Right Alt+K port lock, and Right Alt+R systems ready. Some specialized vehicle actions vary by vehicle and game patch.
 
 Open Star Citizen's current **Options / Keybindings** screen and compare the configured keys with your actual bindings. The profiles are configurations, not a guarantee that every key matches your custom setup or the current game patch.
 

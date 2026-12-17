@@ -52,7 +52,7 @@
       "Action": "Hotkey",
       "ActionParameter": "F11",
       "CustomTitle": "",
-      "CustomSubtitle": "COMMS",
+      "CustomSubtitle": "CURSOR",
       "BackgroundColorHex": "#17343C",
       "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
@@ -62,7 +62,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:radio",
+      "ImagePath": "lucide:mouse-pointer",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#91E5DB"
     },
@@ -259,9 +259,9 @@
     {
       "Index": 13,
       "Action": "Hotkey",
-      "ActionParameter": "F4",
+      "ActionParameter": "RightAlt+K",
       "CustomTitle": "",
-      "CustomSubtitle": "CAMERA",
+      "CustomSubtitle": "PORT LOCK",
       "BackgroundColorHex": "#28233E",
       "TextColorHex": "#F3F7FA",
       "HotkeySendMode": "ForGames",
@@ -271,7 +271,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:camera",
+      "ImagePath": "lucide:lock",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#C8B7FF"
     },
@@ -440,7 +440,7 @@
           "Action": "Hotkey",
           "ActionParameter": "F11",
           "CustomTitle": "",
-          "CustomSubtitle": "COMMS",
+          "CustomSubtitle": "CURSOR",
           "BackgroundColorHex": "#17343C",
           "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
@@ -450,7 +450,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:radio",
+          "ImagePath": "lucide:mouse-pointer",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#91E5DB"
         },
@@ -647,9 +647,9 @@
         {
           "Index": 13,
           "Action": "Hotkey",
-          "ActionParameter": "F4",
+          "ActionParameter": "RightAlt+K",
           "CustomTitle": "",
-          "CustomSubtitle": "CAMERA",
+          "CustomSubtitle": "PORT LOCK",
           "BackgroundColorHex": "#28233E",
           "TextColorHex": "#F3F7FA",
           "HotkeySendMode": "ForGames",
@@ -659,7 +659,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:camera",
+          "ImagePath": "lucide:lock",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#C8B7FF"
         },
@@ -702,6 +702,9 @@
     "ranger rc",
     "pulse lx",
     "x1 velocity",
-    "g12r"
+    "g12r",
+    "dragonfly black",
+    "dragonfly star kitten",
+    "dragonfly yellowjacket"
   ]
 }

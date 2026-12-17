@@ -4,7 +4,7 @@ These eight profiles extend Ship Controls and Personal Controls. All use the exi
 
 Vehicle-aware Smart Profile selection uses fresh telemetry `ShipName` and `ShipClass` fields. The canonical `ShipClass` is matched first; `ShipName` is used only when the class field is absent, so a user-customized display name cannot override a known class. The longest matching alias wins, so a specific variant is not swallowed by a generic family. Unknown or unavailable telemetry never guesses.
 
-The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bikes, racing variants, mining/industrial vehicles, cargo/construction vehicles, anti-air and combat vehicles, medical vehicles, and powered suits. These classes are represented by the profiles below. See the [ground vehicle catalog](https://starcitizen.tools/Land_vehicles) for the current model/role list and [default keybind guide](https://starcitizen.tools/Keybinds) for baseline controls.
+The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bikes, racing variants, mining/industrial vehicles, cargo/construction vehicles, anti-air and combat vehicles, medical vehicles, and powered suits. See the [ground vehicle catalog](https://starcitizen.tools/Land_vehicles) for the current model/role list and [default keybind guide](https://starcitizen.tools/Keybinds) for baseline controls.
 
 ## Ground Rover
 
@@ -14,7 +14,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 |---:|---|---|---|
 | 1 | MOBIGLAS | `F1` | `scan-eye` |
 | 2 | STARMAP | `F2` | `map` |
-| 3 | COMMS | `F11` | `radio` |
+| 3 | CURSOR | `F11` | `mouse-pointer` |
 | 4 | CAMERA | `F4` | `camera` |
 | 5 | DRIVE FWD | `W` | `arrow-up` |
 | 6 | REVERSE | `S` | `arrow-down` |
@@ -36,7 +36,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 |---:|---|---|---|
 | 1 | MOBIGLAS | `F1` | `scan-eye` |
 | 2 | STARMAP | `F2` | `map` |
-| 3 | COMMS | `F11` | `radio` |
+| 3 | CURSOR | `F11` | `mouse-pointer` |
 | 4 | CAMERA | `F4` | `camera` |
 | 5 | DRIVE FWD | `W` | `arrow-up` |
 | 6 | REVERSE | `S` | `arrow-down` |
@@ -52,13 +52,13 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 
 ## Racing
 
-**Automatic vehicle aliases:** `cyclone rc`, `ranger rc`, `pulse lx`, `x1 velocity`, `g12r`
+**Automatic vehicle aliases:** `cyclone rc`, `ranger rc`, `pulse lx`, `x1 velocity`, `g12r`, `dragonfly black`, `dragonfly star kitten`, `dragonfly yellowjacket`
 
 | Key | Action | Default binding | Artwork |
 |---:|---|---|---|
 | 1 | MOBIGLAS | `F1` | `scan-eye` |
 | 2 | STARMAP | `F2` | `map` |
-| 3 | COMMS | `F11` | `radio` |
+| 3 | CURSOR | `F11` | `mouse-pointer` |
 | 4 | CAMERA | `F4` | `camera` |
 | 5 | DRIVE FWD | `W` | `arrow-up` |
 | 6 | REVERSE | `S` | `arrow-down` |
@@ -69,7 +69,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 11 | AUTO BRAKE | `C` | `gauge` |
 | 12 | HORN | `Space` | `volume-2` |
 | 13 | FREELOOK | `Z` | `scan-eye` |
-| 14 | CAMERA | `F4` | `camera` |
+| 14 | PORT LOCK | `RightAlt+K` | `lock` |
 | 15 | EXIT SEAT | `Y` | `log-out` |
 
 ## Industrial & Mining
@@ -80,7 +80,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 |---:|---|---|---|
 | 1 | MOBIGLAS | `F1` | `scan-eye` |
 | 2 | STARMAP | `F2` | `map` |
-| 3 | COMMS | `F11` | `radio` |
+| 3 | CURSOR | `F11` | `mouse-pointer` |
 | 4 | CAMERA | `F4` | `camera` |
 | 5 | DRIVE FWD | `W` | `arrow-up` |
 | 6 | REVERSE | `S` | `arrow-down` |
@@ -102,7 +102,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 |---:|---|---|---|
 | 1 | MOBIGLAS | `F1` | `scan-eye` |
 | 2 | STARMAP | `F2` | `map` |
-| 3 | COMMS | `F11` | `radio` |
+| 3 | CURSOR | `F11` | `mouse-pointer` |
 | 4 | CAMERA | `F4` | `camera` |
 | 5 | DRIVE FWD | `W` | `arrow-up` |
 | 6 | REVERSE | `S` | `arrow-down` |
@@ -124,7 +124,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 |---:|---|---|---|
 | 1 | MOBIGLAS | `F1` | `scan-eye` |
 | 2 | STARMAP | `F2` | `map` |
-| 3 | COMMS | `F11` | `radio` |
+| 3 | CURSOR | `F11` | `mouse-pointer` |
 | 4 | CAMERA | `F4` | `camera` |
 | 5 | DRIVE FWD | `W` | `arrow-up` |
 | 6 | REVERSE | `S` | `arrow-down` |
@@ -146,7 +146,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 |---:|---|---|---|
 | 1 | MOBIGLAS | `F1` | `scan-eye` |
 | 2 | STARMAP | `F2` | `map` |
-| 3 | COMMS | `F11` | `radio` |
+| 3 | CURSOR | `F11` | `mouse-pointer` |
 | 4 | CAMERA | `F4` | `camera` |
 | 5 | DRIVE FWD | `W` | `arrow-up` |
 | 6 | REVERSE | `S` | `arrow-down` |
@@ -170,7 +170,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 2 | INVENTORY | `I` | `backpack` |
 | 3 | MOBIGLAS | `F1` | `scan-eye` |
 | 4 | STARMAP | `F2` | `map` |
-| 5 | COMMS | `F11` | `radio` |
+| 5 | CONTACTS | `F11` | `users` |
 | 6 | CHAT | `F12` | `messages-square` |
 | 7 | SIDEARM | `1` | `wrench` |
 | 8 | PRIMARY | `2` | `hammer` |
@@ -184,8 +184,8 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 
 ## Binding notes
 
-- Common ground-vehicle controls: W/S drive, A/D steering, X brake, Left Shift boost, Space horn, F4 camera, Z freelook, and Y (hold) exit seat. Right Alt+K and Right Alt+R are included for port lock and systems ready.
-- The vehicle roster contains specific variants (for example, racing, anti-air, mining, medical, and powered-suit models). Profile aliases prefer the most specific model name.
+- Common ground-vehicle controls: W/S drive, A/D steering, X brake, Left Shift boost, Space horn, F4 camera, Z freelook, Y (hold) exit seat, F1 MobiGlas, F2 Starmap, F11 toggle cursor input, Right Alt+K port lock, and Right Alt+R systems ready. Racing profile adds C for automatic braking while stopped.
+- The vehicle roster contains specific variants. Racing variants such as Dragonfly Black, Star Kitten, Yellowjacket, Cyclone RC, Ranger RC, Pulse LX, X1 Velocity, and G12r resolve to Racing before their generic family profile.
 - Some game actions are mouse-only or differ by vehicle. Profiles do not invent keyboard bindings for those actions; verify every mapping against the current in-game Keybindings screen.
 - Vehicle-profile faders remain unassigned until a vehicle-specific analog action is validated. No profile claims that the Creator Kit faders are true analog axes.
 - The vehicle selector only runs while Star Citizen is foreground. Windows Controls remains the desktop fallback.

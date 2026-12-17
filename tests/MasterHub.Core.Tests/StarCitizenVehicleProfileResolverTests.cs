@@ -33,7 +33,9 @@ public sealed class StarCitizenVehicleProfileResolverTests
     [InlineData("Argo ATLS GEO IKTI", "power-suit")]
     [InlineData("Argo ATLS IKTI RAD", "power-suit")]
     [InlineData("Argo ATLS IKTI Akuma", "power-suit")]
-    [InlineData("Drake Dragonfly Black", "speeder-bike")]
+    [InlineData("Drake Dragonfly Black", "racing-vehicle")]
+    [InlineData("Drake Dragonfly Star Kitten", "racing-vehicle")]
+    [InlineData("Drake Dragonfly Yellowjacket", "racing-vehicle")]
     [InlineData("Origin X1 Force", "speeder-bike")]
     [InlineData("Tumbril Ranger CV", "speeder-bike")]
     [InlineData("Drake Mule", "cargo-logistics")]
@@ -46,7 +48,7 @@ public sealed class StarCitizenVehicleProfileResolverTests
         {
             Vehicle("ground-rover", "ursa", "ursa fortuna", "lynx", "cyclone", "cyclone rn", "ptv", "stv", "spartan", "utv", "auxilia", "little guy", "g12", "pelican", "mtc"),
             Vehicle("speeder-bike", "dragonfly", "nox", "nox kue", "hoverquad", "pulse", "x1", "x1 force", "ranger cv"),
-            Vehicle("racing-vehicle", "cyclone rc", "ranger rc", "pulse lx", "x1 velocity", "g12r"),
+            Vehicle("racing-vehicle", "cyclone rc", "ranger rc", "pulse lx", "x1 velocity", "g12r", "dragonfly black", "dragonfly star kitten", "dragonfly yellowjacket"),
             Vehicle("industrial-mining", "roc", "roc-ds", "atls geo", "harvester", "raptor"),
             Vehicle("cargo-logistics", "mule", "csv-sm", "csv-fm", "atls", "mfc"),
             Vehicle("ground-combat", "atlas", "ballista", "ballista dunestalker", "ballista snowblind", "centurion", "cyclone aa", "cyclone mt", "cyclone tr", "nova", "storm", "storm aa", "mdc", "g12a", "ranger tr"),
@@ -62,7 +64,7 @@ public sealed class StarCitizenVehicleProfileResolverTests
     [Fact]
     public void UnknownOrUnavailableVehicleTelemetryNeverGuesses()
     {
-        var profiles = new[] { Vehicle("ground-rover", "ursa", "cyclone") };
+        var profiles = new[] { Vehicle("ground-rover", "ursa", "cyclone"), Vehicle("racing-vehicle", "cyclone rc", "dragonfly black") };
         var coordinator = new StarCitizenProfileCoordinator();
 
         Assert.False(coordinator.TryResolveVehicleProfile(Live("Unknown Experimental Vehicle"), profiles, out _));
