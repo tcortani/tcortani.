@@ -203,6 +203,7 @@ public partial class CanvasViewModel
     {
         if (IsInsideFolder) return;
         if (!await _confirmDialog.ConfirmAsync(MasterHub.Avalonia.Services.ConfirmRequests.DeletePage())) return;
+        SaveCurrentStateToActiveProfile();
         var prof = _profileService.GetActiveProfile();
         if (prof == null || prof.Pages == null || prof.Pages.Count <= 1) return;
 
@@ -294,6 +295,8 @@ public partial class CanvasViewModel
         {
             folderNameOrId = "Nowy Folder";
         }
+        DeselectAll();
+        SaveCurrentStateToActiveProfile();
         var prof = _profileService.GetActiveProfile();
         if (prof == null) return;
 
@@ -313,8 +316,6 @@ public partial class CanvasViewModel
 
         EnsureFolderKeysInitialized(folder);
 
-        DeselectAll();
-        SaveCurrentStateToActiveProfile();
         _navStack.Push((CurrentPageIndex, CurrentFolderId, CurrentFolderName));
         CurrentFolderId = folder.Id;
         CurrentFolderName = folder.Name;
@@ -333,6 +334,7 @@ public partial class CanvasViewModel
     public void DeleteFolder(string folderNameOrId)
     {
         if (string.IsNullOrWhiteSpace(folderNameOrId)) return;
+        SaveCurrentStateToActiveProfile();
         var prof = _profileService.GetActiveProfile();
         if (prof == null || prof.Folders == null) return;
 
