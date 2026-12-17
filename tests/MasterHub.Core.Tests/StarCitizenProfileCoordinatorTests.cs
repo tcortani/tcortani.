@@ -16,6 +16,9 @@ public sealed class StarCitizenProfileCoordinatorTests
 
         coordinator.ObserveAutomaticProfileRequest(StarCitizenProfileCoordinator.DesktopProfileId);
         Assert.False(coordinator.IsStarCitizenForeground);
+        Assert.False(coordinator.TryResolveInGameToggle(
+            StarCitizenProfileCoordinator.PersonalProfileId,
+            StarCitizenProfileCoordinator.ShipProfileId, out _));
     }
 
     [Fact]
