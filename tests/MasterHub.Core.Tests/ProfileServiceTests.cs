@@ -165,6 +165,7 @@ public sealed class ProfileServiceTests : IDisposable
         svc.SaveProfile(ship);
         svc.SaveProfile(personal);
         svc.SaveProfile(windows);
+        svc.DeleteProfile("default");
         svc.SetDefaultProfile(ship.Id);
         var settings = svc.GetAppSettings();
         settings.DesktopFallbackProfileId = windows.Id;
