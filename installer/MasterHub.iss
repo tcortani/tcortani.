@@ -74,6 +74,7 @@ procedure CurStepChanged(CurStep: TSetupStep);
 begin
   if CurStep = ssInstall then
   begin
+    BackupOneProfile('windows-controls.json');
     BackupOneProfile('star-citizen-cockpit.json');
     BackupOneProfile('personal-controls.json');
   end;
