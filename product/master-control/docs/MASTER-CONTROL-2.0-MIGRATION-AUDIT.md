@@ -8,7 +8,7 @@ Purpose: establish a verified migration baseline before any new 2.0 feature impl
 
 Do not create a second copy of the entire application repository. The repository audit shows that `tcortani/MasterHub` is a thin product wrapper with an `engine` Git submodule pointing to `tcortani/tcortani.`. The latter already contains the complete .NET/Avalonia application, hardware engine, tests, installer, and CI.
 
-The lower-risk path is to use the full application repository as the canonical source and develop on an isolated 2.0 branch. This branch, `master-control-2.0/clean-foundation`, is based on the full application's `master` branch. The existing unified-product branch and wrapper repository remain untouched as reference history. A separate GitHub repository would duplicate the complete application source and create a second maintenance/CI surface without a demonstrated technical benefit.
+The lower-risk path is to use the full application repository as the canonical source and develop on an isolated 2.0 branch. This branch, `master-control-2.0/clean-foundation`, is based on the preserved `draft-2/integration-hardening` branch at commit `1c8a28730b21f0834d7526cdd0c4269f2c8b3773`, which is the closest verified full-application baseline for the staged Master Control work. The existing unified-product branch and wrapper repository remain untouched as reference history. A separate GitHub repository would duplicate the complete application source and create a second maintenance/CI surface without a demonstrated technical benefit.
 
 This is a clean development baseline, not a claim that the application has been rewritten or that hardware acceptance has passed.
 
@@ -20,7 +20,7 @@ This is a clean development baseline, not a claim that the application has been 
 | `tcortani/MasterHub:v2/architecture-foundation` | Contains the initial 2.0 architecture and current-state documents. |
 | `tcortani/tcortani.` | Full application repository: Avalonia desktop app, Core library, CLI, installer, CI, documentation, and test projects. |
 | `tcortani/tcortani.:v2/unified-product-foundation` | Inspected at commit `311f958f7a007f342206aa6212bbedc6d2d35d5f`; contains product profiles, artwork source archive, product scripts, architecture docs, and Star Citizen integration. Draft PR #3 remains open and unmerged. |
-| `tcortani/tcortani.:master-control-2.0/clean-foundation` | New isolated working branch created from the full application's `master` baseline. No existing branch was overwritten. |
+| `tcortani/tcortani.:master-control-2.0/clean-foundation` | New isolated working branch based on `draft-2/integration-hardening` (`1c8a28730b21f0834d7526cdd0c4269f2c8b3773`) with this audit committed on top. No existing branch was overwritten. |
 
 The full application tree inspected on the unified-product branch contained 724 tracked entries. It already has the product-specific configuration and implementation needed to serve as a migration reference.
 
