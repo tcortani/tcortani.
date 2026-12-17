@@ -8,7 +8,7 @@ $installDir = Join-Path $env:RUNNER_TEMP "Master-Control-Installer-Smoke"
 $backupPattern = "MasterHub-backup-before-clean-install-*"
 $profileDir = Join-Path $dataRoot "profiles"
 $hadOriginalData = Test-Path $dataRoot
-$existingArchives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter $backupPattern -ErrorAction SilentlyContinue | ForEach-Object FullName)
+$existingArchives = @(Get-ChildItem -Path $env:APPDATA -Directory -Filter $backupPattern -ErrorAction SilentlyContinue | Select-Object -ExpandProperty FullName)
 
 try {
     if ($hadOriginalData) { Move-Item -LiteralPath $dataRoot -Destination $originalData }
