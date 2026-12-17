@@ -14,7 +14,7 @@ $sliderInspectorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalo
 $sliderViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/SliderItemViewModel.cs") -Raw
 $faderSource = (Get-ChildItem (Join-Path $engineRoot "src") -Recurse -File -Filter "*.cs" | ForEach-Object { Get-Content $_.FullName -Raw }) -join "`n"
 $iconResourcePath = Join-Path $engineRoot "src/MasterHub.Core/Rendering/Icons/lucide.txt.gz"
-if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId") {
+if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch "HandleStarCitizenFader" -or $faderSource -notmatch "HotkeySendMode.ForGames" -or $faderSource -notmatch "GetWindowThreadProcessId" -or $dialInputSource -notmatch "WheelUp" -or $dialInputSource -notmatch "WheelDown" -or $dialInputSource -notmatch "ScrollVertical") {
     throw "Star Citizen fader handling must use foreground-window gating and game scan-code hotkeys."
 }
 if ($profileLoadSource -notmatch "targetSlider.SetTarget\(s.TargetType, s.TargetProcessName" -or $profileLoadSource -match "targetSlider.SelectedTarget = s.DisplayTarget") {
@@ -167,6 +167,20 @@ foreach ($item in $profiles) {
         for ($i = 0; $i -lt 5; $i++) {
             if ($p.Sliders[$i].Index -ne $i -or $p.Sliders[$i].TargetType -ne "Process" -or $p.Sliders[$i].TargetProcessName -ne $expectedFaders[$i]) {
                 throw "$($item.Name) fader $($i + 1) does not match its approved Star Citizen assignment."
+            }
+        }
+    } elseif ($item.Id -eq "personal-controls") {
+        $expectedPersonalFaders = @(
+            @{ Type = "Process"; Target = "SC|OPTIC ZOOM|WheelUp|WheelDown"; Label = "OPTIC ZOOM" },
+            @{ Type = "Process"; Target = "SC|WEAPON ZEROING|PageUp|PageDown"; Label = "ZEROING DISTANCE" },
+            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
+            @{ Type = "Process"; Target = "SC|MOVEMENT SPEED|WheelUp|WheelDown"; Label = "MOVEMENT SPEED" },
+            @{ Type = "None"; Target = ""; Label = "LOOK SENSITIVITY (UNBOUND)" }
+        )
+        for ($i = 0; $i -lt 5; $i++) {
+            if ($p.Sliders[$i].Index -ne $i -or $p.Sliders[$i].TargetType -ne $expectedPersonalFaders[$i].Type -or
+                $p.Sliders[$i].TargetProcessName -ne $expectedPersonalFaders[$i].Target -or $p.Sliders[$i].DisplayTarget -ne $expectedPersonalFaders[$i].Label) {
+                throw "$($item.Name) fader $($i + 1) does not match its approved personal-control assignment."
             }
         }
     } elseif ($item.Id -eq "windows-controls") {

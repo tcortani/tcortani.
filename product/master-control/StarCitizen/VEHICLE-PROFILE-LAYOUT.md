@@ -2,9 +2,17 @@
 
 These eight profiles extend Ship Controls and Personal Controls. All use the existing 15-key Creator Kit layout. Key artwork is provided by the bundled Lucide icon library; no separate image download is required. The main dial previews all ten Star Citizen profiles and activates the preview when pressed.
 
-Vehicle-aware Smart Profile selection uses fresh telemetry `ShipName` and `ShipClass` fields. The canonical `ShipClass` is matched first; `ShipName` is used only when the class field is absent, so a user-customized display name cannot override a known class. The longest matching alias wins, so a specific variant is not swallowed by a generic family. A present but unclassified canonical class falls back to Ship Controls so unrelated ground controls are not left active. If the class field is absent, only a known ShipName alias selects a vehicle profile; an unknown name, absent identity, or stale telemetry leaves the current profile unchanged.
+Vehicle-aware Smart Profile selection uses fresh telemetry `ShipName` and `ShipClass` fields. The canonical `ShipClass` is matched first; `ShipName` is used only when the class field is absent, so a user-customized display name cannot override a known class. The longest matching alias wins, so a specific variant is not swallowed by a generic family. An identified but unclassified craft falls back to Ship Controls so unrelated ground controls are not left active. Absent or stale telemetry never guesses and leaves the current profile unchanged.
 
-The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bikes, racing variants, mining/industrial vehicles, cargo/construction vehicles, anti-air and combat vehicles, medical vehicles, and powered suits. See the [ground vehicle catalog](https://starcitizen.tools/Land_vehicles) for the current model/role list and [default keybind guide](https://starcitizen.tools/Keybinds) for baseline controls.
+The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bikes, racing variants, mining/industrial vehicles, cargo/construction vehicles, anti-air and combat vehicles, medical vehicles, and powered suits.
+
+## Fader assignments
+
+- **Ship Controls:** 1 Engines, 2 Shields, 3 Weapons, 4 Speed Limiter, 5 Acceleration Limiter. Speed and acceleration limiter controls use the agreed custom in-game hotkeys.
+- **Personal Controls:** 1 Optic Zoom (mouse wheel), 2 Weapon Zeroing Distance (Page Up/Down), 3 Unassigned, 4 Movement Speed (mouse wheel), 5 Look Sensitivity is visibly marked unbound. Star Citizen exposes look sensitivity as a settings value, not a keyboard action that Master Control can safely drive; it must not be represented as working until a supported in-game control exists.
+- **Vehicle-specific profiles:** all five faders remain unassigned rather than inventing analog vehicle actions that have not been validated. Their key layouts and telemetry matching are ready.
+- Personal fader wheel actions emit actual mouse-wheel events only while Star Citizen is the foreground application. Page Up/Down are sent as game scan-code hotkeys.
+ See the [ground vehicle catalog](https://starcitizen.tools/Land_vehicles) for the current model/role list and [default keybind guide](https://starcitizen.tools/Keybinds) for baseline controls.
 
 ## Ground Rover
 

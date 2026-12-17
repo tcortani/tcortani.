@@ -298,17 +298,17 @@
   "Sliders": [
     {
       "Index": 0,
-      "TargetType": "None",
-      "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "TargetType": "Process",
+      "TargetProcessName": "SC|OPTIC ZOOM|WheelUp|WheelDown",
+      "DisplayTarget": "OPTIC ZOOM",
       "ColorHex": "#91E5DB",
       "Brightness": 75
     },
     {
       "Index": 1,
-      "TargetType": "None",
-      "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "TargetType": "Process",
+      "TargetProcessName": "SC|WEAPON ZEROING|PageUp|PageDown",
+      "DisplayTarget": "ZEROING DISTANCE",
       "ColorHex": "#91DDF4",
       "Brightness": 75
     },
@@ -322,9 +322,9 @@
     },
     {
       "Index": 3,
-      "TargetType": "None",
-      "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "TargetType": "Process",
+      "TargetProcessName": "SC|MOVEMENT SPEED|WheelUp|WheelDown",
+      "DisplayTarget": "MOVEMENT SPEED",
       "ColorHex": "#FFD58A",
       "Brightness": 75
     },
@@ -332,7 +332,7 @@
       "Index": 4,
       "TargetType": "None",
       "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "DisplayTarget": "LOOK SENSITIVITY (UNBOUND)",
       "ColorHex": "#A8EBC7",
       "Brightness": 75
     }

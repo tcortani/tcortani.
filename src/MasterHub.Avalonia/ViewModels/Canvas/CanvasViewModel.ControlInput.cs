@@ -79,8 +79,16 @@ public partial class CanvasViewModel
         int count = Math.Abs(nextStep - previous.Value);
         for (int i = 0; i < count; i++)
         {
-            // Scan-code mode is required by games that read keyboard input directly.
-            _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 50);
+            // Wheel-based Star Citizen controls (optic zoom and on-foot movement speed) are
+            // real mouse-wheel events, not keyboard shortcuts. Only emit them while the game
+            // is foreground, under the same gate as game scan-code hotkeys.
+            if (hotkey.Equals("WheelUp", StringComparison.OrdinalIgnoreCase))
+                _systemControl.ScrollVertical(1);
+            else if (hotkey.Equals("WheelDown", StringComparison.OrdinalIgnoreCase))
+                _systemControl.ScrollVertical(-1);
+            else
+                // Scan-code mode is required by games that read keyboard input directly.
+                _systemControl.SendHotkey(hotkey, HotkeySendMode.ForGames, 50);
         }
     }
 
