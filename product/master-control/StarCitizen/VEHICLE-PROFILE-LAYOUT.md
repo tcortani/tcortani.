@@ -10,7 +10,18 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 
 - **Ship Controls:** 1 Engines, 2 Shields, 3 Weapons, 4 Speed Limiter, 5 Acceleration Limiter. Speed and acceleration limiter controls use the agreed custom in-game hotkeys.
 - **Personal Controls:** 1 Optic Zoom (mouse wheel), 2 Weapon Zeroing Distance (Page Up/Down), 3 Unassigned, 4 Movement Speed (mouse wheel), 5 Look Sensitivity is visibly marked unbound. Star Citizen exposes look sensitivity as a settings value, not a keyboard action that Master Control can safely drive; it must not be represented as working until a supported in-game control exists.
-- **Vehicle-specific profiles:** all five faders remain unassigned rather than inventing analog vehicle actions that have not been validated. Their key layouts and telemetry matching are ready.
+- **Vehicle-specific profiles:** all five faders remain unassigned until each vehicle's actual supported controls and Master Control's input path are verified. Do not copy Ship Controls or Personal Controls assignments into vehicle profiles by default.
+- Treat the five physical fader positions as stable hardware; their logical targets are profile-specific. Assign only genuinely continuous or safely stepped variables. Do not use a fader for a binary toggle that belongs on a key.
+- **Ground Rover:** investigate throttle/drive-rate and braking/retarding variables first. Steering is a candidate only if the vehicle exposes a usable axis and the device mapping is practical.
+- **Speeder Bike:** investigate forward thrust/speed and any supported hover/vertical-thrust or maneuvering axes. Do not assume a wheeled-vehicle brake or steering model applies.
+- **Racing:** investigate throttle and brake modulation first; consider another driving variable only if it is exposed as an axis and provides a meaningful advantage.
+- **Industrial & Mining:** investigate mining-laser power/energy and other continuous mining-tool controls. Discrete mining modes and module selection remain buttons.
+- **Cargo & Logistics:** investigate continuous tractor-beam controls such as range or strength only if the relevant vehicle/tool exposes them. Cargo interaction and discrete grid operations remain buttons.
+- **Ground Combat:** investigate supported turret/aim zoom or other continuous vehicle-weapon controls. Do not map weapon selection, firing modes, or toggles to sliders.
+- **Medical Ground:** do not assume the vehicle has a continuous medical control. Leave all faders unassigned unless an actual supported variable is found.
+- **Power Suit:** investigate suit movement or tool-control variables only where the suit exposes a supported axis. Keep equipment selection and discrete actions on keys.
+- These are role-based investigation targets, not confirmed bindings. Until validated in the current game build and the user's control configuration, the profile JSON must retain TargetType None for those faders. A profile may legitimately use fewer than five faders.
+- **Fader safety applies to every assigned profile:** the bottom zone is OFF/disengaged, not zero. Entering OFF must stop sending changes without altering the current in-game value. Re-engagement must use safe pickup/soft takeover to avoid a sudden jump. Use hysteresis; if the current target cannot be read or safely tracked, remain disengaged until a safe pickup condition is established. This behavior is a required design item and is not yet implemented.
 - Personal fader wheel actions emit actual mouse-wheel events only while Star Citizen is the foreground application. Page Up/Down are sent as game scan-code hotkeys.
  See the [ground vehicle catalog](https://starcitizen.tools/Land_vehicles) for the current model/role list and [default keybind guide](https://starcitizen.tools/Keybinds) for baseline controls.
 
