@@ -38,7 +38,7 @@ Ship Controls remains `IsDefault: true`. Windows Controls remains the persisted 
 
 ## Vehicle-aware Smart Profile rules
 
-Vehicle aliases are stored in each vehicle profile's `StarCitizenVehicleMatch` list and matched against fresh telemetry `ShipName` and `ShipClass`. The longest matching alias wins so a specific variant such as a racing or combat model takes priority over its generic family. The mapping is deliberately conservative: unknown or unavailable telemetry never selects a guessed profile.
+Vehicle aliases are stored in each vehicle profile's `StarCitizenVehicleMatch` list. Fresh telemetry `ShipClass` is matched first; `ShipName` is used only when the canonical class field is absent, so a user-customized display name cannot override a known class. The longest matching alias wins so a specific variant such as a racing or combat model takes priority over its generic family. Unknown or unavailable telemetry never selects a guessed profile.
 
 The general StarCitizen.exe foreground rule remains attached to Personal Controls. Vehicle profiles do not add competing process-only SmartRules because every vehicle runs under the same game process. They use the telemetry vehicle identity instead.
 

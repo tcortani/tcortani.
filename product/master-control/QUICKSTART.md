@@ -40,7 +40,7 @@ Windows Controls is the separate desktop startup/fallback profile. The encoder b
 2. Press to activate the highlighted profile.
 3. Press without a pending preview to advance the Command Bridge telemetry page.
 
-A recognized, fresh telemetry vehicle name/class can automatically select its matching vehicle profile. Unknown or unavailable identity does not guess; use the encoder manually.
+A recognized, fresh telemetry vehicle class can automatically select its matching vehicle profile. The canonical class is matched first; the display name is used only if the class field is absent. Unknown or unavailable identity does not guess; use the encoder manually.
 
 ## 4. Verify key bindings before gameplay
 

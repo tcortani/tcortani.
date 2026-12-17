@@ -66,6 +66,10 @@ public sealed class StarCitizenVehicleProfileResolverTests
         var coordinator = new StarCitizenProfileCoordinator();
 
         Assert.False(coordinator.TryResolveVehicleProfile(Live("Unknown Experimental Vehicle"), profiles, out _));
+        Assert.False(coordinator.TryResolveVehicleProfile(Live("Mule", "Cutlass Black"), profiles, out _),
+            "A custom display name must not override a non-matching canonical vehicle class.");
+        Assert.True(coordinator.TryResolveVehicleProfile(Live("My Custom Name", "Tumbril Cyclone RC"), profiles, out var racing));
+        Assert.Equal("racing-vehicle", racing);
         Assert.False(coordinator.TryResolveVehicleProfile(
             StarCitizenTelemetrySnapshot.Unavailable("LOCAL API OFFLINE"), profiles, out _));
         Assert.False(coordinator.TryResolveVehicleProfile(Live(null), profiles, out _));

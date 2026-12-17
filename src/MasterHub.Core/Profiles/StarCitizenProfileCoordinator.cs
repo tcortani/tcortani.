@@ -80,7 +80,11 @@ public sealed class StarCitizenProfileCoordinator
         if (snapshot == null || snapshot.Status != StarCitizenTelemetryStatus.Live || profiles == null)
             return false;
 
-        string identity = NormalizeVehicleIdentity($"{snapshot.ShipName} {snapshot.ShipClass}");
+        // Prefer the telemetry vehicle class over the display name: the latter may be user-customized.
+        // Fall back to ShipName only when the canonical class field is absent.
+        string identity = NormalizeVehicleIdentity(snapshot.ShipClass ?? string.Empty);
+        if (identity.Length == 0)
+            identity = NormalizeVehicleIdentity(snapshot.ShipName ?? string.Empty);
         if (identity.Length == 0) return false;
 
         var candidates = profiles

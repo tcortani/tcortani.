@@ -9,7 +9,7 @@ public sealed class StarCitizenKeyIconResolverTests
         new(StarCitizenTelemetryStatus.Live, DateTimeOffset.UtcNow, GearDeployed: gear, VtolDeployed: vtol);
 
     [Theory]
-    [InlineData(true, "lucide:plane-takeoff")]
+    [InlineData(true, "lucide:plane-landing")]
     [InlineData(false, "lucide:plane-takeoff")]
     public void Landing_UsesOnlyDetectedGearState(bool deployed, string expected)
     {
@@ -17,7 +17,7 @@ public sealed class StarCitizenKeyIconResolverTests
     }
 
     [Theory]
-    [InlineData(true, "lucide:plane-landing")]
+    [InlineData(true, "lucide:plane-takeoff")]
     [InlineData(false, "lucide:plane")]
     public void Vtol_UsesOnlyDetectedVtolState(bool deployed, string expected)
     {

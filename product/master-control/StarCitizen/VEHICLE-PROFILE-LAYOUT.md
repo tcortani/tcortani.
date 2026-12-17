@@ -2,7 +2,7 @@
 
 These eight profiles extend Ship Controls and Personal Controls. All use the existing 15-key Creator Kit layout. Key artwork is provided by the bundled Lucide icon library; no separate image download is required. The main dial previews all ten Star Citizen profiles and activates the preview when pressed.
 
-Vehicle-aware Smart Profile selection uses fresh telemetry `ShipName` and `ShipClass` fields. The longest matching alias wins, so a specific variant is not swallowed by a generic family. Unknown or unavailable telemetry never guesses.
+Vehicle-aware Smart Profile selection uses fresh telemetry `ShipName` and `ShipClass` fields. The canonical `ShipClass` is matched first; `ShipName` is used only when the class field is absent, so a user-customized display name cannot override a known class. The longest matching alias wins, so a specific variant is not swallowed by a generic family. Unknown or unavailable telemetry never guesses.
 
 The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bikes, racing variants, mining/industrial vehicles, cargo/construction vehicles, anti-air and combat vehicles, medical vehicles, and powered suits. These classes are represented by the profiles below. See the [ground vehicle catalog](https://starcitizen.tools/Land_vehicles) for the current model/role list and [default keybind guide](https://starcitizen.tools/Keybinds) for baseline controls.
 
