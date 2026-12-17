@@ -76,7 +76,8 @@ A profile repository should own persistence and migration. The coordinator shoul
 - `SmartProfileService` owns Win32 foreground detection, rule matching, matched-rule de-duplication, and a mutable `FallbackProfileId`. It emits `AutoSwitchProfileRequested` for both matching rules and fallback restoration.
 - The product layer already configures `FallbackProfileId` to `windows-controls` when that profile exists (`ProfilesPageViewModel.Smart.cs:GetFallbackProfileId`). Generic profile sets retain the last manually selected profile. This behavior already satisfies the product's Windows fallback requirement in the normal configured case and should be preserved, not reimplemented gratuitously.
 - `ProfilesPageViewModel.Smart.cs` subscribes to `AutoSwitchProfileRequested`, activates automatic selections with `SetActiveProfile(id, persist: false)`, and updates the canvas. `MainViewModel` calls `CheckForegroundWindowNow()` during startup. This is the existing event path to migrate behind a coordinator, not an absent integration.
-- The input path exposes `DialPressed` and `KnobPressed` from the hardware manager through `MasterHubDeviceService`; `CanvasViewModel.ControlInput.cs` forwards these to their configured `PressAction`. It does not demonstrate a dedicated Personal/Ship profile toggle. Confirm the exact physical encoder and reserve its press behavior before binding it to the coordinator.
+- The staged Ship Controls profile already configures the main dial press as `GoToProfile -> personal-controls`; Personal Controls configures it as `GoToProfile -> star-citizen-cockpit`. The main dial is therefore the intended in-game toggle in the product data. The hardware event path is `MasterHubDeviceService.DialPressed` -> `CanvasViewModel.ControlInput.OnDialPressed` -> configured `PressAction`.
+- The current generic `GoToProfile` handler in `CanvasViewModel.KeyActions.cs` calls `_profileService.SetActiveProfile(targetProf.Id)` with the default `persist: true`. Thus the existing dial toggle persists the selected profile and clears any transient selection. This is a concrete product-policy mismatch: encoder transitions must be transient and must not rewrite the persisted desktop startup choice. Do not change all `GoToProfile` actions globally; introduce a product-specific dial transition path/action or coordinator route, preserving ordinary configured navigation semantics.
 - `AppServices.cs` registers ProfileService and SmartProfileService as separate singletons; the product event subscription is owned by `ProfilesPageViewModel`, so transition orchestration currently sits in a UI view model rather than a single application-level coordinator.
 
 ## Implementation sequence
@@ -84,8 +85,8 @@ A profile repository should own persistence and migration. The coordinator shoul
 1. Finish call-site tracing: all `SetActiveProfile`, `SetDefaultProfile`, `FallbackProfileId`, `AutoSwitchProfileRequested`, and encoder/device press subscribers.
 2. Add characterization tests for current ProfileService persistence/transient semantics and SmartProfileService rule behavior.
 3. Add a pure coordinator transition-policy class with deterministic unit tests. No device or Win32 dependency in this class.
-4. Add one adapter that translates foreground observations into coordinator events; keep the existing generic Smart Profiles path working until integration tests prove safe replacement.
-5. Add one encoder adapter after the physical input source and target encoder are verified.
+4. Add one adapter that translates foreground observations into coordinator events; preserve the existing Smart Profiles rule engine and Windows fallback configuration.
+5. Route the already-configured main dial press through a product-specific transient transition. Keep generic `GoToProfile` persistence unchanged for ordinary profile navigation.
 6. Integrate through DI and the canvas/profile activation path; remove duplicate transition ownership only after the new tests pass.
 7. Run the Windows CI build/test workflow and package smoke tests before considering any merge or installation.
 
