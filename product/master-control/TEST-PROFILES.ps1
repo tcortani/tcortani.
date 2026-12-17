@@ -331,10 +331,17 @@ foreach ($id in $vehicleProfileIds) {
     }
     if ($p.Dial.ColorHex -ne $p.LedColorHex) { throw "Vehicle profile $id dial and profile accent colors must match." }
     if ($id -eq "industrial-mining") {
-        $expectedMining = @(@("MINING MODE", "M"), @("GIMBAL", "G"), @("MODULE 1", "LeftAlt+1"), @("MODULE 2", "LeftAlt+2"), @("EXIT SEAT", "Y"))
+        $expectedMining = @(
+            @{ Label = "MINING MODE"; Hotkey = "M"; Hold = 50 },
+            @{ Label = "GIMBAL"; Hotkey = "G"; Hold = 50 },
+            @{ Label = "MODULE 1"; Hotkey = "LeftAlt+1"; Hold = 50 },
+            @{ Label = "MODULE 2"; Hotkey = "LeftAlt+2"; Hold = 50 },
+            @{ Label = "EXIT SEAT"; Hotkey = "Y"; Hold = 500 }
+        )
         for ($i = 0; $i -lt 5; $i++) {
             $key = $p.Keys[10 + $i]
-            if ($key.CustomSubtitle -ne $expectedMining[$i][0] -or $key.ActionParameter -ne $expectedMining[$i][1] -or ([int]$key.HotkeyHoldMs -ne $(if ($i -eq 4) { 500 } else { 50 }))) {
+            $expected = $expectedMining[$i]
+            if ($key.CustomSubtitle -ne $expected.Label -or $key.ActionParameter -ne $expected.Hotkey -or [int]$key.HotkeyHoldMs -ne $expected.Hold) {
                 throw "Industrial & Mining key $($key.Index + 1) must use its validated mining control."
             }
         }
