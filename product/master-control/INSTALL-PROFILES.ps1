@@ -8,6 +8,75 @@ $dataRoot = Join-Path $env:APPDATA "MasterHub"
 $destination = Join-Path $dataRoot "profiles"
 $assetSource = Join-Path $PSScriptRoot "assets/StarCitizen"
 $artworkArchive = Join-Path $assetSource "Master-Control-Artwork-Source.zip"
+
+# The two supplied 15-key PNG sets are monochrome-tinted at install time so their
+# illuminated strokes match the profile palette while near-black backgrounds stay black.
+if (-not ("MasterControlArtworkColorizer" -as [type])) {
+    Add-Type -AssemblyName System.Drawing
+    $colorizerSource = @'
+using System;
+using System.Drawing;
+using System.Drawing.Imaging;
+using System.Runtime.InteropServices;
+using System.IO;
+
+public static class MasterControlArtworkColorizer
+{
+    public static void Recolor(string path, byte red, byte green, byte blue)
+    {
+        string temporary = path + ".colorized.png";
+        using (Bitmap source = new Bitmap(path))
+        using (Bitmap target = new Bitmap(source.Width, source.Height, PixelFormat.Format24bppRgb))
+        using (Graphics graphics = Graphics.FromImage(target))
+        {
+            graphics.DrawImage(source, new Rectangle(0, 0, source.Width, source.Height));
+            Rectangle bounds = new Rectangle(0, 0, target.Width, target.Height);
+            BitmapData data = target.LockBits(bounds, ImageLockMode.ReadWrite, PixelFormat.Format24bppRgb);
+            try
+            {
+                int stride = Math.Abs(data.Stride);
+                byte[] pixels = new byte[stride * target.Height];
+                Marshal.Copy(data.Scan0, pixels, 0, pixels.Length);
+                for (int y = 0; y < target.Height; y++)
+                {
+                    int row = y * stride;
+                    for (int x = 0; x < target.Width; x++)
+                    {
+                        int offset = row + x * 3;
+                        int originalBlue = pixels[offset];
+                        int originalGreen = pixels[offset + 1];
+                        int originalRed = pixels[offset + 2];
+                        int peak = Math.Max(originalRed, Math.Max(originalGreen, originalBlue));
+                        if (peak < 25)
+                        {
+                            pixels[offset] = 9;
+                            pixels[offset + 1] = 6;
+                            pixels[offset + 2] = 5;
+                            continue;
+                        }
+
+                        double normalized = (peak - 25) / 230.0;
+                        double intensity = 0.08 + 0.92 * Math.Pow(normalized, 0.72);
+                        pixels[offset] = (byte)Math.Max(0, Math.Min(255, Math.Round(blue * intensity)));
+                        pixels[offset + 1] = (byte)Math.Max(0, Math.Min(255, Math.Round(green * intensity)));
+                        pixels[offset + 2] = (byte)Math.Max(0, Math.Min(255, Math.Round(red * intensity)));
+                    }
+                }
+                Marshal.Copy(pixels, 0, data.Scan0, pixels.Length);
+            }
+            finally
+            {
+                target.UnlockBits(data);
+            }
+            target.Save(temporary, ImageFormat.Png);
+        }
+        File.Copy(temporary, path, true);
+        File.Delete(temporary);
+    }
+}
+'@
+    Add-Type -TypeDefinition $colorizerSource
+}
 $files = @(Get-ChildItem -Path $source -Filter "*.json" -File | Sort-Object Name | Select-Object -ExpandProperty Name)
 $requiredProfiles = @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json")
 $missingRequired = @($requiredProfiles | Where-Object { $_ -notin $files })
@@ -28,6 +97,20 @@ try {
     if (-not (Test-Path $artworkRoot)) { throw "Artwork archive does not contain Master-Control-Artwork/." }
     $assetCount = @(Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse).Count
     if ($assetCount -ne 30) { throw "Expected 30 Star Citizen artwork images in archive; found $assetCount." }
+
+    $shipArtwork = Join-Path $artworkRoot "Ship_Controls"
+    $personalArtwork = Join-Path $artworkRoot "Personal_Controls"
+    $shipImages = @(Get-ChildItem -Path $shipArtwork -Filter "*.png" -File)
+    $personalImages = @(Get-ChildItem -Path $personalArtwork -Filter "*.png" -File)
+    if ($shipImages.Count -ne 15 -or $personalImages.Count -ne 15) {
+        throw "Expected 15 Ship Controls and 15 Personal Controls artwork images."
+    }
+    foreach ($image in $shipImages) {
+        [MasterControlArtworkColorizer]::Recolor($image.FullName, 0, 168, 255)
+    }
+    foreach ($image in $personalImages) {
+        [MasterControlArtworkColorizer]::Recolor($image.FullName, 255, 170, 0)
+    }
 } catch {
     if (Test-Path $extractRoot) { Remove-Item -LiteralPath $extractRoot -Recurse -Force }
     throw

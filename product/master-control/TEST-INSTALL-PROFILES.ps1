@@ -47,6 +47,37 @@ try {
     $assets = @(Get-ChildItem -Path (Join-Path $dataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse)
     if ($assets.Count -ne 30) { throw "Clean install copied $($assets.Count) artwork files; expected 30." }
 
+    Add-Type -AssemblyName System.Drawing
+    function Assert-NeonArtwork([string]$folder, [string]$pattern, [string]$profile) {
+        $images = @(Get-ChildItem -Path (Join-Path $dataRoot "assets/StarCitizen/$folder") -Filter "*.png" -File)
+        if ($images.Count -ne 15) { throw "$profile must have 15 artwork images." }
+        foreach ($image in $images) {
+            $bitmap = [System.Drawing.Bitmap]::new($image.FullName)
+            try {
+                $background = $bitmap.GetPixel(0, 0)
+                if ($background.R -ne 5 -or $background.G -ne 6 -or $background.B -ne 9) {
+                    throw "$profile artwork $($image.Name) does not preserve the near-black background."
+                }
+                $matches = 0
+                for ($y = 0; $y -lt $bitmap.Height; $y += 4) {
+                    for ($x = 0; $x -lt $bitmap.Width; $x += 4) {
+                        $pixel = $bitmap.GetPixel($x, $y)
+                        if ($profile -eq "Ship Controls") {
+                            if ($pixel.B -gt 100 -and $pixel.G -gt 45 -and $pixel.R -lt 10) { $matches++ }
+                        } else {
+                            if ($pixel.R -gt 100 -and $pixel.G -gt 55 -and $pixel.B -lt 10) { $matches++ }
+                        }
+                    }
+                }
+                if ($matches -lt 10) { throw "$profile artwork $($image.Name) is missing its neon profile color." }
+            } finally {
+                $bitmap.Dispose()
+            }
+        }
+    }
+    Assert-NeonArtwork "Ship_Controls" "blue" "Ship Controls"
+    Assert-NeonArtwork "Personal_Controls" "amber" "Personal Controls"
+
     Write-Host "PASS: updates preserve settings and existing profile customizations."
     Write-Host "PASS: clean install archives previous data and creates the Windows Controls baseline."
 }
