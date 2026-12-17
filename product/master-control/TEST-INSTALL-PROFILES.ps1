@@ -62,7 +62,6 @@ try {
         if ($actualHash -ne $parts[0].ToLowerInvariant()) { throw "Installed artwork checksum mismatch: $relativePath." }
     }
 
-    Add-Type -AssemblyName System.Drawing
     function Assert-NeonArtwork([string]$folder, [string]$profile) {
         $images = @(Get-ChildItem -Path (Join-Path $assetRoot $folder) -Filter "*.png" -File)
         if ($images.Count -ne 15) { throw "$profile must have 15 artwork images." }

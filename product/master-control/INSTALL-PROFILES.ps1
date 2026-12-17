@@ -12,7 +12,11 @@ $artworkArchive = Join-Path $assetSource "Master-Control-Artwork-Source.zip"
 # Tint the two supplied PNG sets at install time. Preserve their artwork geometry and glow,
 # but make all illuminated strokes use the active profile's single neon identity.
 if (-not ("MasterControlArtworkColorizer" -as [type])) {
-    Add-Type -AssemblyName System.Drawing
+    try {
+        Add-Type -AssemblyName System.Drawing.Common
+    } catch {
+        Add-Type -AssemblyName System.Drawing
+    }
     $colorizerSource = @'
 using System;
 using System.Drawing;
@@ -75,7 +79,8 @@ public static class MasterControlArtworkColorizer
     }
 }
 '@
-    Add-Type -TypeDefinition $colorizerSource
+    $drawingAssembly = [System.Drawing.Bitmap].Assembly.Location
+    Add-Type -TypeDefinition $colorizerSource -ReferencedAssemblies @($drawingAssembly)
 }
 
 $files = @(Get-ChildItem -Path $source -Filter "*.json" -File | Sort-Object Name | Select-Object -ExpandProperty Name)
