@@ -66,7 +66,7 @@ jobs:
           $version = $tag.TrimStart('v')
           $setup = "installer-out\Master-Control-Setup-$version.exe"
           $zip = "MasterHub-$tag-win-x64.zip"
-          Compress-Archive -Path publish\MasterHub.Avalonia.exe, publish\masterhub-cli.exe -DestinationPath $zip -CompressionLevel Optimal
+          Compress-Archive -Path publish\* -DestinationPath $zip -CompressionLevel Optimal
           $setupHash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
           $zipHash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
           "$setupHash  Master-Control-Setup-$version.exe`n$zipHash  $zip" | Out-File -Encoding ascii SHA256SUMS.txt
