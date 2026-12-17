@@ -1,7 +1,7 @@
 {
   "SchemaVersion": 1,
   "Id": "medical-ground",
-  "Name": "Star Citizen - Medical Ground Vehicle",
+  "Name": "Star Citizen - Medical Ground",
   "IsDefault": false,
   "AutoMade": false,
   "LedColorHex": "#00FF9D",
