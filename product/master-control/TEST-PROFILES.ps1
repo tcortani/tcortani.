@@ -334,7 +334,7 @@ foreach ($id in $vehicleProfileIds) {
         $expectedMining = @(@("MINING MODE", "M"), @("GIMBAL", "G"), @("MODULE 1", "LeftAlt+1"), @("MODULE 2", "LeftAlt+2"), @("EXIT SEAT", "Y"))
         for ($i = 0; $i -lt 5; $i++) {
             $key = $p.Keys[10 + $i]
-            if ($key.CustomSubtitle -ne $expectedMining[$i][0] -or $key.ActionParameter -ne $expectedMining[$i][1]) {
+            if ($key.CustomSubtitle -ne $expectedMining[$i][0] -or $key.ActionParameter -ne $expectedMining[$i][1] -or ([int]$key.HotkeyHoldMs -ne $(if ($i -eq 4) { 500 } else { 50 }))) {
                 throw "Industrial & Mining key $($key.Index + 1) must use its validated mining control."
             }
         }

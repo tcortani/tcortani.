@@ -98,7 +98,7 @@ The current ground-vehicle roster includes wheeled ground vehicles, grav-lev bik
 | 10 | BOOST | `LeftShift` | `zap` |
 | 11 | MINING MODE | `M` | `hammer` |
 | 12 | GIMBAL | `G` | `crosshair` |
-| 13 | MODULE 1 | `LeftAlt+1` (hold 500 ms) | `zap` |
+| 13 | MODULE 1 | `LeftAlt+1` | `zap` |
 | 14 | MODULE 2 | `LeftAlt+2` | `zap` |
 | 15 | EXIT SEAT | `Y` (hold 500 ms) | `log-out` |
 
