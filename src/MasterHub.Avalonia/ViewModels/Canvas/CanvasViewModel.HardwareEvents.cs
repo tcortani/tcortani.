@@ -129,11 +129,11 @@ public partial class CanvasViewModel
 
     private void OnSliderTargetChanged(SliderItemViewModel slider, string target)
     {
-        // Profile changes reset the detent baseline so switching back to the cockpit
-        // never replays movements made while another profile was active.
-        if (slider.Index >= 0 && slider.Index < _starCitizenFaderSteps.Length)
+        // Reconfiguration must require a fresh pickup baseline before the next game input.
+        if (slider.Index >= 0 && slider.Index < _starCitizenFaderPickup.Length)
         {
-            _starCitizenFaderSteps[slider.Index] = null;
+            _starCitizenFaderPickup[slider.Index].Reset();
+            _starCitizenFaderWasForeground[slider.Index] = false;
         }
         ScheduleAutoSave();
     }
