@@ -340,9 +340,7 @@ public partial class CanvasViewModel
                 }
 
                 string candidate = i < labels.Count ? labels[i] : "";
-                slider.RoleFunctionLabel = string.IsNullOrWhiteSpace(candidate)
-                    ? ""
-                    : slider.HasTarget ? candidate : candidate + "\nBIND REQUIRED";
+                slider.RoleFunctionLabel = candidate;
             }
         }
         finally

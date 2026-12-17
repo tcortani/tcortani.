@@ -291,6 +291,7 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
             if (SetField(ref _selectedTarget, value))
             {
                 ParseTarget(value);
+                OnPropertyChanged(nameof(FunctionDisplay));
                 TargetChangedCallback?.Invoke(this, value);
             }
         }
@@ -307,7 +308,9 @@ public partial class SliderItemViewModel : ObservableObject, IDisposable
         }
     }
 
-    public string FunctionDisplay => string.IsNullOrWhiteSpace(RoleFunctionLabel) ? SelectedTarget : RoleFunctionLabel;
+    public string FunctionDisplay => string.IsNullOrWhiteSpace(RoleFunctionLabel)
+        ? SelectedTarget
+        : HasTarget ? RoleFunctionLabel : RoleFunctionLabel + "\nBIND REQUIRED";
 
     public AudioTargetType TargetType => _targetType;
     public string TargetProcessName => _targetProcessName;

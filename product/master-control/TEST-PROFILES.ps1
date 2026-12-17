@@ -43,7 +43,7 @@ if ($roleCoordinatorSource -notmatch "PreviewJob" -or $roleCoordinatorSource -no
     $profileLoadSource -notmatch "LoadStarCitizenRoleSelection" -or $profileLoadSource -notmatch "RenderCommandBridge" -or
     $bridgeSource -notmatch "RenderRoleSelectorDial" -or $bridgeSource -notmatch "ACTIVE JOB" -or
     $bridgeSource -notmatch "PENDING SELECTION" -or $bridgeSource -notmatch "MAIN DIAL" -or
-    $starCitizenViewModelSource -notmatch "ApplyRoleFaderConfiguration" -or $starCitizenViewModelSource -notmatch "BIND REQUIRED" -or
+    $starCitizenViewModelSource -notmatch "ApplyRoleFaderConfiguration" -or $sliderViewModelSource -notmatch "BIND REQUIRED" -or
     $starCitizenViewModelSource -notmatch "AudioTargetType.None" -or
     $roleCoordinatorSource -notmatch "StarCitizenRoleFaderCatalog" -or $sliderViewModelSource -notmatch "FunctionDisplay" -or
     $slidersViewSource -notmatch "FunctionDisplay") {
