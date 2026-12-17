@@ -149,8 +149,15 @@ public partial class CanvasViewModel
 
         var target = _profileService.GetAllProfiles()
             .FirstOrDefault(p => string.Equals(p.Id, profileId, StringComparison.OrdinalIgnoreCase));
-        if (target == null || string.Equals(_profileService.GetActiveProfile().Id, target.Id, StringComparison.OrdinalIgnoreCase))
+        if (target == null) return;
+        if (string.Equals(_profileService.GetActiveProfile().Id, target.Id, StringComparison.OrdinalIgnoreCase))
+        {
+            // A different ship/vehicle can share the same broad profile category. Restore
+            // that exact vehicle's saved job/station instead of carrying the previous one over.
+            LoadStarCitizenRoleSelection(target.Id);
+            RenderCommandBridge(snapshot, force: true);
             return;
+        }
 
         _profileService.SetActiveProfile(target.Id, persist: false);
         _starCitizenProfiles.RecordManualProfileSelection(target.Id);
@@ -185,7 +192,11 @@ public partial class CanvasViewModel
     private void LoadStarCitizenRoleSelection(string profileId)
     {
         CancelRoleSelectorPreview();
-        RoleSelection.SelectVehicle(profileId);
+        var snapshot = _starCitizenTelemetry?.Latest;
+        string vehicleIdentity = snapshot?.Status == StarCitizenTelemetryStatus.Live
+            ? snapshot.ShipClass ?? snapshot.ShipName ?? ""
+            : "";
+        RoleSelection.SelectVehicle(profileId, vehicleIdentity);
         UpdateCommandBridgeModeForRole();
     }
 

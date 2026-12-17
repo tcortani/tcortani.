@@ -83,6 +83,26 @@ public sealed class StarCitizenRoleSelectionCoordinatorTests
     }
 
     [Fact]
+    public void SelectionIsRememberedPerVehicleIdentityWithinTheSameProfile()
+    {
+        var saved = new Dictionary<string, StarCitizenRoleSelectionSetting>(StringComparer.OrdinalIgnoreCase);
+        var coordinator = new StarCitizenRoleSelectionCoordinator(saved);
+
+        coordinator.SelectVehicle(StarCitizenProfileCoordinator.ShipProfileId, "Aegis Vanguard");
+        coordinator.PreviewJob(3);
+        Assert.True(coordinator.ConfirmJob());
+        coordinator.PreviewStation(1);
+        Assert.True(coordinator.ConfirmStation());
+
+        coordinator.SelectVehicle(StarCitizenProfileCoordinator.ShipProfileId, "Anvil Arrow");
+        Assert.Equal("pilot", coordinator.ActiveJob?.Id);
+
+        coordinator.SelectVehicle(StarCitizenProfileCoordinator.ShipProfileId, "Aegis Vanguard");
+        Assert.Equal("turret-gunner", coordinator.ActiveJob?.Id);
+        Assert.Equal("turret-2", coordinator.ActiveStation?.Id);
+    }
+
+    [Fact]
     public void InvalidSavedJobOrStationFallsBackToVehicleDefault()
     {
         var saved = new Dictionary<string, StarCitizenRoleSelectionSetting>

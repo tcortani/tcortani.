@@ -87,6 +87,7 @@ public sealed class StarCitizenRoleSelectionCoordinator
 
     private readonly IDictionary<string, StarCitizenRoleSelectionSetting> _saved;
     private string _vehicleProfileId = "";
+    private string _selectionKey = "";
     private string _activeJobId = "";
     private string _activeStationId = "";
     private int _pendingJobIndex = -1;
@@ -111,9 +112,13 @@ public sealed class StarCitizenRoleSelectionCoordinator
     public int PendingJobIndex => _pendingJobIndex;
     public int PendingStationIndex => _pendingStationIndex;
 
-    public void SelectVehicle(string? profileId)
+    public void SelectVehicle(string? profileId, string? vehicleIdentity = null)
     {
         _vehicleProfileId = profileId ?? "";
+        string normalizedIdentity = NormalizeIdentity(vehicleIdentity ?? "");
+        _selectionKey = normalizedIdentity.Length == 0
+            ? _vehicleProfileId
+            : _vehicleProfileId + "|" + normalizedIdentity;
         _pendingJobIndex = -1;
         _pendingStationIndex = -1;
 
@@ -125,7 +130,7 @@ public sealed class StarCitizenRoleSelectionCoordinator
             return;
         }
 
-        if (_saved.TryGetValue(_vehicleProfileId, out var saved) &&
+        if (_saved.TryGetValue(_selectionKey, out var saved) &&
             !string.IsNullOrWhiteSpace(saved.JobId) &&
             !string.IsNullOrWhiteSpace(saved.StationId))
         {
@@ -199,7 +204,7 @@ public sealed class StarCitizenRoleSelectionCoordinator
         if (string.IsNullOrWhiteSpace(_vehicleProfileId) ||
             string.IsNullOrWhiteSpace(_activeJobId) ||
             string.IsNullOrWhiteSpace(_activeStationId)) return;
-        _saved[_vehicleProfileId] = new StarCitizenRoleSelectionSetting
+        _saved[_selectionKey] = new StarCitizenRoleSelectionSetting
         {
             JobId = _activeJobId,
             StationId = _activeStationId
@@ -214,6 +219,8 @@ public sealed class StarCitizenRoleSelectionCoordinator
     }
 
     private static int Wrap(int index, int count) => (index % count + count) % count;
+    private static string NormalizeIdentity(string value) =>
+        new(value.Where(char.IsLetterOrDigit).Select(char.ToLowerInvariant).ToArray());
     private static bool EqualsId(string? left, string? right) =>
         string.Equals(left, right, StringComparison.OrdinalIgnoreCase);
 }
