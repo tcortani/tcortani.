@@ -14,6 +14,10 @@ public class AppSettingsModel
     public bool SidebarCollapsed { get; set; } = false;
     /// <summary>Globalny przełącznik Smart Profiles (automatyczne przełączanie profili wg aplikacji na pierwszym planie).</summary>
     public bool AutoSwitchProfiles { get; set; } = true;
+    /// <summary>Master Control Home/default profile; distinct from desktop fallback and active runtime profile.</summary>
+    public string HomeProfileId { get; set; } = "";
+    /// <summary>Profile restored whenever Star Citizen is not foreground; distinct from Home and Active.</summary>
+    public string DesktopFallbackProfileId { get; set; } = "";
     /// <summary>Czas przytrzymania (ms) rozpoznawany jako gest Hold klawisza.</summary>
     public int HoldDurationMs { get; set; } = 500;
     /// <summary>Maksymalny odstęp (ms) między dotknięciami podwójnego kliknięcia.</summary>
