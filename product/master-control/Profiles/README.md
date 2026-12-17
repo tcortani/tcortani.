@@ -21,4 +21,4 @@ Use the Master Control **Profiles** page to create a new blank profile or start 
 
 For button art, select a key in the deck editor and use its **Image** tab. For dial art, select the Dial module and use **Upload image** in the Dial inspector. Export as `.mhdeck` to include supported pictures when backing up or sharing.
 
-See the full [customization guide](../CUSTOMIZING-PROFILES.md). Profiles in one Windows account are not private from other people using that same account. Separate Windows user accounts provide separate profile folders and account permissions.
+See [VEHICLE-PROFILE-LAYOUT.md](../StarCitizen/VEHICLE-PROFILE-LAYOUT.md) for every vehicle profile's key mapping, artwork icon, and telemetry alias. See the full [customization guide](../CUSTOMIZING-PROFILES.md). Profiles in one Windows account are not private from other people using that same account. Separate Windows user accounts provide separate profile folders and account permissions.

@@ -1,9 +1,13 @@
 name: Master Control Windows build
 
 on:
+  push:
+    branches:
+      - v2/star-citizen-profile-expansion
   pull_request:
     branches:
       - draft-2/integration-hardening
+      - v2/unified-product-foundation
   workflow_dispatch:
 
 permissions:

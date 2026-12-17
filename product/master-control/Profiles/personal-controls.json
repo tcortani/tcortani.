@@ -386,8 +386,8 @@
   "Dial": {
     "RotateAction": "None",
     "RotateModes": "",
-    "PressAction": "GoToProfile",
-    "PressActionParameter": "star-citizen-cockpit",
+    "PressAction": "None",
+    "PressActionParameter": "",
     "Brightness": 80,
     "ColorHex": "#D49A4F",
     "DisplayWidget": "CommandBridge"

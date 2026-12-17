@@ -1,67 +1,85 @@
 # Master Control 2.0 — Profile Transition Truth Table
 
-Status: Acceptance contract; core policy tests and Windows package validation pass; physical acceptance pending  
-Baseline source inspected: Draft 2 integration-hardening branch
+Status: Vehicle-profile expansion staged on `v2/star-citizen-profile-expansion`; automated validation pending; physical Creator Kit acceptance pending.
 
 ## Product profile identities
 
 | Profile | ID | Product role |
 |---|---|---|
-| Ship Controls | `star-citizen-cockpit` | Star Citizen Home/default profile; editable primary Star Citizen profile |
-| Personal Controls | `personal-controls` | Secondary Star Citizen profile; activated by Star Citizen foreground detection |
-| Windows Controls | `windows-controls` | Desktop profile; active when Star Citizen is not the foreground game |
+| Ship Controls | `star-citizen-cockpit` | Star Citizen Home/default profile; spacecraft cockpit and flight systems |
+| Personal Controls | `personal-controls` | On-foot profile; activated when Star Citizen becomes foreground |
+| Ground Rover | `ground-rover` | Wheeled/tracked ground transport |
+| Speeder Bike | `speeder-bike` | Grav-lev and lightweight bike vehicles |
+| Racing | `racing-vehicle` | Racing variants, with specific aliases taking priority over generic vehicle families |
+| Industrial & Mining | `industrial-mining` | ROC/ROC-DS, ATLS GEO, and mining/industrial vehicles |
+| Cargo & Logistics | `cargo-logistics` | Mule, CSV, ATLS cargo, and utility vehicles |
+| Ground Combat | `ground-combat` | Tanks, anti-air, and combat vehicle variants |
+| Medical Ground Vehicle | `medical-ground` | Ursa Medivac and medical ground transport |
+| Power Suit | `power-suit` | ATLS IKTI and related powered suits |
+| Windows Controls | `windows-controls` | Desktop startup/fallback profile |
 
-The profile's `IsDefault` designation and the runtime active profile are distinct concepts. Ship Controls is the product Home/default profile. Windows Controls is the desktop runtime profile when Star Citizen is not active. Do not conflate the Home/default designation with the profile that must be active on every desktop startup.
+Ship Controls remains `IsDefault: true`. Windows Controls remains the persisted desktop startup profile. The other Star Citizen profiles are secondary runtime profiles and do not replace the Home/default designation.
 
 ## Required transitions
 
-| Current condition | Event | Required active profile | Persistence |
+| Current condition | Event | Required behavior | Persistence |
 |---|---|---|---|
-| Fresh first install, Star Citizen not foreground | Application starts | Windows Controls | Persist desktop runtime selection; preserve Ship Controls as Home/default designation |
-| Existing install, Star Citizen not foreground | Application starts | Windows Controls unless a documented user-selected desktop policy explicitly overrides | Restore only a valid saved selection consistent with desktop context; do not silently force a game-only profile |
-| Any profile, Star Citizen becomes foreground | Foreground process detected | Personal Controls | Transient automatic switch; do not overwrite the user's Home/default designation |
-| Personal Controls active | Encoder press | Ship Controls | Transient in-session toggle |
-| Ship Controls active | Encoder press | Personal Controls | Transient in-session toggle |
-| Either Star Citizen profile active | Star Citizen loses foreground / exits | Windows Controls | Transient automatic switch; do not change Home/default designation |
-| Star Citizen telemetry becomes stale/unavailable | Telemetry freshness expires/disconnects | Active profile unchanged; dynamic icons revert to authored artwork | No profile persistence change |
-| Star Citizen telemetry resumes | Valid fresh telemetry arrives | Active profile unchanged; only approved live icons update | No profile persistence change |
-| Application shuts down | Shutdown completes | No active runtime session | Persist only intentional user-selected profile state, never an automatic transient game switch as the Home/default profile |
+| Fresh first install, Star Citizen not foreground | Application starts | Windows Controls | Persist desktop runtime selection; preserve Ship Controls Home/default |
+| Star Citizen becomes foreground | Foreground process detected | Personal Controls | Transient automatic selection |
+| Personal Controls or another Star Citizen profile active | Fresh telemetry identifies a known vehicle class | Select the most-specific matching vehicle profile | Transient automatic selection |
+| Vehicle identity is unknown, absent, stale, or unavailable | Telemetry update | Keep current profile; do not guess | No profile change |
+| Star Citizen foreground; no profile preview pending | Encoder rotates | Preview adjacent Star Citizen profile on dial display | No profile change |
+| Star Citizen foreground; preview pending | Encoder rotates | Move preview to adjacent profile | No profile change |
+| Star Citizen foreground; preview pending | Encoder pressed | Activate highlighted profile | Transient in-session selection |
+| Star Citizen foreground; no preview pending | Encoder pressed | Advance Command Bridge page | No profile change |
+| Any Star Citizen profile active | Star Citizen loses foreground/exits | Windows Controls | Transient automatic selection |
+| Star Citizen telemetry becomes stale/unavailable | Freshness expires/disconnects | Active profile unchanged; Ship Controls dynamic icons revert to authored artwork | No profile persistence change |
+| Application shuts down | Shutdown completes | No active runtime session | Do not persist automatic game/vehicle selection over desktop startup or Home/default |
+
+## Vehicle-aware Smart Profile rules
+
+Vehicle aliases are stored in each vehicle profile's `StarCitizenVehicleMatch` list and matched against fresh telemetry `ShipName` and `ShipClass`. The longest matching alias wins so a specific variant such as a racing or combat model takes priority over its generic family. The mapping is deliberately conservative: unknown or unavailable telemetry never selects a guessed profile.
+
+The general StarCitizen.exe foreground rule remains attached to Personal Controls. Vehicle profiles do not add competing process-only SmartRules because every vehicle runs under the same game process. They use the telemetry vehicle identity instead.
+
+## Encoder behavior
+
+- Rotation previews; it never activates.
+- Press activates the currently previewed profile.
+- A press without a pending preview advances the Command Bridge page, preserving access to its telemetry views.
+- The selector includes Ship Controls, Personal Controls, and all eight vehicle profiles. Windows Controls is intentionally excluded from the in-game selector and remains the desktop fallback.
+- Automatic telemetry selection is suppressed while a manual profile preview is pending.
 
 ## Dynamic icon constraints
 
-Only the Ship Controls profile may display live telemetry icon substitutions, and only for the five approved states: LANDING (GearDeployed), VTOL (VtolDeployed), NAV MODE (MasterMode NAV/SCM), ENGINES (EnginesOnline), and SHIELDS (ShieldsOnline). Unknown, stale, disconnected, or unsupported values restore the profile's authored icon. Personal Controls and Windows Controls never receive these telemetry substitutions.
+Only Ship Controls may display live telemetry icon substitutions for LANDING (GearDeployed), VTOL (VtolDeployed), NAV MODE (MasterMode NAV/SCM), ENGINES (EnginesOnline), and SHIELDS (ShieldsOnline). Unknown, stale, disconnected, or unsupported values restore authored icons. Personal Controls, vehicle profiles, and Windows Controls never receive these substitutions.
 
-## Current implementation and remaining gaps
+## Fader policy
 
-1. The staged product profiles mark Ship Controls `IsDefault: true`; Windows Controls and Personal Controls are false. This is the Home/default designation.
-2. `ProfileService.EnsureDirectoryAndDefaultProfile()` already forces Windows Controls into persisted `ActiveProfileId` on every launch when the product profile exists. This keeps the desktop runtime startup separate from the Ship Home/default designation.
-3. `SmartProfileService` remains the foreground watcher and generic rule/fallback engine. The product's `ProfilesPageViewModel.GetFallbackProfileId()` chooses Windows Controls whenever it exists, so Star Citizen exit returns to Windows Controls in the normal product configuration. Generic profile sets retain their established fallback behavior.
-4. `ProfilesPageViewModel` receives `AutoSwitchProfileRequested` and applies automatic selections with `SetActiveProfile(id, persist: false)`. The new `StarCitizenProfileCoordinator` is fed these observations and tracks whether Star Citizen is foreground.
-5. The staged Ship and Personal profile JSON files already configure the main dial as opposite-profile `GoToProfile` actions. The canvas now routes this transition through the coordinator. While Star Citizen is foreground and the configured target is the opposite in-game profile, activation uses `persist: false`; all other `GoToProfile` actions retain their previous persistent behavior.
-6. The coordinator, DI registration, dial route, and ProfileService restart/transient semantics have unit-test coverage; the full suite passed in Windows Actions run 50095408398. Product profile validation, profile install/update tests, Inno compile, and installer first-install/update/uninstall smoke tests also passed.
-7. Remaining edge cases: foreground watcher behavior when the foreground handle/process is zero or unknown, the Master Control editor guard, foreground/encoder ordering on real hardware, and actual device telemetry/rendering. These still require Creator Kit acceptance testing.
-8. Generic Smart Profile tests must continue to pass. Do not replace generic fallback semantics with a Master Control-only rule.
+- Ship Controls retains its five configured detent-based Star Citizen system faders.
+- Windows Controls assigns master output, microphone input, foreground-app volume, other-app audio, and Spotify process volume.
+- Personal Controls Fader 3 remains blank as requested. The other proposed on-foot faders remain unassigned until the game exposes reliable bindings/analog behavior.
+- Vehicle profiles leave faders unassigned until a vehicle-specific analog function is proven.
+- No fader is represented as a true analog axis.
 
 ## Required implementation shape
 
-- `StarCitizenProfileCoordinator` owns the product-specific Star Citizen foreground context and validates the Personal/Ship dial toggle.
-- `SmartProfileService` remains the Windows foreground watcher and generic rule/fallback engine; the Master Control product configuration supplies Windows Controls as its fallback.
-- `ProfileService` remains the persistence owner for Home/default metadata, persisted active profile, and the transient active profile. Keep Home/default, desktop startup, and runtime active state distinct.
-- Automatic game transitions use transient activation and never overwrite the saved desktop startup choice or Home/default designation.
-- The coordinator is thread-safe and rejects a dial toggle unless Star Citizen is foreground, the current profile is one of the two in-game profiles, and the configured target is the opposite in-game profile.
-- Preserve generic `GoToProfile` behavior for all actions that are not this validated in-game toggle.
-- Missing/invalid product profiles must be diagnosed and must never silently substitute an unrelated profile.
+- `StarCitizenProfileCoordinator` owns the in-game profile catalog, foreground context, and longest-alias vehicle resolver.
+- `SmartProfileService` remains the Windows foreground watcher and generic process-rule/fallback engine.
+- `ProfileService` remains the persistence owner. Automatic game/vehicle profile transitions and encoder selection are transient.
+- The canvas handles encoder preview/selection and applies only profiles present in the approved selector catalog.
+- The local telemetry service remains read-only. It does not send game control actions.
+- Generic Smart Profile behavior and ordinary `GoToProfile` actions remain intact.
 
 ## Mandatory tests
 
-- First launch with no settings and all three profiles installed.
-- Restart with a previously persisted active profile.
-- Star Citizen foreground activation to Personal Controls.
-- Encoder toggle Personal -> Ship -> Personal.
-- Star Citizen exit to Windows Controls from either in-game profile.
-- Repeated foreground notifications without duplicate transitions.
-- Manual profile selection while Star Citizen is not foreground.
-- Star Citizen foreground event racing with encoder press.
-- Missing/corrupt Ship, Personal, or Windows profile.
-- Telemetry loss/resume does not change active profile.
-- Application shutdown does not persist transient Personal/Ship activation over the Home/default designation.
+- First launch and desktop startup with Ship Controls still Home/default.
+- Star Citizen foreground activation to Personal Controls and exit to Windows Controls.
+- Stable selector order includes all ten Star Citizen profiles and excludes Windows Controls.
+- Encoder rotation previews without activation; press selects; press without preview advances Command Bridge.
+- Known vehicle aliases select the most-specific profile; unknown/stale/unavailable identities never guess.
+- Manual selection is not immediately overwritten by the same telemetry identity.
+- Telemetry loss/resume does not change profile and dynamic icons revert correctly.
+- All 11 profile files are installed by both the profile script and the compiled installer.
+- Normal updates preserve customized profiles/settings; uninstall preserves all profiles and user data.
+- Physical dial, key mappings, live vehicle detection, and LCD rendering pass acceptance on the target Creator Kit and current Star Citizen build.

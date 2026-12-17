@@ -8,7 +8,10 @@ $dataRoot = Join-Path $env:APPDATA "MasterHub"
 $destination = Join-Path $dataRoot "profiles"
 $assetSource = Join-Path $PSScriptRoot "assets/StarCitizen"
 $artworkArchive = Join-Path $assetSource "Master-Control-Artwork-Source.zip"
-$files = @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json")
+$files = @(Get-ChildItem -Path $source -Filter "*.json" -File | Sort-Object Name | Select-Object -ExpandProperty Name)
+$requiredProfiles = @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json")
+$missingRequired = @($requiredProfiles | Where-Object { $_ -notin $files })
+if ($missingRequired.Count -gt 0) { throw "Missing required profile file(s): $($missingRequired -join ', ')" }
 
 if (-not (Test-Path $source)) { throw "Profiles folder not found beside this script: $source" }
 if (-not (Test-Path $artworkArchive)) { throw "Bundled Star Citizen artwork archive not found: $artworkArchive" }

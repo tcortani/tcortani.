@@ -144,8 +144,8 @@ foreach ($item in $profiles) {
     if ($p.Dial.RotateAction -notin $rollerNames) { throw "$($item.Name) contains an unknown dial rotation action." }
     if (@($p.Sliders | Where-Object { $_.TargetType -notin $audioNames }).Count -gt 0) { throw "$($item.Name) contains an unknown fader target type." }
     if ($item.Id -ne "windows-controls") {
-        if ($p.Dial.PressAction -ne "GoToProfile" -or $p.Dial.PressActionParameter -ne $item.Other) {
-            throw "$($item.Name) dial must switch to $($item.Other)."
+        if ($p.Dial.PressAction -ne "None" -or -not [string]::IsNullOrWhiteSpace($p.Dial.PressActionParameter)) {
+            throw "$($item.Name) dial selection must be handled by the preview/press profile browser, not a fixed toggle action."
         }
         if ($p.Dial.RotateAction -ne "None") { throw "$($item.Name) must leave generic dial actions disabled; Command Bridge owns encoder rotation." }
         if ($p.Dial.DisplayWidget -ne "CommandBridge") { throw "$($item.Name) must enable the Command Bridge dial display." }
@@ -169,8 +169,23 @@ foreach ($item in $profiles) {
                 throw "$($item.Name) fader $($i + 1) does not match its approved Star Citizen assignment."
             }
         }
+    } elseif ($item.Id -eq "windows-controls") {
+        $expectedWindowsFaders = @(
+            @{ Type = "MasterPlayback"; Target = ""; Label = "MASTER OUTPUT" },
+            @{ Type = "MasterRecording"; Target = ""; Label = "MIC INPUT" },
+            @{ Type = "ForegroundApp"; Target = ""; Label = "FOREGROUND APP" },
+            @{ Type = "EverythingElse"; Target = ""; Label = "OTHER APP AUDIO" },
+            @{ Type = "Process"; Target = "Spotify"; Label = "SPOTIFY MUSIC" }
+        )
+        for ($i = 0; $i -lt 5; $i++) {
+            $expected = $expectedWindowsFaders[$i]
+            if ($p.Sliders[$i].Index -ne $i -or $p.Sliders[$i].TargetType -ne $expected.Type -or
+                $p.Sliders[$i].TargetProcessName -ne $expected.Target -or $p.Sliders[$i].DisplayTarget -ne $expected.Label) {
+                throw "Windows Controls fader $($i + 1) does not match its approved desktop assignment."
+            }
+        }
     } else {
-        if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) { throw "$($item.Name) faders must remain unassigned outside the Star Citizen cockpit profile." }
+        if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) { throw "$($item.Name) faders must remain unassigned until Star Citizen analog bindings are validated." }
     }
     if (@($p.Rollers | Where-Object { $_.Action -ne "None" }).Count -gt 0) { throw "$($item.Name) rollers must remain unused." }
     if (@($p.Knobs | Where-Object { $_.RotateAction -ne "None" -or $_.PressAction -ne "None" }).Count -gt 0) { throw "$($item.Name) knobs must remain unassigned until game input support exists." }
@@ -272,4 +287,52 @@ foreach ($item in $profiles) {
         throw "$($item.Name) profile and dial accents must match the approved blue/amber identity."
     }
     Write-Host "PASS: $($item.Name) — 15 validated keys, correct default/smart-rule behavior, hardware modules and dial validated."
+}
+
+
+$vehicleProfileIds = @(
+    "ground-rover", "speeder-bike", "racing-vehicle", "industrial-mining",
+    "cargo-logistics", "ground-combat", "medical-ground", "power-suit"
+)
+if ($coordinatorSource -notmatch "TryResolveVehicleProfile" -or $coordinatorSource -notmatch "SelectableProfileIds" -or
+    $dialInputSource -notmatch "CycleStarCitizenProfilePreview" -or $dialInputSource -notmatch "TrySelectStarCitizenProfilePreview" -or
+    $bridgeSource -notmatch "RenderProfileSelectorDial") {
+    throw "Star Citizen profiles must support vehicle-aware smart selection and the rotary preview/press selector."
+}
+foreach ($id in $vehicleProfileIds) {
+    $path = Join-Path $root ("Profiles/" + $id + ".json")
+    if (-not (Test-Path $path)) { throw "Missing vehicle profile: $id" }
+    $p = Get-Content $path -Raw | ConvertFrom-Json
+    if ($p.Id -ne $id -or $p.IsDefault) { throw "Vehicle profile $id has an invalid ID or Home/default flag." }
+    if (@($p.Keys).Count -ne 15 -or @($p.Pages).Count -ne 1 -or @($p.Pages[0].Keys).Count -ne 15) {
+        throw "Vehicle profile $id must contain one complete 15-key page."
+    }
+    $top = ConvertTo-Json -InputObject @($p.Keys) -Depth 20 -Compress
+    $page = ConvertTo-Json -InputObject @($p.Pages[0].Keys) -Depth 20 -Compress
+    if ($top -ne $page) { throw "Vehicle profile $id top-level keys and page keys differ." }
+    if (@($p.StarCitizenVehicleMatch).Count -eq 0) { throw "Vehicle profile $id has no telemetry vehicle aliases." }
+    if (@($p.SmartRules | Where-Object { $_.IsEnabled }).Count -gt 0) { throw "Vehicle profile $id must use telemetry aliases, not conflicting process-only rules." }
+    if ($p.Dial.PressAction -ne "None" -or $p.Dial.RotateAction -ne "None" -or $p.Dial.DisplayWidget -ne "CommandBridge") {
+        throw "Vehicle profile $id must use the shared preview/press encoder and Command Bridge display."
+    }
+    if ($p.Dial.ColorHex -ne $p.LedColorHex) { throw "Vehicle profile $id dial and profile accent colors must match." }
+    if (@($p.Sliders | Where-Object { $_.TargetType -ne "None" }).Count -gt 0) {
+        throw "Vehicle profile $id faders must remain unassigned until vehicle-specific analog behavior is validated."
+    }
+    if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) -or $_.HotkeySendMode -ne "ForGames" }).Count -gt 0) {
+        throw "Vehicle profile $id must contain 15 assigned game-only hotkeys."
+    }
+    foreach ($key in $p.Keys) {
+        if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "Vehicle profile $id key $($key.Index) has no Lucide artwork." }
+        if (-not $iconNames.Contains($Matches[1])) { throw "Vehicle profile $id key $($key.Index) references unknown icon $($Matches[1])." }
+        foreach ($field in @("BackgroundColorHex", "TextColorHex", "SubtitleColorHex")) {
+            if ([string]$key.$field -notmatch "^#[0-9A-Fa-f]{6}$") { throw "Vehicle profile $id key $($key.Index) has invalid $field." }
+        }
+        foreach ($field in @("TextColorHex", "SubtitleColorHex")) {
+            if ((Get-ContrastRatio ([string]$key.$field) ([string]$key.BackgroundColorHex)) -lt 5.5) {
+                throw "Vehicle profile $id key $($key.Index) has insufficient $field contrast."
+            }
+        }
+    }
+    Write-Host "PASS: $($p.Name) — 15 key mappings, icon assets, telemetry aliases, and selector configuration."
 }

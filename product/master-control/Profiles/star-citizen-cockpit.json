@@ -386,8 +386,8 @@
   "Dial": {
     "RotateAction": "None",
     "RotateModes": "",
-    "PressAction": "GoToProfile",
-    "PressActionParameter": "personal-controls",
+    "PressAction": "None",
+    "PressActionParameter": "",
     "Brightness": 80,
     "ColorHex": "#28A9D6",
     "DisplayWidget": "CommandBridge"

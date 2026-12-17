@@ -10,9 +10,7 @@ This guide takes you from download to a cautious first in-game test. Keep your n
 4. Extract the ZIP you downloaded.
 5. Run `Master-Control-Setup-2.0.0-dev.exe` and follow the installer.
 
-The package includes Master Control and Windows Controls and both Star Citizen profiles. Setup starts with clean MasterHub user data: if %APPDATA%\\MasterHub already exists, the installer moves that entire folder to a timestamped %APPDATA%\\MasterHub-backup-before-clean-install-* folder before installing. The old settings and profiles are not imported. The backup is retained in case you need to recover anything manually. A separate profile-install step is not required. The app is published self-contained for Windows x64, so a separate .NET runtime installation should not be needed.
-
-If Windows displays a security prompt, verify that the installer came from the repository's successful workflow artifact before choosing whether to run it.
+The package includes Master Control, Windows Controls, and all ten Star Citizen profiles. The installer seeds them automatically. On a clean first install, existing %APPDATA%\\MasterHub data is archived to a timestamped backup before new defaults are seeded; old settings and profiles are not imported. A separate profile or artwork download is not required. The app is self-contained for Windows x64.
 
 ## 2. Connect and confirm the hardware
 
@@ -21,16 +19,32 @@ If Windows displays a security prompt, verify that the installer came from the r
 - Confirm that the expected 15 LCD keys and rotary dial appear.
 - If the hardware is not detected, stop here; do not change firmware, reset the device, or alter calibration as a troubleshooting shortcut.
 
-## 3. Choose a profile
+## 3. Understand the profiles and encoder
 
-- **Star Citizen - Ship Controls** is the blue/cyan cockpit profile.
-- **Star Citizen - Personal Controls** is the amber/gold on-foot/general in-game profile and activates when Star Citizen is foreground.
-- Press the dial to switch between the two profiles.
-- Rotate the dial to cycle the Command Bridge pages: Flight, Combat, Navigation, Ground, Engineering, and Tactical.
+The included Star Citizen profiles are:
 
-Windows Controls is a separate desktop profile. Star Citizen foreground detection activates Personal Controls, and the dial switches between the two Star Citizen profiles. Setup does not import the prior MasterHub settings or profiles; it archives the old data folder separately.
+- **Ship Controls** — spacecraft cockpit and flight systems; Home/default profile.
+- **Personal Controls** — on-foot movement, equipment, and weapons; activates when Star Citizen becomes foreground.
+- **Ground Rover** — wheeled/tracked ground transport.
+- **Speeder Bike** — grav-lev and lightweight bikes.
+- **Racing** — dedicated racing variants.
+- **Industrial & Mining** — ROC/ROC-DS, ATLS GEO, and mining/industrial vehicles.
+- **Cargo & Logistics** — Mule, CSV, ATLS cargo, and utility carriers.
+- **Ground Combat** — tanks, anti-air, and combat variants.
+- **Medical Ground Vehicle** — Ursa Medivac.
+- **Power Suit** — ATLS IKTI and related powered suits.
 
-## 4. Verify key bindings before flying
+Windows Controls is the separate desktop startup/fallback profile. The encoder behaves as a profile browser while Star Citizen is foreground:
+
+1. Turn left/right to preview the previous/next profile on the circular display.
+2. Press to activate the highlighted profile.
+3. Press without a pending preview to advance the Command Bridge telemetry page.
+
+A recognized, fresh telemetry vehicle name/class can automatically select its matching vehicle profile. Unknown or unavailable identity does not guess; use the encoder manually.
+
+## 4. Verify key bindings before gameplay
+
+The vehicle profiles use the documented default ground-vehicle controls where available: W/S drive, A/D steering, X brake, Left Shift boost, Space horn, F4 camera, Z freelook, and Y exit seat. Some specialized vehicle actions vary by vehicle and game patch.
 
 Open Star Citizen's current **Options / Keybindings** screen and compare the configured keys with your actual bindings. The profiles are configurations, not a guarantee that every key matches your custom setup or the current game patch.
 
@@ -40,7 +54,7 @@ Personal Controls' INTERACT key is configured as a 500 ms hold. Confirm that hol
 
 ## 5. Understand and test the faders
 
-Ship Controls has five faders configured as 10-detent keyboard controls:
+**Ship Controls** has five 10-detent keyboard faders:
 
 | Fader | Increase hotkey | Decrease hotkey |
 |---|---|---|
@@ -50,33 +64,41 @@ Ship Controls has five faders configured as 10-detent keyboard controls:
 | Speed limiter | Alt+F8 | Alt+F9 |
 | Acceleration limiter | Alt+F10 | Alt+F11 |
 
-These are **not analog axes** and do not read the game's current setting back into the slider. Moving a fader across detents sends the configured increase/decrease hotkey once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application. Personal Controls leaves all five faders unassigned.
+These are not analog axes and do not read the game's current setting back into the slider. Moving a fader across detents sends the configured increase/decrease hotkey once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application.
 
-Before testing, confirm that each increase/decrease key is actually bound to the intended action in your current game settings. Test small movements first in a safe situation. If a hotkey is unbound or does something unexpected, stop using that fader until the binding is corrected.
+**Windows Controls** faders are assigned to master output, microphone input, foreground-app volume, other-app audio, and Spotify volume. The Spotify fader only affects Spotify when it has an active audio session.
 
-All three knobs and both rollers are intentionally unassigned.
+**Personal Controls** leaves Fader 3 blank as requested. The other proposed personal fader functions (optic zoom, zeroing distance, movement speed, look sensitivity) remain unassigned until their required in-game bindings and analog behavior are confirmed. Vehicle profiles also leave faders unassigned until there is a validated vehicle-specific use.
 
-## 6. Telemetry and the Command Bridge
+All three knobs and both rollers remain unassigned.
 
-The Command Bridge reads the game's local telemetry service when that service is available. Telemetry is read-only and optional: it does not control the ship, and the LCD key profiles/fader hotkeys do not depend on telemetry.
+## 6. Telemetry and dynamic icons
 
-The local Star Citizen telemetry interface is unofficial and can change between game versions. **Do not rely on old version-specific instructions, registry edits, environment-variable commands, or PTU workarounds.** First confirm that the current Star Citizen client/build exposes the local telemetry service and that any required setup is documented for that exact build by a current RSI source. Then launch the game and check the dial. If the service is unavailable, Master Control should show a no-telemetry/standby state rather than inventing readings. This does not by itself mean the key controls are broken.
+The Command Bridge reads the game's local telemetry service when available. Telemetry is read-only and optional: it does not control the ship, and the LCD key profiles/fader hotkeys do not depend on telemetry.
+
+When live data is fresh, Ship Controls can change the icons for LANDING, VTOL, NAV MODE, ENGINES, and SHIELDS. Unknown, transitional, stale, or unavailable data restores the authored artwork rather than guessing.
+
+The local Star Citizen telemetry interface is unofficial and can change between game versions. If the service is unavailable, Master Control should show a no-telemetry/standby state rather than inventing readings. That does not by itself mean the key controls are broken.
 
 ## 7. First-session sign-off
 
 Before relying on the setup, check each item:
 
 - [ ] Master Control detects the Creator Kit and all intended modules.
-- [ ] Both profiles load and dial press switches between them.
-- [ ] Dial rotation changes the Command Bridge page.
+- [ ] All ten Star Citizen profiles and Windows Controls load.
+- [ ] Dial rotation previews profiles and dial press selects the preview.
+- [ ] A press without a preview advances the Command Bridge page.
+- [ ] Vehicle-aware auto-selection activates only for recognized live vehicle identities.
 - [ ] Every key tested matches its intended in-game action.
 - [ ] The INTERACT hold behaves as expected.
-- [ ] Each fader's increase/decrease binding is verified and tested with a small movement.
-- [ ] Knobs and rollers remain unassigned.
+- [ ] Ship and Windows faders have the intended behavior; unsupported personal faders remain blank.
+- [ ] Dynamic Ship Controls icons change only with fresh telemetry.
 - [ ] Telemetry either displays live data or clearly reports that it is unavailable.
 
-## 8. Customize artwork or add profiles
+## 8. Customize artwork or profiles
 
-You can change button icons/images and the rotary dial artwork inside Master Control, then create separate profiles for other games, apps, home-computer tasks, or family members. No code edit or rebuild is required for normal profile and image changes.
+You can change button icons/images and the rotary dial artwork inside Master Control, then create additional profiles for other games, apps, home-computer tasks, or family members. No code edit or rebuild is required for normal profile and image changes.
 
 Follow the step-by-step [Customize buttons, dial artwork, and profiles](CUSTOMIZING-PROFILES.md) guide. Use a `.mhdeck` export when you want a backup that includes supported pictures; JSON exports settings only.
+
+See [VEHICLE-PROFILE-LAYOUT.md](StarCitizen/VEHICLE-PROFILE-LAYOUT.md) for the vehicle key/icon/alias maps.

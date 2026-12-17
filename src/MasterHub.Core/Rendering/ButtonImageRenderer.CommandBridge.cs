@@ -57,6 +57,44 @@ public static partial class ButtonImageRenderer
         return EncodeDial(c, surface);
     }
 
+    /// <summary>Previews a selectable Star Citizen profile on the circular rotary display.</summary>
+    public static byte[] RenderProfileSelectorDial(string profileName, string profileId, int index, int total)
+    {
+        using var surface = SKSurface.Create(new SKImageInfo(DialWidth, DialHeight, SKColorType.Rgba8888, SKAlphaType.Premul));
+        var c = surface.Canvas;
+        c.Clear(BridgeBackground);
+        var maskBuilder = new SKPathBuilder();
+        maskBuilder.AddCircle(DialWidth / 2f, DialHeight / 2f, Math.Min(DialWidth, DialHeight) / 2f - 2f);
+        using var mask = maskBuilder.Detach();
+        c.ClipPath(mask, SKClipOperation.Intersect, antialias: true);
+        using var ring = new SKPaint { IsAntialias = true, Color = BridgeAccent, Style = SKPaintStyle.Stroke, StrokeWidth = 3 };
+        using var track = new SKPaint { IsAntialias = true, Color = new SKColor(39, 66, 91), Style = SKPaintStyle.Stroke, StrokeWidth = 1 };
+        c.DrawCircle(120, 120, 108, track);
+        c.DrawArc(new SKRect(17, 17, 223, 223), -90, 360f * (index + 1) / Math.Max(1, total), false, ring);
+        DrawText(c, "MASTER CONTROL", 120, 43, 11, BridgeText, bold: true);
+        DrawText(c, "PROFILE PREVIEW", 120, 63, 9, BridgeMuted);
+        string symbol = profileId switch
+        {
+            "star-citizen-cockpit" => "SHIP",
+            "personal-controls" => "ON FOOT",
+            "ground-rover" => "ROVER",
+            "speeder-bike" => "BIKE",
+            "racing-vehicle" => "RACE",
+            "industrial-mining" => "MINING",
+            "cargo-logistics" => "CARGO",
+            "ground-combat" => "COMBAT",
+            "medical-ground" => "MEDICAL",
+            "power-suit" => "POWER SUIT",
+            _ => "PROFILE"
+        };
+        DrawText(c, symbol, 120, 116, 24, BridgeText, bold: true);
+        DrawText(c, Short(profileName.Replace("Star Citizen - ", "", StringComparison.OrdinalIgnoreCase), 23), 120, 145, 11, BridgeAccent, bold: true);
+        DrawText(c, "TURN  •  BROWSE", 120, 185, 9, BridgeMuted);
+        DrawText(c, "PRESS  •  SELECT", 120, 201, 9, BridgeGreen, bold: true);
+        DrawText(c, $"{index + 1} / {total}", 120, 218, 9, BridgeMuted);
+        return EncodeDial(c, surface);
+    }
+
     private static byte[] EncodeDial(SKCanvas canvas, SKSurface surface)
     {
         using var result = surface.Snapshot();

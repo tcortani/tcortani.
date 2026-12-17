@@ -28,7 +28,7 @@ try {
     if ([IO.File]::ReadAllText((Join-Path $dataRoot "settings.json")) -ne $sentinelSettings) {
         throw "Profile update changed existing settings."
     }
-    foreach ($name in @("star-citizen-cockpit.json", "personal-controls.json")) {
+    foreach ($name in @("star-citizen-cockpit.json", "personal-controls.json", "ground-rover.json", "speeder-bike.json", "racing-vehicle.json", "industrial-mining.json", "cargo-logistics.json", "ground-combat.json", "medical-ground.json", "power-suit.json")) {
         if (-not (Test-Path (Join-Path $profiles $name))) { throw "Profile update did not add missing profile: $name" }
     }
 

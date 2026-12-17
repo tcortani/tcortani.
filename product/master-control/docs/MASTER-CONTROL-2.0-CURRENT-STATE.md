@@ -1,7 +1,7 @@
 # Master Control 2.0 — Current-State Repository Inventory
 
-Status: Product transition and installer integration staged; Windows build, tests, installer smoke test, and artifact inspection passed  
-Inspected: 2026-12-17; validated by Windows Actions run 50095408398  
+Status: Baseline package validated; eight-profile vehicle expansion staged and awaiting fresh Windows CI; physical acceptance pending  
+Inspected: 2026-12-17; baseline validated by Windows Actions run 50095408398; vehicle expansion not yet validated  
 Scope: default branches of `tcortani/MasterHub` and `tcortani/tcortani.`
 
 ## Executive finding
@@ -65,7 +65,7 @@ These are logical boundaries for future interfaces and tests, not an instruction
 
 `ProfileService` currently owns profile/settings file paths, JSON serialization, backup service construction, migrations, profile discovery, active-profile selection, and default-profile fallback. Its constructor also performs initialization. This is a high-value seam for a focused extraction of persistence from profile activation policy.
 
-Accepted product policy: Ship Controls (`star-citizen-cockpit`) is Home/default (`IsDefault=true`); Windows Controls (`windows-controls`) is the persisted desktop startup profile; Personal Controls is the automatic Star Citizen foreground profile. `ProfileService` already forces Windows Controls into the persisted active profile on every launch when that product profile exists, while preserving the independent `IsDefault` flag. Automatic Smart Profile selections use the transient in-memory active ID. A regression test now covers Windows desktop startup with Ship Controls remaining Home/default.
+Accepted product policy: Ship Controls (`star-citizen-cockpit`) is Home/default (`IsDefault=true`); Windows Controls (`windows-controls`) is the persisted desktop startup profile; Personal Controls is the automatic Star Citizen foreground profile. Eight additional vehicle-class profiles are selected by fresh telemetry vehicle-name/class aliases. `ProfileService` keeps desktop startup separate from Home/default; all automatic game/vehicle selections remain transient.
 
 ### Device lifecycle and UI bridge
 
@@ -100,16 +100,26 @@ Preserve the standalone engine repository history, license, NOTICE, and upstream
 
 ## Implemented on `v2/unified-product-foundation`
 
-- Added the product-specific `StarCitizenProfileCoordinator` to Core. It serializes foreground-context observations and validates the configured Personal/Ship opposite-profile toggle.
+- Expanded `StarCitizenProfileCoordinator` to own the ten-profile Star Citizen selector catalog, preserve game foreground context across all in-game profiles, and resolve live vehicle identities against profile-declared aliases.
 - Wired the coordinator into the existing Smart Profile activation path and main dial `GoToProfile` handler. When Star Citizen is foreground and the configured target is the opposite in-game profile, the dial activation is transient (`persist: false)); ordinary `GoToProfile` actions remain persistent.
 - Preserved the existing SmartProfileService watcher, the Master Control Windows fallback configuration, the existing foreground startup check, and generic Smart Profile behavior.
-- Added unit tests for game entry/exit context, valid/invalid dial targets, concurrent transition requests, and ProfileService startup/Home-default separation.
+- Added unit tests for game entry/exit context, vehicle alias specificity, unknown telemetry safety, selector catalog order, dynamic ship-state icons, and ProfileService startup/Home-default separation.
 - Migrated the original `Star-Citizen-Cockpit.mhdeck` and artwork source ZIP as binary Git blobs. The archive contains exactly 30 PNG images (15 Personal Controls and 15 Ship Controls), plus its README and checksum manifest.
 - Updated the profile installer script to extract the artwork archive and copy the expected 30 images into the app-data asset structure.
 - Updated the Inno Setup installer: a first install offers a default-selected clean-data task that archives orphaned prior `%APPDATA%\\MasterHub` data before seeding product profiles/settings; in-place upgrades preserve existing user settings and customized profiles; uninstall preserves user data.
 - Added a clean default settings file that starts Windows Controls while leaving Ship Controls Home/default.
 - Updated release packaging to stage profiles, settings, and artwork into the installer and portable ZIP.
 - Added a Windows build/package workflow that builds the solution, runs tests, exercises profile install/clean-install scripts, compiles the installer, and performs an install/update/uninstall smoke test on a disposable runner.
+
+## Vehicle-profile expansion staged on `v2/star-citizen-profile-expansion`
+
+- Added eight editable vehicle profiles: Ground Rover, Speeder Bike, Racing, Industrial & Mining, Cargo & Logistics, Ground Combat, Medical Ground Vehicle, and Power Suit. Each has 15 mapped keys, Lucide artwork, a distinct accent, and profile-declared vehicle identity aliases covering current vehicle variants.
+- Extended `ProfileModel` and `StarCitizenProfileCoordinator` to resolve live `ShipName`/`ShipClass` telemetry using the longest matching alias; unknown/stale identity does not guess.
+- Replaced the two-profile encoder toggle with an in-game profile browser: rotation previews, press selects, and press without a pending preview advances the Command Bridge view.
+- Extended the dynamic icon resolver and tests for all five approved Ship Controls states.
+- Changed installer and profile-seeding scripts to include all 11 JSON profiles; updated the installer smoke test to verify all profiles survive uninstall.
+- Assigned Windows faders to master output, mic input, foreground-app volume, other-app audio, and Spotify. Personal Fader 3 remains blank; unsupported personal/vehicle analog functions remain unassigned.
+- Updated profile catalog, quick-start, vehicle key/icon/alias map, and transition-policy documentation. The branch is not yet Windows-CI validated; no target-PC installation or physical Creator Kit test has occurred.
 
 ## Remaining release gates
 

@@ -298,41 +298,41 @@
   "Sliders": [
     {
       "Index": 0,
-      "TargetType": "None",
+      "TargetType": "MasterPlayback",
       "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "DisplayTarget": "MASTER OUTPUT",
       "ColorHex": "#91E5DB",
       "Brightness": 75
     },
     {
       "Index": 1,
-      "TargetType": "None",
+      "TargetType": "MasterRecording",
       "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "DisplayTarget": "MIC INPUT",
       "ColorHex": "#91DDF4",
       "Brightness": 75
     },
     {
       "Index": 2,
-      "TargetType": "None",
+      "TargetType": "ForegroundApp",
       "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "DisplayTarget": "FOREGROUND APP",
       "ColorHex": "#C8B7FF",
       "Brightness": 75
     },
     {
       "Index": 3,
-      "TargetType": "None",
+      "TargetType": "EverythingElse",
       "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "DisplayTarget": "OTHER APP AUDIO",
       "ColorHex": "#FFD58A",
       "Brightness": 75
     },
     {
       "Index": 4,
-      "TargetType": "None",
-      "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "TargetType": "Process",
+      "TargetProcessName": "Spotify",
+      "DisplayTarget": "SPOTIFY MUSIC",
       "ColorHex": "#A8EBC7",
       "Brightness": 75
     }

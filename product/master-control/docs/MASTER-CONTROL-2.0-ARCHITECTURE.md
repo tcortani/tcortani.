@@ -15,9 +15,9 @@ Draft 1, Draft 2, their branches, pull requests, and release artifacts remain hi
 The following behavior must remain explicit acceptance criteria throughout the redesign:
 
 - The Cooler Master Creator Kit remains the initial supported hardware target.
-- The existing 15-key layout and approved artwork are preserved; no unsolicited layout redesign.
-- Windows Controls, Personal Controls, and Ship Controls remain distinct editable profiles with deterministic transitions.
-- **Ship Controls (`star-citizen-cockpit`) is the Star Citizen Home/default profile.** Personal Controls (`personal-controls`) is its secondary profile. Windows Controls remains the desktop profile and must not displace Ship Controls as the Star Citizen Home/default profile. Star Citizen process detection activates Personal Controls as the secondary in-game mode; the encoder press toggles between Personal Controls and Ship Controls; leaving Star Citizen returns to Windows Controls. Startup/fallback semantics must be implemented consistently with this policy and covered by one transition truth table.
+- The existing 15-key layout and approved artwork are preserved; new vehicle profiles use the same 15-key Creator Kit geometry with role-appropriate key artwork. No unsolicited layout redesign.
+- Windows Controls, Ship Controls, Personal Controls, and eight vehicle-class profiles remain distinct editable profiles with deterministic transitions.
+- **Ship Controls (`star-citizen-cockpit`) is the Star Citizen Home/default profile.** Windows Controls is the persisted desktop startup/fallback profile. Star Citizen process detection activates Personal Controls; fresh recognized vehicle telemetry can select one of eight vehicle-class profiles. The main encoder previews Star Citizen profiles on rotation and activates the preview on press. Leaving Star Citizen returns to Windows Controls.
 - Buttons 12–14 in Windows Controls remain Gmail, GitHub, and ChatGPT; button 15 remains Reserved. No wizard button.
 - Dynamic ship-state icons are limited to reliable live telemetry for LANDING, VTOL, NAV MODE, ENGINES, and SHIELDS while the Ship Controls profile is active. Unknown, stale, disconnected, or unsupported states restore the authored icon. Do not add weapon names, ammunition counters, warnings, or unapproved layout/readout changes.
 - Telemetry is optional and read-only. Controls must remain usable if the game API is unavailable.

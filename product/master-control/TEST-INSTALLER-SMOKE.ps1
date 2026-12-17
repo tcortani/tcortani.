@@ -54,7 +54,7 @@ try {
     $uninstall = Start-Process -FilePath $uninstaller -ArgumentList @("/VERYSILENT", "/SUPPRESSMSGBOXES", "/NORESTART") -Wait -PassThru
     if ($uninstall.ExitCode -ne 0) { throw "Uninstall failed with exit code $($uninstall.ExitCode)." }
     if (-not (Test-Path (Join-Path $dataRoot "settings.json"))) { throw "Uninstall removed user settings." }
-    if (-not (Test-Path (Join-Path $profileDir "windows-controls.json"))) { throw "Uninstall removed user profiles." }
+    foreach ($name in @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json", "ground-rover.json", "speeder-bike.json", "racing-vehicle.json", "industrial-mining.json", "cargo-logistics.json", "ground-combat.json", "medical-ground.json", "power-suit.json")) { if (-not (Test-Path (Join-Path $profileDir $name))) { throw "Uninstall removed user profile $name." } }
     $remainingArtwork = @(Get-ChildItem (Join-Path $dataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse).Count
     if ($remainingArtwork -ne 30) { throw "Uninstall removed user artwork or changed its contents; $remainingArtwork PNG files remain." }
 

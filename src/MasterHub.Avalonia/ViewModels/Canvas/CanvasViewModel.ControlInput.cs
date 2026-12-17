@@ -248,6 +248,11 @@ public partial class CanvasViewModel
             Dial.Steps += delta;
             Dial.LastDirection = delta > 0 ? "CW ▶" : "CCW ◀";
             Dial.IsActivityActive = true;
+            if (_starCitizenProfiles?.IsStarCitizenForeground == true)
+            {
+                CycleStarCitizenProfilePreview(delta);
+                return;
+            }
             if (string.Equals(Dial.DisplayWidget, "CommandBridge", StringComparison.OrdinalIgnoreCase))
             {
                 CycleCommandBridgeMode(delta);
@@ -262,6 +267,13 @@ public partial class CanvasViewModel
         if (Dial != null)
         {
             Dial.IsPressed = isPressed;
+            if (isPressed && _starCitizenProfiles?.IsStarCitizenForeground == true)
+            {
+                if (TrySelectStarCitizenProfilePreview()) return;
+                // With no profile preview pending, a press advances the Command Bridge page.
+                CycleCommandBridgeMode(1);
+                return;
+            }
             if (isPressed && Dial.RotateAction == RollerActionType.Modes)
             {
                 Dial.ModeIndex = NextMode(Dial.RotateModes, Dial.ModeIndex);
