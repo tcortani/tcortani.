@@ -33,11 +33,13 @@ Only the Ship Controls profile may display live telemetry icon substitutions, an
 
 ## Existing implementation gaps observed in Draft 2
 
-1. The staged profile JSON currently marks Windows Controls `IsDefault: true`, while Ship Controls is false. This contradicts the product Home/default designation above.
-2. `ProfileService` currently chooses the first `IsDefault` profile when there is no valid saved active profile. Its default-profile fallback therefore needs to be separated from the desktop runtime fallback policy.
-3. `SmartProfileService` currently returns to `FallbackProfileId`, described in code as the last manually selected profile. The product requires a deterministic return to Windows Controls after Star Citizen loses foreground, unless the user later explicitly approves a different desktop policy.
-4. The encoder toggle between Personal Controls and Ship Controls must be owned by one profile coordinator/state machine, not implemented as a second independent toggle in UI and hardware paths.
-5. The Star Citizen foreground rule currently lives in Personal Controls. Confirm how rule loading and the global auto-switch setting interact with the explicit product transition contract.
+1. The staged profile JSON has been corrected: Ship Controls `IsDefault: true`; Windows Controls and Personal Controls `IsDefault: false`. This is product data only; runtime behavior has not yet been changed.
+2. `ProfileService` persists only `ActiveProfileId` and maintains a separate in-memory transient ID. Startup currently forces Windows Controls into the persisted active ID when that profile exists. `GetActiveProfile()` falls back to the `IsDefault` profile only when neither active ID resolves. The coordinator must preserve the desktop startup result without making Windows Controls the Home/default profile.
+3. `SmartProfileService` returns to its mutable `FallbackProfileId`, described and tested as the last manually selected profile. Master Control 2.0 requires Windows Controls on Star Citizen exit/loss of foreground.
+4. The encoder press is not yet mapped to a profile transition. The current input path forwards dial/knob presses to their configured `PressAction`; no evidence yet establishes that the product's encoder is wired to a Personal/Ship toggle. Identify the physical control mapping and event source before changing it.
+5. `AppServices.cs` registers `IProfileService` and `ISmartProfileService` as independent singletons, but the inspected registration excerpt does not establish a central owner subscribing to `AutoSwitchProfileRequested`. Trace the remaining event wiring before implementation.
+6. `SmartProfileService` ignores Master Control's own foreground process and ignores zero/unknown foreground handles/process IDs. Preserve the editor guard while testing how game exit and desktop focus loss are represented.
+7. Existing tests explicitly assert return to the last manually picked profile. Those are characterization tests for generic Smart Profiles, not acceptance tests for the Master Control product policy; adapt via a coordinator/product-specific layer rather than silently changing generic Smart Profiles behavior.
 
 ## Required implementation shape
 
