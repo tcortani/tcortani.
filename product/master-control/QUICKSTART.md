@@ -70,7 +70,7 @@ These are not analog axes and do not read the game's current setting back into t
 
 **Personal Controls** leaves Fader 3 blank as requested. The other proposed personal fader functions (optic zoom, zeroing distance, movement speed, look sensitivity) remain unassigned until their required in-game bindings and analog behavior are confirmed. Vehicle profiles also leave faders unassigned until there is a validated vehicle-specific use.
 
-All three knobs and both rollers remain unassigned.
+Knob 1 previews/confirms the selected job and Knob 2 previews/confirms a crew station. Knob 3 and both rollers remain unassigned until a distinct, safe, verified function is available.
 
 ## 6. Telemetry and dynamic icons
 
