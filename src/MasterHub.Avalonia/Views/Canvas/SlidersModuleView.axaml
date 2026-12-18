@@ -30,8 +30,9 @@
                                 Padding="8" PointerPressed="OnSliderPointerPressed">
                             <Grid RowDefinitions="Auto,*,Auto,Auto" HorizontalAlignment="Center">
                                 <!-- Etykieta celu audio -->
-                                <TextBlock Grid.Row="0" Text="{Binding SelectedTarget}" Classes="caption"
-                                           TextTrimming="CharacterEllipsis" MaxWidth="80" HorizontalAlignment="Center" />
+                                <TextBlock Grid.Row="0" Text="{Binding FunctionDisplay}" Classes="caption"
+                                           FontSize="8" TextWrapping="Wrap" TextAlignment="Center"
+                                           MaxHeight="30" MaxWidth="80" HorizontalAlignment="Center" />
 
                                 <!-- Pionowy suwak fader (odczyt sprzętowy, sterowanie wyłącznie fizyczne) -->
                                 <Panel Grid.Row="1" HorizontalAlignment="Center" Height="140" Margin="0,6" ClipToBounds="False">

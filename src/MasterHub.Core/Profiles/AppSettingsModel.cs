@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 namespace MasterHub.Core.Profiles;
 
 /// <summary>
@@ -28,4 +30,6 @@ public class AppSettingsModel
     public Updates.UpdateSettings Updates { get; set; } = new();
     /// <summary>T-17 g: a fader on the main volume also shows the Windows volume popup. Off by default.</summary>
     public bool VolumeOsdForFaders { get; set; } = false;
+    /// <summary>Last manually selected Star Citizen job/station per vehicle profile.</summary>
+    public Dictionary<string, StarCitizenRoleSelectionSetting> StarCitizenRoleSelections { get; set; } = new(StringComparer.OrdinalIgnoreCase);
 }

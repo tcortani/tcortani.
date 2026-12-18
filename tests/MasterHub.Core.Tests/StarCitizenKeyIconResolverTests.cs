@@ -10,18 +10,36 @@ public sealed class StarCitizenKeyIconResolverTests
 
     [Theory]
     [InlineData(true, "lucide:plane-landing")]
-    [InlineData(false, "lucide:plane")]
+    [InlineData(false, "lucide:plane-takeoff")]
     public void Landing_UsesOnlyDetectedGearState(bool deployed, string expected)
     {
         Assert.Equal(expected, StarCitizenKeyIconResolver.Resolve("LANDING", Live(gear: deployed)));
     }
 
     [Theory]
-    [InlineData(true, "lucide:plane-landing")]
+    [InlineData(true, "lucide:plane-takeoff")]
     [InlineData(false, "lucide:plane")]
     public void Vtol_UsesOnlyDetectedVtolState(bool deployed, string expected)
     {
         Assert.Equal(expected, StarCitizenKeyIconResolver.Resolve("VTOL", Live(vtol: deployed)));
+    }
+
+    [Theory]
+    [InlineData("NAV MODE", "NAV", "lucide:navigation")]
+    [InlineData("NAV MODE", "SCM", "lucide:crosshair")]
+    [InlineData("ENGINES", "ON", "lucide:gauge")]
+    [InlineData("ENGINES", "OFF", "lucide:power")]
+    [InlineData("SHIELDS", "ON", "lucide:shield-check")]
+    [InlineData("SHIELDS", "OFF", "lucide:shield-off")]
+    public void DynamicShipControls_ResolveOnlyKnownLiveStates(string label, string state, string expected)
+    {
+        var snapshot = label switch
+        {
+            "NAV MODE" => new StarCitizenTelemetrySnapshot(StarCitizenTelemetryStatus.Live, DateTimeOffset.UtcNow, MasterMode: state),
+            "ENGINES" => new StarCitizenTelemetrySnapshot(StarCitizenTelemetryStatus.Live, DateTimeOffset.UtcNow, EnginesOnline: state == "ON"),
+            _ => new StarCitizenTelemetrySnapshot(StarCitizenTelemetryStatus.Live, DateTimeOffset.UtcNow, ShieldsOnline: state == "ON")
+        };
+        Assert.Equal(expected, StarCitizenKeyIconResolver.Resolve(label, snapshot));
     }
 
     [Fact]

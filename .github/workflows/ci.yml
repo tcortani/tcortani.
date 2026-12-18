@@ -6,6 +6,9 @@ on:
       - master
       - feature/star-citizen-studio-overhaul
   pull_request:
+    branches:
+      - master
+      - feature/star-citizen-studio-overhaul
   workflow_dispatch:
 
 permissions:
@@ -14,14 +17,37 @@ permissions:
 jobs:
   build-test:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: D:\a\master-control-src
     steps:
-      - uses: actions/checkout@v7
+      # The repository name ends in a period, which Windows cannot use in the
+      # default GITHUB_WORKSPACE path. Download the exact event commit to a safe path.
+      - name: Prepare source checkout
+        shell: pwsh
+        working-directory: D:\a
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $source = 'D:\a\master-control-src'
+          New-Item -ItemType Directory -Path $source -Force | Out-Null
+          $headers = @{
+            Authorization = "Bearer $env:GH_TOKEN"
+            Accept = "application/vnd.github+json"
+            "X-GitHub-Api-Version" = "2022-11-28"
+          }
+          $archive = Join-Path $env:RUNNER_TEMP 'master-control-source.tar.gz'
+          $uri = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/tarball/$env:GITHUB_SHA"
+          Invoke-WebRequest -Uri $uri -Headers $headers -OutFile $archive
+          tar -xzf $archive -C $source --strip-components=1
+          if (-not (Test-Path (Join-Path $source 'MasterHub.slnx'))) {
+            throw 'Source archive did not contain MasterHub.slnx.'
+          }
+
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-          cache: true
-          cache-dependency-path: '**/*.csproj'
       - run: dotnet build MasterHub.slnx --nologo -c Release
       - name: Test
-        shell: pwsh
         run: ./.github/scripts/run-tests.ps1

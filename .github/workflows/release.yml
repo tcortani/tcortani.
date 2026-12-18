@@ -1,8 +1,8 @@
 name: Release
 
 # Push a tag such as v0.1.2: builds, tests, and publishes a GitHub release with
-#   - MasterHub-Setup-<version>.exe  (installer)
-#   - MasterHub-<tag>-win-x64.zip    (portable: just two exe files, nothing else)
+#   - Master-Control-Setup-<version>.exe  (installer)
+#   - MasterHub-<tag>-win-x64.zip    (portable: app, profiles, settings, and artwork)
 on:
   push:
     tags: ['v*']
@@ -13,64 +13,113 @@ permissions:
 jobs:
   release:
     runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+        working-directory: D:\a\master-control-src
     steps:
-      - uses: actions/checkout@v7
+      # The repository name ends in a period, which Windows cannot use in the
+      # default GITHUB_WORKSPACE path. Download the exact tagged commit to a safe path.
+      - name: Prepare source checkout
+        shell: pwsh
+        working-directory: D:\a
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $source = 'D:\a\master-control-src'
+          New-Item -ItemType Directory -Path $source -Force | Out-Null
+          $headers = @{
+            Authorization = "Bearer $env:GH_TOKEN"
+            Accept = "application/vnd.github+json"
+            "X-GitHub-Api-Version" = "2022-11-28"
+          }
+          $archive = Join-Path $env:RUNNER_TEMP 'master-control-source.tar.gz'
+          $uri = "https://api.github.com/repos/$env:GITHUB_REPOSITORY/tarball/$env:GITHUB_SHA"
+          Invoke-WebRequest -Uri $uri -Headers $headers -OutFile $archive
+          tar -xzf $archive -C $source --strip-components=1
+          if (-not (Test-Path (Join-Path $source 'MasterHub.slnx'))) {
+            throw 'Source archive did not contain MasterHub.slnx.'
+          }
+
       - uses: actions/setup-dotnet@v6
         with:
           dotnet-version: 10.0.x
-      - run: dotnet build MasterHub.slnx --nologo -c Release
+
+      - name: Build solution
+        run: dotnet build MasterHub.slnx --nologo -c Release
+
       - name: Test
-        shell: pwsh
         run: ./.github/scripts/run-tests.ps1
 
+      - name: Validate Master Control profiles
+        run: ./product/master-control/TEST-PROFILES.ps1
+
+      - name: Validate profile installer behavior
+        run: ./product/master-control/TEST-INSTALL-PROFILES.ps1 -BundlePath ./product/master-control
+
       - name: Publish (self-contained, one file per program)
-        shell: pwsh
         run: |
           $common = @('-c','Release','-r','win-x64','--self-contained','-p:PublishSingleFile=true','-p:IncludeNativeLibrariesForSelfExtract=true','-p:EnableCompressionInSingleFile=true','-p:DebugType=none','-p:DebugSymbols=false','-p:SatelliteResourceLanguages=en')
           dotnet publish src/MasterHub.Avalonia @common -o publish
+          if ($LASTEXITCODE -ne 0) { throw "Avalonia publish failed" }
           dotnet publish src/MasterHub.Cli @common -o publish
-          # Everything the program needs is inside the two exe files (texts are embedded); drop the symbol files and the content copy.
+          if ($LASTEXITCODE -ne 0) { throw "CLI publish failed" }
           Get-ChildItem publish -Recurse | Where-Object { $_.Name -notin @('MasterHub.Avalonia.exe','masterhub-cli.exe') -and -not $_.PSIsContainer } | Remove-Item -Force
           Get-ChildItem publish -Directory | Remove-Item -Recurse -Force
           Get-ChildItem publish | Format-Table Name, Length
 
+      - name: Stage Master Control profiles and artwork
+        run: |
+          $product = "product/master-control"
+          New-Item -ItemType Directory -Path "publish/profiles", "publish/assets/StarCitizen" -Force | Out-Null
+          Copy-Item "$product/Profiles/*.json" "publish/profiles/" -Force
+          Copy-Item "$product/settings.default.json" "publish/settings.json" -Force
+          $extract = Join-Path $env:RUNNER_TEMP "master-control-artwork"
+          Expand-Archive -LiteralPath "$product/assets/StarCitizen/Master-Control-Artwork-Source.zip" -DestinationPath $extract -Force
+          $artwork = Join-Path $extract "Master-Control-Artwork"
+          $pngs = @(Get-ChildItem -Path $artwork -Filter "*.png" -File -Recurse)
+          if ($pngs.Count -ne 30) { throw "Expected 30 artwork images; found $($pngs.Count)." }
+          Copy-Item (Join-Path $artwork "*") "publish/assets/StarCitizen/" -Recurse -Force
+          if (@(Get-ChildItem "publish/assets/StarCitizen" -Filter "*.png" -File -Recurse).Count -ne 30) { throw "Artwork staging did not produce 30 PNG files." }
+          Get-ChildItem publish/profiles, publish/assets/StarCitizen -Recurse | Format-Table FullName, Length
+
       - name: Installer (Inno Setup)
-        shell: pwsh
         run: |
           choco install innosetup -y --no-progress
           $version = "${{ github.ref_name }}".TrimStart('v')
           & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" "/DSourceDir=$((Resolve-Path publish).Path)" installer\MasterHub.iss
           if ($LASTEXITCODE -ne 0) { throw "ISCC failed" }
 
+      - name: Smoke test clean install, update, and uninstall
+        run: ./product/master-control/TEST-INSTALLER-SMOKE.ps1
+
       - name: Package and release
-        shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ github.ref_name }}"
           $version = $tag.TrimStart('v')
-          $setup = "installer-out\MasterHub-Setup-$version.exe"
+          $setup = "installer-out\Master-Control-Setup-$version.exe"
           $zip = "MasterHub-$tag-win-x64.zip"
-          Compress-Archive -Path publish\MasterHub.Avalonia.exe, publish\masterhub-cli.exe -DestinationPath $zip -CompressionLevel Optimal
+          Compress-Archive -Path publish\* -DestinationPath $zip -CompressionLevel Optimal
           $setupHash = (Get-FileHash $setup -Algorithm SHA256).Hash.ToLower()
           $zipHash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
-          "$setupHash  MasterHub-Setup-$version.exe`n$zipHash  $zip" | Out-File -Encoding ascii SHA256SUMS.txt
+          "$setupHash  Master-Control-Setup-$version.exe`n$zipHash  $zip" | Out-File -Encoding ascii SHA256SUMS.txt
 
-          # Release notes = the matching section of CHANGELOG.md
           $lines = Get-Content CHANGELOG.md
-          $start = ($lines | Select-String -Pattern "^## \[$([regex]::Escape($version))\]" | Select-Object -First 1).LineNumber
+          $start = ($lines | Select-String -Pattern "^## \\[$([regex]::Escape($version))\\]" | Select-Object -First 1).LineNumber
           $notes = @()
           if ($start) {
             for ($i = $start; $i -lt $lines.Count; $i++) {
-              if ($lines[$i] -match '^## \[') { break }
+              if ($lines[$i] -match '^## \\[') { break }
               $notes += $lines[$i]
             }
           }
           if ($notes.Count -eq 0) { $notes = @("See CHANGELOG.md.") }
           $notes += ""
-          $notes += "**Installer** (``MasterHub-Setup-$version.exe``): installs for the current user, no administrator rights needed. **Portable zip**: two exe files, run ``MasterHub.Avalonia.exe``. Checksums are in ``SHA256SUMS.txt``."
+          $notes += "**Installer** (``Master-Control-Setup-$version.exe``): installs for the current user, no administrator rights needed. **Portable zip**: includes the app, profiles, and artwork; run ``MasterHub.Avalonia.exe``. Checksums are in ``SHA256SUMS.txt``."
           $notes | Set-Content release-notes.md -Encoding utf8
 
           $flags = @()
           if ($version.StartsWith('0.')) { $flags += '--prerelease' }
-          gh release create $tag $setup $zip SHA256SUMS.txt --title "MasterHub $version" --notes-file release-notes.md @flags
+          gh release create $tag $setup $zip SHA256SUMS.txt --title "Master Control $version" --notes-file release-notes.md @flags
