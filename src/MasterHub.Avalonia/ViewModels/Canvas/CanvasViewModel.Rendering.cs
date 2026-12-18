@@ -64,9 +64,9 @@ public partial class CanvasViewModel
 
             var key = Keys[keyIndex];
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
-            string effectiveMedia = !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
-                ? key.TelemetryImagePath
-                : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath;
+            string effectiveMedia = (isStateActive && key.HasActiveImage)
+                ? key.ActiveImagePath
+                : key.ImagePath;
 
             if (!MediaValidationService.IsAnimatedOrVideo(effectiveMedia)) return;
 
@@ -145,12 +145,12 @@ public partial class CanvasViewModel
                     effectiveSubtitle,
                     key.RenderBackgroundHex,
                     key.RenderTextColorHex,
-                    !string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.TelemetryImagePath : key.ImagePath,
+                    key.ImagePath,
                     key.FontFamily,
                     key.FontSize,
                     key.IsPressed,
-                    string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.ActiveImagePath : "",
-                    string.IsNullOrWhiteSpace(key.TelemetryImagePath) && key.IsActiveToggleState,
+                    key.ActiveImagePath,
+                    key.IsActiveToggleState,
                     key.RenderSubtitleColorHex,
                     key.IsBold,
                     key.IsItalic,
@@ -188,7 +188,8 @@ public partial class CanvasViewModel
                     subtitleAlignment: key.SubtitleAlignment,
                     subtitleVerticalPosition: key.SubtitleVerticalPosition,
                     subtitleOffsetX: key.SubtitleOffsetX,
-                    subtitleOffsetY: key.SubtitleOffsetY);
+                    subtitleOffsetY: key.SubtitleOffsetY,
+                    telemetryOverlayIconPath: key.TelemetryImagePath);
 
             byte[] jpeg;
             if (key.AssignedAction == DeckActionType.StreamDeckPluginAction)
