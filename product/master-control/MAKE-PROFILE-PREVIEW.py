@@ -42,7 +42,7 @@ def shade_color(accent: str, tier: int):
     return tuple(min(255, round(channel * factor)) for channel in hex_rgb(accent))
 
 
-def tint_source_art(source: Image.Image, accent: str):
+def tint_source_art(source: Image.Image, accent: str, tier: int):
     # Mirror the installer colorizer so previews show the same single-hue result
     # users will see after installation, rather than the multicolor source art.
     rgb = source.convert("RGB")
@@ -50,6 +50,7 @@ def tint_source_art(source: Image.Image, accent: str):
     target = Image.new("RGB", rgb.size, (5, 6, 9))
     out = target.load()
     red, green, blue = hex_rgb(accent)
+    shade_factor = (0.58, 0.76, 0.94, 1.12)[tier % 4]
     for y in range(rgb.height):
         for x in range(rgb.width):
             r, g, b = pixels[x, y]
@@ -58,7 +59,7 @@ def tint_source_art(source: Image.Image, accent: str):
                 out[x, y] = (5, 6, 9)
                 continue
             normalized = (peak - 25) / 230.0
-            intensity = 0.08 + 0.92 * (normalized ** 0.72)
+            intensity = (0.08 + 0.92 * (normalized ** 0.72)) * shade_factor
             out[x, y] = (
                 min(255, round(red * intensity)),
                 min(255, round(green * intensity)),
@@ -124,7 +125,7 @@ def render_profile(profile, assets_root: Path, icons, output: Path):
             with Image.open(path) as src:
                 source = src.convert("RGBA")
                 # Match the install-time single-hue colorizer for source artwork.
-                tinted = tint_source_art(source, accent)
+                tinted = tint_source_art(source, accent, tier)
                 tile = tinted.resize((key_size, key_size), Image.Resampling.LANCZOS)
             image.paste(tile, (x, y), tile)
         else:
