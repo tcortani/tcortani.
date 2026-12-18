@@ -2,7 +2,7 @@
 
 ## Observed patterns
 
-Community cockpit builds range from low-cost Android/tablet touch panels to dedicated button boxes, Stream Decks, rotary encoders, and custom printed panels. One community discussion describes a roughly $50 Android tablet with a low-cost touch-controller app; it is a single-user report, not evidence of broad consensus. [S12]
+Community cockpit builds range from low-cost Android/tablet touch panels to dedicated button boxes, Stream Decks, rotary encoders, and custom printed panels. One community discussion describes a roughly $50 Android tablet with a low-cost touch-controller app; it is a single-user report, not evidence of broad consensus. [S11]
 
 The strongest recurring design principle is to reserve physical controls for frequent, tactile, or safety-critical functions and use displays for context, status, and less frequent commands.
 
