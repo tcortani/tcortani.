@@ -8,6 +8,7 @@ on:
     branches:
       - draft-2/integration-hardening
       - v2/unified-product-foundation
+      - fix/master-control-faders-and-profile-audit
   workflow_dispatch:
 
 permissions:
