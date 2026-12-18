@@ -91,6 +91,19 @@ jobs:
           python ./product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py "$artworkRoot" ./artwork-contact-sheets
           if (@(Get-ChildItem artwork-contact-sheets -Filter "*.png" -File).Count -ne 2) { throw "Expected two artwork contact sheets." }
 
+      - name: Generate all profile key and theme previews
+        run: |
+          python ./product/master-control/MAKE-PROFILE-PREVIEW.py ./product/master-control/Profiles ./publish/assets ./profile-previews
+          if (@(Get-ChildItem profile-previews -Filter "*.png" -File).Count -ne 12) { throw "Expected eleven profile previews and one theme gallery." }
+
+      - name: Upload profile key and theme previews
+        uses: actions/upload-artifact@v4
+        with:
+          name: Master-Control-Profile-Previews
+          path: D:/a/master-control-src/profile-previews/*.png
+          if-no-files-found: error
+          retention-days: 90
+
       - name: Build installer
         run: |
           choco install innosetup -y --no-progress

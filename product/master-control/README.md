@@ -7,7 +7,7 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 - Eleven bundled profiles: **Windows Controls** plus ten Star Citizen profiles covering cockpit, on-foot, ground vehicles, mining, logistics, combat, racing, medical vehicles, and powered suits.
 - Fifteen LCD keys per profile, with readable text labels and icons. Ship Controls and Personal Controls also include the 30-image custom PNG artwork set; vehicle and specialist profiles use the bundled Lucide icon library.
 - Star Citizen foreground detection and live vehicle identity drive profile selection. The main dial previews/selects the active vehicle profile and cycles six Command Bridge views; Knob 1 previews/confirms the job and Knob 2 previews/confirms a crew station. Knob 3 remains unassigned until a safe, verified function is defined.
-- The five physical Ship Controls faders include three assigned relative hotkey controls (Weapons, Speed Limiter, Acceleration Limiter) and two unassigned positions. They send stepped hotkeys only while Star Citizen is foreground; they are **not analog axes**.
+- All five Ship Controls faders are assigned as 10-detent relative controls: Engines (F6 / Left Alt+F6), Shields (F7 / Left Alt+F7), Weapons (F5 / Left Alt+F5), Speed Limiter (Left Alt+mouse wheel), and Acceleration Limiter (Right Alt+mouse wheel). They send stepped inputs only while Star Citizen is foreground; they are **not analog axes**.
 - Knob 1 previews/confirms the job; Knob 2 previews/confirms a crew station. Knob 3 and both rollers remain unassigned.
 
 ## Quick start and download

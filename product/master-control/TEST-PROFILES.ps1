@@ -233,11 +233,11 @@ foreach ($item in $profiles) {
     }
     if ($item.Id -eq "star-citizen-cockpit") {
         $expectedFaders = @(
-            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
-            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
-            @{ Type = "Process"; Target = "SC|WEAPONS|F5|Alt+F5"; Label = "WEAPONS" },
-            @{ Type = "Process"; Target = "SC|SPEED LIMITER|Alt+F8|Alt+F9"; Label = "SPEED LIMITER" },
-            @{ Type = "Process"; Target = "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11"; Label = "ACCELERATION LIMITER" }
+            @{ Type = "Process"; Target = "SC|ENGINES|F6|LeftAlt+F6"; Label = "ENGINES" },
+            @{ Type = "Process"; Target = "SC|SHIELDS|F7|LeftAlt+F7"; Label = "SHIELDS" },
+            @{ Type = "Process"; Target = "SC|WEAPONS|F5|LeftAlt+F5"; Label = "WEAPONS" },
+            @{ Type = "Process"; Target = "SC|SPEED LIMITER|LeftAlt+WheelUp|LeftAlt+WheelDown"; Label = "SPEED LIMITER" },
+            @{ Type = "Process"; Target = "SC|ACCELERATION LIMITER|RightAlt+WheelUp|RightAlt+WheelDown"; Label = "ACCELERATION LIMITER" }
         )
         for ($i = 0; $i -lt 5; $i++) {
             $expected = $expectedFaders[$i]
@@ -313,7 +313,7 @@ foreach ($item in $profiles) {
             @{ Label = "VTOL"; Hotkey = "K"; Icon = "plane" },
             @{ Label = "LIGHTS"; Hotkey = "L"; Icon = "spotlight" },
             @{ Label = "DECOUPLE"; Hotkey = "C"; Icon = "orbit" },
-            @{ Label = "NAV MODE"; Hotkey = "B"; Icon = "navigation" },
+            @{ Label = "NAV MODE"; Hotkey = "B"; Icon = "navigation"; HoldMs = 500 },
             @{ Label = "CHAFF"; Hotkey = "J"; Icon = "shield" },
             @{ Label = "DECOY"; Hotkey = "H"; Icon = "target" },
             @{ Label = "GIMBAL"; Hotkey = "G"; Icon = "crosshair" },
@@ -476,3 +476,41 @@ foreach ($id in $vehicleProfileIds) {
     }
     Write-Host "PASS: $($p.Name) — 15 key mappings, icon assets, telemetry aliases, and selector configuration."
 }
+
+# Verify the actual typed slider model and modifier-aware Star Citizen fader inputs.
+$shipProfile = Get-Content (Join-Path $root "Profiles/star-citizen-cockpit.json") -Raw | ConvertFrom-Json
+$expectedShipFaders = @(
+    @{ Label = "ENGINES"; Payload = "SC|ENGINES|F6|LeftAlt+F6" },
+    @{ Label = "SHIELDS"; Payload = "SC|SHIELDS|F7|LeftAlt+F7" },
+    @{ Label = "WEAPONS"; Payload = "SC|WEAPONS|F5|LeftAlt+F5" },
+    @{ Label = "SPEED LIMITER"; Payload = "SC|SPEED LIMITER|LeftAlt+WheelUp|LeftAlt+WheelDown" },
+    @{ Label = "ACCELERATION LIMITER"; Payload = "SC|ACCELERATION LIMITER|RightAlt+WheelUp|RightAlt+WheelDown" }
+)
+for ($i = 0; $i -lt 5; $i++) {
+    $fader = $shipProfile.Sliders[$i]
+    $expected = $expectedShipFaders[$i]
+    if ($fader.TargetType -ne "Process" -or $fader.DisplayTarget -ne $expected.Label -or $fader.TargetProcessName -ne $expected.Payload) {
+        throw "Ship Controls fader $($i + 1) must map to $($expected.Label) with the current keyboard/mouse binding."
+    }
+}
+$personalProfile = Get-Content (Join-Path $root "Profiles/personal-controls.json") -Raw | ConvertFrom-Json
+$expectedPersonalFaders = @(
+    @{ Target = "Process"; Payload = "SC|OPTIC ZOOM|WheelUp|WheelDown"; Label = "OPTIC ZOOM" },
+    @{ Target = "Process"; Payload = "SC|WEAPON ZEROING|PageUp|PageDown"; Label = "ZEROING DISTANCE" },
+    @{ Target = "None"; Payload = ""; Label = "UNASSIGNED" },
+    @{ Target = "Process"; Payload = "SC|MOVEMENT SPEED|WheelUp|WheelDown"; Label = "MOVEMENT SPEED" },
+    @{ Target = "None"; Payload = ""; Label = "LOOK SENSITIVITY (UNBOUND)" }
+)
+for ($i = 0; $i -lt 5; $i++) {
+    $fader = $personalProfile.Sliders[$i]
+    $expected = $expectedPersonalFaders[$i]
+    if ($fader.TargetType -ne $expected.Target -or $fader.TargetProcessName -ne $expected.Payload -or $fader.DisplayTarget -ne $expected.Label) {
+        throw "Personal Controls fader $($i + 1) does not match its approved role and safe binding state."
+    }
+}
+if ($faderSource -notmatch "ScrollVerticalModified" -or
+    $faderSource -notmatch "LeftAlt" -or $faderSource -notmatch "RightAlt" -or
+    $faderSource -notmatch "WheelUp" -or $faderSource -notmatch "WheelDown") {
+    throw "Star Citizen faders must support modifier-qualified mouse wheel events for both limiter controls."
+}
+Write-Host "PASS: Ship Controls five faders use Engines, Shields, Weapons, Speed Limiter, and Acceleration Limiter; Personal Controls keeps its approved optic-zoom, zeroing, blank, movement-speed, and visibly unbound sensitivity layout."

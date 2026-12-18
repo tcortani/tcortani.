@@ -170,7 +170,7 @@
       "BackgroundColorHex": "#050609",
       "TextColorHex": "#00A8FF",
       "HotkeySendMode": "ForGames",
-      "HotkeyHoldMs": 50,
+      "HotkeyHoldMs": 500,
       "PressMode": "OnPress",
       "StateMode": "Static",
       "FontFamily": "Segoe UI",
@@ -298,24 +298,24 @@
   "Sliders": [
     {
       "Index": 0,
-      "TargetType": "None",
-      "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "TargetType": "Process",
+      "TargetProcessName": "SC|ENGINES|F6|LeftAlt+F6",
+      "DisplayTarget": "ENGINES",
       "ColorHex": "#00A8FF",
       "Brightness": 75
     },
     {
       "Index": 1,
-      "TargetType": "None",
-      "TargetProcessName": "",
-      "DisplayTarget": "UNASSIGNED",
+      "TargetType": "Process",
+      "TargetProcessName": "SC|SHIELDS|F7|LeftAlt+F7",
+      "DisplayTarget": "SHIELDS",
       "ColorHex": "#00A8FF",
       "Brightness": 75
     },
     {
       "Index": 2,
       "TargetType": "Process",
-      "TargetProcessName": "SC|WEAPONS|F5|Alt+F5",
+      "TargetProcessName": "SC|WEAPONS|F5|LeftAlt+F5",
       "DisplayTarget": "WEAPONS",
       "ColorHex": "#00A8FF",
       "Brightness": 75
@@ -323,7 +323,7 @@
     {
       "Index": 3,
       "TargetType": "Process",
-      "TargetProcessName": "SC|SPEED LIMITER|Alt+F8|Alt+F9",
+      "TargetProcessName": "SC|SPEED LIMITER|LeftAlt+WheelUp|LeftAlt+WheelDown",
       "DisplayTarget": "SPEED LIMITER",
       "ColorHex": "#00A8FF",
       "Brightness": 75
@@ -331,7 +331,7 @@
     {
       "Index": 4,
       "TargetType": "Process",
-      "TargetProcessName": "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11",
+      "TargetProcessName": "SC|ACCELERATION LIMITER|RightAlt+WheelUp|RightAlt+WheelDown",
       "DisplayTarget": "ACCELERATION LIMITER",
       "ColorHex": "#00A8FF",
       "Brightness": 75
@@ -558,7 +558,7 @@
           "BackgroundColorHex": "#050609",
           "TextColorHex": "#00A8FF",
           "HotkeySendMode": "ForGames",
-          "HotkeyHoldMs": 50,
+          "HotkeyHoldMs": 500,
           "PressMode": "OnPress",
           "StateMode": "Static",
           "FontFamily": "Segoe UI",

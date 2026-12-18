@@ -2,7 +2,7 @@
 
 The GitHub Actions workflow **Master Control Windows build** runs on updates to the 2.0 integration branch, on pull requests targeting the Draft 2 integration branch, and by manual dispatch.
 
-The workflow builds the full .NET solution, runs the automated test suite, exercises the profile update/clean-install script against isolated test data, verifies the 30-image artwork archive, publishes self-contained Windows x64 executables, and compiles the Inno Setup installer. It uploads the installer and portable package as the `Master-Control-Windows-x64` artifact, retained for 90 days.
+The workflow builds the full .NET solution, runs the automated test suite, exercises the profile update/clean-install script against isolated test data, verifies the 30-image artwork archive, generates a 15-key layout preview for each of the eleven profiles plus a theme gallery, publishes self-contained Windows x64 executables, and compiles the Inno Setup installer. It uploads the installer and portable package as `Master-Control-Windows-x64`, and the profile preview set as `Master-Control-Profile-Previews`; both are retained for 90 days.
 
 ## Downloading a tested build
 
