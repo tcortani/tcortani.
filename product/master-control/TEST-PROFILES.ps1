@@ -132,6 +132,26 @@ foreach ($profileFile in $allProfileFiles) {
     if ($top -ne $page) { throw "$($profileFile.Name) top-level keys and page 1 keys must match exactly." }
 }
 
+# Validate readable labels, real bundled Lucide icons, and supported actions for every vehicle/specialist profile.
+foreach ($profileFile in $allProfileFiles) {
+    $profileData = Get-Content $profileFile.FullName -Raw | ConvertFrom-Json
+    if ($profileData.Id -in @("windows-controls", "star-citizen-cockpit", "personal-controls")) { continue }
+    foreach ($key in $profileData.Keys) {
+        if ([string]::IsNullOrWhiteSpace([string]$key.CustomSubtitle)) {
+            throw "$($profileFile.Name) key $($key.Index) is missing its readable word label."
+        }
+        if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") {
+            throw "$($profileFile.Name) key $($key.Index) is missing a bundled Lucide icon."
+        }
+        if (-not $iconNames.Contains($Matches[1])) {
+            throw "$($profileFile.Name) key $($key.Index) references unknown Lucide icon $($Matches[1])."
+        }
+        if ($key.Action -notin $deckNames) {
+            throw "$($profileFile.Name) key $($key.Index) references unsupported action $($key.Action)."
+        }
+    }
+}
+
 $profiles = @(
     @{ Path = Join-Path $root "Profiles/windows-controls.json"; Id = "windows-controls"; Name = "Windows Controls" },
     @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Ship Controls"; Other = "personal-controls" },
