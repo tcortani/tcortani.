@@ -62,6 +62,39 @@ public sealed class StarCitizenTelemetryParserTests
     }
 
     [Fact]
+    public void Accumulator_KeepsVehicleStateAtFreshnessBoundaryAndExpiresImmediatelyAfter()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 17, 0, 0, 0, TimeSpan.Zero);
+        var initial = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateResponse()), start);
+        var atBoundary = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(Array.Empty<byte>()), start.AddSeconds(3));
+        Assert.Equal(initial.GearDeployed, atBoundary.GearDeployed);
+        Assert.Equal(initial.VtolDeployed, atBoundary.VtolDeployed);
+        var expired = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(Array.Empty<byte>()), start.AddMilliseconds(3001));
+        Assert.Null(expired.GearDeployed);
+        Assert.Null(expired.VtolDeployed);
+        Assert.Null(expired.MasterMode);
+    }
+
+    [Fact]
+    public void Accumulator_RefreshesOnlyTheSectionThatActuallyArrives()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 17, 0, 0, 0, TimeSpan.Zero);
+        accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateResponse()), start);
+        var actorOnly = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateActorResponse()), start.AddSeconds(2));
+        Assert.Equal(false, actorOnly.GearDeployed);
+        Assert.Equal(true, actorOnly.VtolDeployed);
+        Assert.Equal("NAV", actorOnly.MasterMode);
+        Assert.Equal("FLIGHT", actorOnly.OperatorMode);
+        var afterVehicleExpiry = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateActorResponse()), start.AddMilliseconds(3001));
+        Assert.Null(afterVehicleExpiry.GearDeployed);
+        Assert.Null(afterVehicleExpiry.VtolDeployed);
+        Assert.Null(afterVehicleExpiry.MasterMode);
+        Assert.Equal("FLIGHT", afterVehicleExpiry.OperatorMode);
+    }
+
+    [Fact]
     public void ParsePower_TreatsOmittedProto3BooleansAsOffWhenPowerSectionExists()
     {
         var power = new List<byte>();
