@@ -186,7 +186,6 @@ public class IconLibraryTests
         {
             using (var source = new SKBitmap(64, 64))
             {
-                using var paint = new SKPaint { Color = new SKColor(0x20, 0xD0, 0x40), IsAntialias = false };
                 using var canvas = new SKCanvas(source);
                 canvas.DrawColor(new SKColor(0x20, 0xD0, 0x40));
                 using var image = SKImage.FromBitmap(source);
