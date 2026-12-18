@@ -8,7 +8,7 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 - Fifteen LCD keys per profile, with readable text labels and icons. Ship Controls and Personal Controls also include the 30-image custom PNG artwork set; vehicle and specialist profiles use the bundled Lucide icon library.
 - Star Citizen foreground detection and live vehicle identity drive profile selection. The main dial previews/selects the active vehicle profile and cycles six Command Bridge views; Knob 1 previews/confirms the job and Knob 2 previews/confirms a crew station. Knob 3 remains unassigned until a safe, verified function is defined.
 - Five Ship Controls faders send configured keyboard hotkeys only while Star Citizen is the foreground application. They are stepped hotkey controls, **not analog axes**.
-- All three knobs and both rollers remain unassigned.
+- Knob 1 previews/confirms the job; Knob 2 previews/confirms a crew station. Knob 3 and both rollers remain unassigned.
 
 ## Quick start and download
 
@@ -43,7 +43,7 @@ See [BUILD-AND-TEST.md](BUILD-AND-TEST.md).
 
 ## Important implementation boundary
 
-The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders available ship/game data on the physical dial in Flight, Combat, Navigation, Ground, Engineering, and Tactical views. The integration is read-only and displays a no-telemetry state if the game API is unavailable. Faders send configured keyboard hotkeys; knobs and rollers remain unassigned.
+The maintained engine fork reads Star Citizen's local gRPC telemetry stream and renders available ship/game data on the physical dial in Flight, Combat, Navigation, Ground, Engineering, and Tactical views. The integration is read-only and displays a no-telemetry state if the game API is unavailable. Faders send configured keyboard hotkeys. Knob 1 and Knob 2 provide the job and crew-station selectors; Knob 3 and both rollers remain unassigned.
 
 ## Testing limits
 
