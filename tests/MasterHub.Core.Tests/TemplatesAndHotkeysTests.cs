@@ -124,6 +124,16 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     // ── hotkeys ─────────────────────────────────────────────────────────────────────────────
 
     [Theory]
+    [InlineData("Ctrl", 0x11)]
+    [InlineData("LeftShift", 0xA0)]
+    public void Parser_TreatsASingleModifierAsAStandaloneKey(string text, int expectedKey)
+    {
+        var combo = HotkeyParser.Parse(text)!;
+        Assert.Empty(combo.Modifiers);
+        Assert.Equal(expectedKey, combo.MainKey);
+    }
+
+    [Theory]
     [InlineData("Ctrl+Shift+S", 2, 'S')]
     [InlineData("alt f4", 1, 0x73)]
     [InlineData("F13", 0, 0x7C)]
@@ -131,7 +141,6 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     [InlineData("Win+D", 1, 'D')]
     [InlineData("Tab", 0, 0x09)]
     [InlineData("7", 0, '7')]
-    [InlineData("LeftShift", 1, 0xA0)]
     [InlineData("RightAlt+K", 1, 'K')]
     [InlineData("LeftAlt+1", 1, '1')]
     [InlineData("RightControl+R", 1, 'R')]
@@ -149,7 +158,6 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     public void Parser_RejectsText_ThatIsNotAHotkey(string text) => Assert.Null(HotkeyParser.Parse(text));
 
     [Theory]
-    [InlineData("Ctrl")]
     [InlineData("Ctrl+")]
     [InlineData("Shift+Alt")]
     public void Parser_RejectsModifierOnlyCombinations(string text)

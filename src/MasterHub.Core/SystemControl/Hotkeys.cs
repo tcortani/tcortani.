@@ -47,9 +47,11 @@ public static class HotkeyParser
 
         var modifiers = new List<byte>();
         byte main = 0;
+        int tokenCount = 0;
 
         foreach (string raw in text.Split(new[] { '+', ' ' }, StringSplitOptions.RemoveEmptyEntries))
         {
+            tokenCount++;
             string p = raw.Trim().ToLowerInvariant();
             switch (p)
             {
@@ -93,7 +95,16 @@ public static class HotkeyParser
             }
         }
 
-        return main == 0 ? null : new HotkeyCombo(modifiers, main);
+        // A single modifier token is also a legitimate standalone key binding (for example
+        // the user's LeftShift and Ctrl deck buttons). Two modifiers without a main key remain invalid.
+        if (main == 0)
+        {
+            return tokenCount == 1 && modifiers.Count == 1
+                ? new HotkeyCombo(Array.Empty<byte>(), modifiers[0])
+                : null;
+        }
+
+        return new HotkeyCombo(modifiers, main);
     }
 
     private static bool TrySetMain(ref byte main, byte key)
