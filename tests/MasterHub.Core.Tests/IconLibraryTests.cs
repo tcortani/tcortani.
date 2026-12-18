@@ -179,6 +179,50 @@ public class IconLibraryTests
     }
 
     [Fact]
+    public void SmartKeyTelemetryOverlay_IsNeonTinted_AndKeepsTheAuthoredArtwork()
+    {
+        string path = Path.Combine(Path.GetTempPath(), "mh-smart-key-" + Guid.NewGuid().ToString("N") + ".png");
+        try
+        {
+            using (var source = new SKBitmap(64, 64))
+            {
+                using var paint = new SKPaint { Color = new SKColor(0x20, 0xD0, 0x40), IsAntialias = false };
+                using var canvas = new SKCanvas(source);
+                canvas.DrawColor(new SKColor(0x20, 0xD0, 0x40));
+                using var image = SKImage.FromBitmap(source);
+                using var png = image.Encode(SKEncodedImageFormat.Png, 100);
+                File.WriteAllBytes(path, png.ToArray());
+            }
+
+            byte[] jpeg = ButtonImageRenderer.RenderCustomKeyJpeg(
+                DeckActionType.Hotkey, 1, "", "", "#000000", "#00A8FF",
+                path, imageFitMode: "Cover", telemetryOverlayIconPath: "lucide:plane-landing");
+
+            using SKBitmap rendered = SKBitmap.Decode(jpeg)!;
+            Assert.NotNull(rendered);
+
+            // The base image remains visible away from the state badge.
+            SKColor artwork = rendered.GetPixel(8, rendered.Height - 8);
+            Assert.True(artwork.Green > artwork.Red + 40, $"authored artwork was lost: {artwork}");
+
+            // The larger top-right badge must contain visible blue neon pixels.
+            int bluePixels = 0;
+            for (int y = 0; y < rendered.Height / 2; y++)
+            for (int x = rendered.Width / 2; x < rendered.Width; x++)
+            {
+                SKColor pixel = rendered.GetPixel(x, y);
+                if (pixel.Blue > 150 && pixel.Blue > pixel.Red * 1.4 && pixel.Blue > pixel.Green * 1.1)
+                    bluePixels++;
+            }
+            Assert.True(bluePixels > 20, $"neon telemetry icon was not rendered: {bluePixels} blue pixels");
+        }
+        finally
+        {
+            try { File.Delete(path); } catch { }
+        }
+    }
+
+    [Fact]
     public void IconFiles_StoresTheTintedSvg_InTheMediaStore_OncePerContent()
     {
         string dir = Path.Combine(Path.GetTempPath(), "mh_icons_" + Guid.NewGuid().ToString("N"));
