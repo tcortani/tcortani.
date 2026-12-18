@@ -120,6 +120,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Master-Control-Artwork-Contact-Sheets
-          path: D:\\a\\master-control-src\\artwork-contact-sheets\\*.png
+          path: D:/a/master-control-src/artwork-contact-sheets/*.png
           if-no-files-found: error
           retention-days: 90
