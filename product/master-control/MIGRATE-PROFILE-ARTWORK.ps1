@@ -18,8 +18,36 @@ foreach ($profileSpec in $manifest.profiles) {
     $profilePath = Join-Path $profileRoot ($profileSpec.id + ".json")
     if (-not (Test-Path -LiteralPath $profilePath)) { continue }
 
+    $temporary = $profilePath + ".migration.tmp"
+    $backupDir = Join-Path $profileRoot "backup-before-artwork-migration"
+
+    # Recover an interrupted previous write before attempting another migration.
+    # A valid destination wins; an invalid destination is restored only from a
+    # backup created by this migration mechanism. Never synthesize a profile.
+    if (Test-Path -LiteralPath $temporary) {
+        $destinationValid = $false
+        try {
+            $null = Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json -ErrorAction Stop
+            $destinationValid = $true
+        } catch { }
+        if ($destinationValid) {
+            Remove-Item -LiteralPath $temporary -Force
+            Write-Warning "Removed abandoned migration temp file; valid profile was retained: $profilePath"
+        } else {
+            $recoveryBackup = Get-ChildItem -LiteralPath $backupDir -Filter ($profileSpec.id + ".*.json") -File -ErrorAction SilentlyContinue |
+                Sort-Object LastWriteTimeUtc -Descending | Select-Object -First 1
+            if ($null -eq $recoveryBackup) {
+                Write-Warning "Interrupted migration found no valid rollback backup; profile was left untouched: $profilePath"
+                continue
+            }
+            Copy-Item -LiteralPath $recoveryBackup.FullName -Destination $profilePath -Force
+            Remove-Item -LiteralPath $temporary -Force
+            Write-Warning "Recovered profile from migration backup: $($recoveryBackup.FullName)"
+        }
+    }
+
     try {
-        $profile = Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json
+        $profile = Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json -ErrorAction Stop
     } catch {
         Write-Warning "Skipped unreadable user profile without modifying it: $profilePath"
         continue
@@ -50,14 +78,14 @@ foreach ($profileSpec in $manifest.profiles) {
     }
 
     if ($changed) {
-        $backupDir = Join-Path $profileRoot "backup-before-artwork-migration"
         New-Item -ItemType Directory -Path $backupDir -Force | Out-Null
         $backupPath = Join-Path $backupDir ($profileSpec.id + "." + $stamp + ".json")
-        Copy-Item -LiteralPath $profilePath -Destination $backupPath -Force
-        $temporary = $profilePath + ".migration.tmp"
+        Copy-Item -LiteralPath $profilePath -Destination $backupPath
         $json = $profile | ConvertTo-Json -Depth 100
         [IO.File]::WriteAllText($temporary, $json, [Text.UTF8Encoding]::new($false))
-        Move-Item -LiteralPath $temporary -Destination $profilePath -Force
+        # Validate the complete temporary JSON before replacing the original.
+        $null = Get-Content -LiteralPath $temporary -Raw | ConvertFrom-Json -ErrorAction Stop
+        [IO.File]::Replace($temporary, $profilePath, $null)
         $migratedProfiles++
         Write-Host "Migrated default artwork references in $($profileSpec.id); backup: $backupPath"
     }
