@@ -19,15 +19,7 @@ public static class StarCitizenKeyIconResolver
         if (!string.IsNullOrWhiteSpace(configuredSubtitle))
             return string.Equals(expected, configuredSubtitle.Trim(), StringComparison.OrdinalIgnoreCase);
 
-        string? inferred = actionParameter?.Trim().ToUpperInvariant() switch
-        {
-            "N" => "LANDING",
-            "K" => "VTOL",
-            "B" => "NAV MODE",
-            "I" => "ENGINES",
-            "O" => "SHIELDS",
-            _ => null
-        };
+        string? inferred = ResolveControlLabel(actionParameter);
         return string.Equals(expected, inferred, StringComparison.OrdinalIgnoreCase);
     }
 
