@@ -153,7 +153,7 @@ public static partial class ButtonImageRenderer
                     : new SKColor(0x00, 0xA8, 0xFF);
                 float cx = renderW - 24f;
                 float cy = 24f;
-                using var badgeFill = new SKPaint { Color = new SKColor(0x02, 0x06, 0x0D, 0x235), IsAntialias = true };
+                using var badgeFill = new SKPaint { Color = new SKColor(0x02, 0x06, 0x0D, 0xD8), IsAntialias = true };
                 using var badgeStroke = new SKPaint { Color = accent, Style = SKPaintStyle.Stroke, StrokeWidth = 2f, IsAntialias = true };
                 canvas.DrawCircle(cx, cy, 19f, badgeFill);
                 canvas.DrawCircle(cx, cy, 19f, badgeStroke);
