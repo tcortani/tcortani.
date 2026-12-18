@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MasterHub.Core.Actions;
 using MasterHub.Core.Profiles;
 using MasterHub.Core.Profiles.Templates;
@@ -119,6 +120,62 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
 
         Assert.Throws<InvalidOperationException>(() => service.Instantiate(broken));
         Assert.Single(profiles.GetAllProfiles());                                // only the default profile exists
+    }
+
+    [Fact]
+    public void EveryShippedProfileHotkey_ParsesWithProductionParser()
+    {
+        string repositoryRoot = FindRepositoryRoot();
+        string profilesDirectory = Path.Combine(repositoryRoot, "product", "master-control", "Profiles");
+        string[] profileFiles = Directory.GetFiles(profilesDirectory, "*.json", SearchOption.TopDirectoryOnly)
+            .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        Assert.Equal(11, profileFiles.Length);
+
+        int hotkeyCount = 0;
+        foreach (string profilePath in profileFiles)
+        {
+            using JsonDocument document = JsonDocument.Parse(File.ReadAllText(profilePath));
+            JsonElement root = document.RootElement;
+            Assert.True(root.TryGetProperty("Keys", out JsonElement keys) && keys.ValueKind == JsonValueKind.Array,
+                $"{Path.GetFileName(profilePath)}: missing Keys array.");
+
+            foreach (JsonElement key in keys.EnumerateArray())
+            {
+                if (!key.TryGetProperty("Action", out JsonElement action) ||
+                    action.ValueKind != JsonValueKind.String ||
+                    !string.Equals(action.GetString(), "Hotkey", StringComparison.Ordinal))
+                    continue;
+
+                string keyId = key.TryGetProperty("Index", out JsonElement index) && index.TryGetInt32(out int indexValue)
+                    ? (indexValue + 1).ToString()
+                    : "unknown";
+                string? parameter = key.TryGetProperty("ActionParameter", out JsonElement parameterElement) &&
+                    parameterElement.ValueKind == JsonValueKind.String
+                    ? parameterElement.GetString()
+                    : null;
+
+                Assert.True(HotkeyParser.Parse(parameter) is not null,
+                    $"{Path.GetFileName(profilePath)} key {keyId}: invalid hotkey ActionParameter '{parameter ?? "<null>"}'.");
+                hotkeyCount++;
+            }
+        }
+
+        Assert.Equal(153, hotkeyCount);
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        for (DirectoryInfo? directory = new(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            string profilesDirectory = Path.Combine(directory.FullName, "product", "master-control", "Profiles");
+            if (Directory.Exists(profilesDirectory))
+                return directory.FullName;
+        }
+
+        throw new DirectoryNotFoundException(
+            $"Could not locate product/master-control/Profiles above test output directory '{AppContext.BaseDirectory}'.");
     }
 
     // ── hotkeys ─────────────────────────────────────────────────────────────────────────────
