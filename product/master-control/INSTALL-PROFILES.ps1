@@ -51,7 +51,10 @@ function Assert-NewArtworkBundle {
         }
     }
     if ($completed -ne 165 -or $seen.Count -ne 165) { throw "Validated $completed artwork assets; exactly 165 are required." }
-    Write-Host "PASS: 11 profiles, 165 unique new 72x72 PNG assets; no legacy reuse."
+    $allPngs = @(Get-ChildItem -Path $assetSource -Filter "*.png" -File -Recurse)
+    if ($allPngs.Count -ne 165) { throw "Asset source contains $($allPngs.Count) PNG files; exactly 165 are required." }
+    if (@(Get-ChildItem -Path $assetSource -Filter "*.zip" -File -Recurse).Count -gt 0) { throw "Legacy artwork archives are not allowed in the current asset bundle." }
+    Write-Host "PASS: 11 profiles, 165 unique new 72x72 PNG assets; no legacy reuse or extra artwork."
 }
 
 if (-not (Test-Path $profileSource)) { throw "Profiles folder not found: $profileSource" }
