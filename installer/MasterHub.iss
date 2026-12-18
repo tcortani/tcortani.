@@ -46,6 +46,8 @@ Source: "{#SourceDir}\masterhub-cli.exe"; DestDir: "{app}"; Flags: ignoreversion
 Source: "{#SourceDir}\profiles\*.json"; DestDir: "{userappdata}\MasterHub\profiles"; Flags: onlyifdoesntexist uninsneveruninstall
 Source: "{#SourceDir}\assets\StarCitizen\*"; DestDir: "{userappdata}\MasterHub\assets\StarCitizen"; Flags: ignoreversion recursesubdirs createallsubdirs uninsneveruninstall
 Source: "{#SourceDir}\settings.json"; DestDir: "{userappdata}\MasterHub"; Flags: onlyifdoesntexist uninsneveruninstall
+Source: "{#SourceDir}\MIGRATE-PROFILE-ARTWORK.ps1"; DestDir: "{app}"; Flags: ignoreversion
+Source: "{#SourceDir}\Artwork\ARTWORK-MANIFEST.json"; DestDir: "{app}\Artwork"; Flags: ignoreversion
 Source: "..\LICENSE"; DestDir: "{app}"; Flags: ignoreversion
 Source: "..\NOTICE.md"; DestDir: "{app}"; Flags: ignoreversion
 
@@ -87,6 +89,9 @@ begin
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
+var
+  ResultCode: Integer;
+  PowerShellPath, MigrationScript, ManifestPath, Parameters: String;
 begin
   if CurStep = ssInstall then
   begin
@@ -98,5 +103,19 @@ begin
       BackupOneProfile('star-citizen-cockpit.json');
       BackupOneProfile('personal-controls.json');
     end;
+  end;
+
+  if CurStep = ssPostInstall then
+  begin
+    PowerShellPath := ExpandConstant('{sys}\WindowsPowerShell\v1.0\powershell.exe');
+    MigrationScript := ExpandConstant('{app}\MIGRATE-PROFILE-ARTWORK.ps1');
+    ManifestPath := ExpandConstant('{app}\Artwork\ARTWORK-MANIFEST.json');
+    Parameters := '-NoProfile -ExecutionPolicy Bypass -File "' + MigrationScript +
+      '" -ManifestPath "' + ManifestPath + '" -DataRoot "' +
+      ExpandConstant('{userappdata}\MasterHub') + '"';
+    if not Exec(PowerShellPath, Parameters, '', SW_HIDE, ewWaitUntilTerminated, ResultCode) then
+      RaiseException('Could not launch the Master Control artwork migration.');
+    if ResultCode <> 0 then
+      RaiseException('Master Control artwork migration failed with exit code ' + IntToStr(ResultCode) + '.');
   end;
 end;
