@@ -3,9 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
-import struct
 import sys
+
+try:
+    from PIL import Image
+except ImportError as exc:  # Fail closed: pixel-level duplicate detection requires decoding.
+    raise SystemExit("ARTWORK VALIDATION FAILED: Pillow is required; install with python -m pip install pillow") from exc
 from pathlib import Path
 
 PREFIX = "masterhub-asset:"
@@ -26,15 +31,26 @@ def read_json(path: Path):
         fail(f"cannot read JSON {path}: {exc}")
 
 
-def png_dimensions(path: Path) -> tuple[int, int]:
+def inspect_png(path: Path) -> tuple[int, int, str]:
+    """Decode the complete PNG and return dimensions plus a pixel-content digest."""
     try:
-        with path.open("rb") as stream:
-            header = stream.read(24)
-    except OSError as exc:
-        fail(f"cannot read asset {path}: {exc}")
-    if len(header) != 24 or header[:8] != PNG_SIGNATURE or header[12:16] != b"IHDR":
-        fail(f"not a valid PNG header: {path}")
-    return struct.unpack(">II", header[16:24])
+        with Image.open(path) as image:
+            if image.format != "PNG":
+                fail(f"file is not encoded as PNG: {path}")
+            image.verify()
+        with Image.open(path) as image:
+            rgba = image.convert("RGBA")
+            rgba.load()
+            digest = hashlib.sha256(
+                rgba.width.to_bytes(4, "big")
+                + rgba.height.to_bytes(4, "big")
+                + rgba.tobytes()
+            ).hexdigest()
+            return rgba.width, rgba.height, digest
+    except SystemExit:
+        raise
+    except Exception as exc:
+        fail(f"invalid or undecodable PNG {path}: {exc}")
 
 
 def main() -> None:
@@ -61,7 +77,12 @@ def main() -> None:
 
     seen_ids: set[str] = set()
     seen_assets: set[str] = set()
+    seen_pixels: dict[str, str] = {}
     completed = 0
+
+    profile_files = sorted(args.profiles_dir.glob("*.json"))
+    if len(profile_files) != EXPECTED_PROFILES:
+        fail(f"profile directory contains {len(profile_files)} JSON profiles; expected exactly 11")
 
     for spec in profiles:
         profile_id = spec.get("id", "")
@@ -93,6 +114,8 @@ def main() -> None:
                 fail(f"{profile_id} key {index}: physical key/index mismatch")
             if key_spec.get("artworkRequired") is not True:
                 fail(f"{profile_id} key {index}: artworkRequired must be true")
+            if key_spec.get("legacyImageFromOriginalBuild") is True:
+                fail(f"{profile_id} key {index}: legacy artwork reuse is prohibited")
             if key.get("Action") != key_spec.get("action"):
                 fail(f"{profile_id} key {index}: action differs from manifest")
             if key.get("ActionParameter", "") != key_spec.get("actionParameter", ""):
@@ -117,9 +140,12 @@ def main() -> None:
                 fail(f"asset path escapes the production asset root: {asset_ref}")
             if not asset_path.is_file():
                 fail(f"missing production artwork: {asset_path}")
-            width, height = png_dimensions(asset_path)
+            width, height, pixel_digest = inspect_png(asset_path)
             if (width, height) != (72, 72):
                 fail(f"{asset_path}: dimensions are {width}x{height}, expected 72x72")
+            if pixel_digest in seen_pixels:
+                fail(f"duplicate decoded image content: {asset_path} duplicates {seen_pixels[pixel_digest]}")
+            seen_pixels[pixel_digest] = str(asset_path)
             completed += 1
 
     if len(seen_ids) != EXPECTED_PROFILES:
@@ -128,7 +154,7 @@ def main() -> None:
         fail(f"validated {completed} assets; expected exactly 165")
 
     asset_root = args.assets_root.resolve()
-    all_pngs = {path.resolve() for path in asset_root.rglob("*.png")}
+    all_pngs = {path.resolve() for path in asset_root.rglob("*") if path.is_file() and path.suffix.lower() == ".png"}
     if len(all_pngs) != EXPECTED_ASSETS:
         fail(f"asset tree contains {len(all_pngs)} PNG files; expected exactly 165")
     expected_paths = {
@@ -137,7 +163,7 @@ def main() -> None:
     }
     if all_pngs != expected_paths:
         fail("asset tree contains unreferenced PNGs or is missing manifest-mapped files")
-    if any(asset_root.rglob("*.zip")):
+    if any(path.is_file() and path.suffix.lower() == ".zip" for path in asset_root.rglob("*")):
         fail("legacy artwork archives are not allowed in the production asset tree")
 
     print("PASS: 11 profiles, 165 unique manifest mappings, 165 present 72x72 PNGs, zero legacy reuse or extra assets.")
