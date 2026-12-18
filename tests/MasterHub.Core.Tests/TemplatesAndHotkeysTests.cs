@@ -251,6 +251,17 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     }
 
     [Fact]
+    public void WindowsKeyboardSender_RejectsIncompleteNativeInputAcceptance()
+    {
+        Assert.Throws<System.ComponentModel.Win32Exception>(() =>
+            WindowsKeyboardSender.EnsureInputInserted(0, 1, 5));
+        Assert.Throws<System.ComponentModel.Win32Exception>(() =>
+            WindowsKeyboardSender.EnsureInputInserted(1, 2, 5));
+
+        WindowsKeyboardSender.EnsureInputInserted(1, 1, 0);
+    }
+
+    [Fact]
     public void LeftAndRightModifiers_UseTheirDistinctVirtualKeysInBothModes()
     {
         foreach (var mode in new[] { HotkeySendMode.Normal, HotkeySendMode.ForGames })

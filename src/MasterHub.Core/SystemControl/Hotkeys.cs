@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -234,6 +235,12 @@ public sealed class WindowsKeyboardSender : IKeyboardSender
 
     private static readonly int InputSize = Marshal.SizeOf<INPUT>();
 
+    internal static void EnsureInputInserted(uint inserted, uint expected, int errorCode)
+    {
+        if (inserted != expected)
+            throw new Win32Exception(errorCode, $"Windows accepted {inserted} of {expected} requested keyboard input events.");
+    }
+
     public void Down(byte vk, bool extended, bool scanCode) => Send(vk, extended, scanCode, up: false);
 
     public void Up(byte vk, bool extended, bool scanCode) => Send(vk, extended, scanCode, up: true);
@@ -241,13 +248,16 @@ public sealed class WindowsKeyboardSender : IKeyboardSender
     private static void Send(byte vk, bool extended, bool scanCode, bool up)
     {
         uint scan = MapVirtualKeyW(vk, 0 /* MAPVK_VK_TO_VSC */);
-        uint flags = (extended ? KeyeventfExtendedKey : 0) | (up ? KeyeventfKeyUp : 0) | (scanCode ? KeyeventfScanCode : 0);
+        if (scanCode && scan == 0)
+            throw new InvalidOperationException($"Windows could not map virtual key 0x{vk:X2} to a hardware scan code.");
 
+        uint flags = (extended ? KeyeventfExtendedKey : 0) | (up ? KeyeventfKeyUp : 0) | (scanCode ? KeyeventfScanCode : 0);
         var input = new INPUT
         {
             type = InputKeyboard,
             u = new InputUnion { ki = new KEYBDINPUT { wVk = scanCode ? (ushort)0 : vk, wScan = (ushort)scan, dwFlags = flags } }
         };
-        SendInput(1, new[] { input }, InputSize);
+        uint inserted = SendInput(1, new[] { input }, InputSize);
+        EnsureInputInserted(inserted, 1, Marshal.GetLastWin32Error());
     }
 }

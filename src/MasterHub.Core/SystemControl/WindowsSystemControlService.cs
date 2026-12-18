@@ -543,7 +543,19 @@ public class WindowsSystemControlService : ISystemControlService
             inputs[1].u.ki.time = 0;
             inputs[1].u.ki.dwExtraInfo = UIntPtr.Zero;
 
-            SendInput(2, inputs, inputSize);
+            uint inserted = SendInput(2, inputs, inputSize);
+            if (inserted != 2)
+            {
+                int errorCode = Marshal.GetLastWin32Error();
+                // If only key-down was accepted, make a best-effort key-up before reporting failure.
+                if (inserted == 1)
+                {
+                    uint released = SendInput(1, new[] { inputs[1] }, inputSize);
+                    if (released != 1)
+                        Debug.WriteLine($"[SystemControl] Unicode key-up cleanup was rejected ({released}/1).");
+                }
+                WindowsKeyboardSender.EnsureInputInserted(inserted, 2, errorCode);
+            }
         }
     }
 
