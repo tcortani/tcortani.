@@ -128,8 +128,18 @@ $rollerNames = @([regex]::Matches($rollerBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\
 $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 
 # Enforce the physical Cooler Master MasterHUB layout for every shipped profile.
-$allProfileFiles = @(Get-ChildItem (Join-Path $root "Profiles") -File -Filter "*.json")
-if ($allProfileFiles.Count -ne 11) { throw "Expected 11 shipped profiles, found $($allProfileFiles.Count)." }
+$profilesDirectory = Join-Path $root "Profiles"
+$shippedProfileIds = @($artworkManifest.profiles | ForEach-Object { [string]$_.id })
+$shippedProfileFiles = @($shippedProfileIds | ForEach-Object { Join-Path $profilesDirectory ($_.ToLowerInvariant() + ".json") })
+foreach ($requiredProfile in $shippedProfileFiles) {
+    if (-not (Test-Path -LiteralPath $requiredProfile -PathType Leaf)) { throw "Missing shipped profile: $requiredProfile" }
+}
+foreach ($customFile in (Get-ChildItem $profilesDirectory -File -Filter "*.json")) {
+    if ($customFile.Name -in @($shippedProfileIds | ForEach-Object { $_ + ".json" })) { continue }
+    $customProfile = Get-Content $customFile.FullName -Raw | ConvertFrom-Json
+    if ([string]$customProfile.Id -in $shippedProfileIds) { throw "Custom profile $($customFile.Name) shadows a shipped profile identity." }
+}
+$allProfileFiles = @($shippedProfileFiles | ForEach-Object { Get-Item -LiteralPath $_ })
 foreach ($profileFile in $allProfileFiles) {
     $profileData = Get-Content $profileFile.FullName -Raw | ConvertFrom-Json
     if (@($profileData.Keys).Count -ne 15) { throw "$($profileFile.Name) must contain exactly 15 physical keys." }
