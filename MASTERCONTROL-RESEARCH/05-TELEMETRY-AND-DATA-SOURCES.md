@@ -15,7 +15,7 @@ An RSI Community Hub post also describes the telemetry interface as local to the
 
 The community SC Telemetry Deck project documents response sections and a continuous stream, and describes 5.0-era RPCs `ListTriggerableActions` and `TriggerGameAction`. Its own notes state action availability differs by build; the project reports display-only behavior on a 4.10.3 LIVE build while action RPCs are associated with 5.0. [S3]
 
-A schema extraction project documents extracting protobuf schema from the local StarCitizen executable and compiling it for gRPC clients. This is a community reverse-engineering tool; review its license and build-specific assumptions before reuse. [S15]
+A schema extraction project documents extracting protobuf schema from the local StarCitizen executable and compiling it for gRPC clients. This is a community reverse-engineering tool; review its license and build-specific assumptions before reuse. [S14]
 
 ## Telemetry design rules for MasterControl
 
