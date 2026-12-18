@@ -44,6 +44,27 @@ public sealed class StarCitizenKeyIconResolverTests
 
 
     [Theory]
+    [InlineData("N", "LANDING")]
+    [InlineData("K", "VTOL")]
+    [InlineData("B", "NAV MODE")]
+    [InlineData("I", "ENGINES")]
+    [InlineData("O", "SHIELDS")]
+    public void TelemetryIconOverride_RestoresTheMatchingVisibleControlLabel(string hotkey, string expectedLabel)
+    {
+        Assert.Equal(expectedLabel, StarCitizenKeyIconResolver.ResolveControlLabel(hotkey));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("F1")]
+    [InlineData("L")]
+    public void UnsupportedHotkeys_DoNotGainTelemetryLabels(string? hotkey)
+    {
+        Assert.Null(StarCitizenKeyIconResolver.ResolveControlLabel(hotkey));
+    }
+
+    [Theory]
     [InlineData("LANDING", "N")]
     [InlineData("VTOL", "K")]
     [InlineData("NAV MODE", "B")]
