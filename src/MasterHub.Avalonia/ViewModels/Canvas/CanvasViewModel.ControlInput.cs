@@ -106,7 +106,11 @@ public partial class CanvasViewModel
             // Wheel-based Star Citizen controls (optic zoom and on-foot movement speed) are
             // real mouse-wheel events, not keyboard shortcuts. Only emit them while the game
             // is foreground, under the same gate as game scan-code hotkeys.
-            if (hotkey.Equals("WheelUp", StringComparison.OrdinalIgnoreCase))
+            if (hotkey.EndsWith("+WheelUp", StringComparison.OrdinalIgnoreCase))
+                _systemControl.ScrollVerticalModified(1, hotkey[..^"+WheelUp".Length]);
+            else if (hotkey.EndsWith("+WheelDown", StringComparison.OrdinalIgnoreCase))
+                _systemControl.ScrollVerticalModified(-1, hotkey[..^"+WheelDown".Length]);
+            else if (hotkey.Equals("WheelUp", StringComparison.OrdinalIgnoreCase))
                 _systemControl.ScrollVertical(1);
             else if (hotkey.Equals("WheelDown", StringComparison.OrdinalIgnoreCase))
                 _systemControl.ScrollVertical(-1);
