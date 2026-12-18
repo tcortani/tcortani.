@@ -5,7 +5,7 @@
 - Similar bindings across Joystick and Mouse categories can produce odd or conflicting behavior; CIG explicitly warns users to review such conflicts. [S8]
 - Device enumeration can change when controllers are connected/disconnected; community guides recommend checking detected devices and using `i_DumpDeviceInformation` and `pp_resortdevices` only after confirming visible device order. [S5][S6][S1]
 - Some community profiles require middleware, virtual devices, or HID hiding; users must install and configure those dependencies correctly. [S5][S6]
-- Community telemetry/action tools explicitly warn that available fields and commands depend on game build and vehicle. [S3][S16]
+- Community telemetry/action tools explicitly warn that available fields and commands depend on game build and vehicle. [S3][S15]
 - GameGlass' reference notes telemetry is actively developed and can differ between LIVE and PTU. [S2]
 
 ## MasterControl failure prevention
