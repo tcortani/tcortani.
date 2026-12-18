@@ -36,7 +36,7 @@ namespace MasterHub.Avalonia.ViewModels.Canvas;
 
 public partial class CanvasViewModel
 {
-    // Five Star Citizen faders use ten relative detents. OFF disengages output;
+    // Five Star Citizen faders use six discrete positions (five relative transitions). OFF disengages output;
     // re-engagement establishes a fresh pickup baseline before any game input is sent.
     private readonly StarCitizenFaderPickupState[] _starCitizenFaderPickup =
     {
