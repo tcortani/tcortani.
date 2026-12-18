@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 using MasterHub.Core.StarCitizen;
 using Xunit;
 
@@ -152,6 +154,37 @@ public sealed class StarCitizenTelemetryParserTests
 
         Assert.Throws<InvalidDataException>(() =>
             StarCitizenTelemetryService.ParseResponse(malformed));
+    }
+
+    [Fact]
+    public async Task ReadExactAsync_UsesTheConfiguredIdleTimeout()
+    {
+        Assert.Equal(TimeSpan.FromSeconds(3), StarCitizenTelemetryService.StreamIdleTimeout);
+
+        using var stream = new BlockingReadStream();
+        await Assert.ThrowsAsync<TimeoutException>(() =>
+            StarCitizenTelemetryService.ReadExactAsync(
+                stream, new byte[1], CancellationToken.None, TimeSpan.FromMilliseconds(25)));
+    }
+
+    private sealed class BlockingReadStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(Timeout.Infinite, cancellationToken);
+            return 0;
+        }
     }
 
     private static byte[] CreateActorResponse()

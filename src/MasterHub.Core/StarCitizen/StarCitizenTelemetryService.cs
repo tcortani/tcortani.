@@ -133,7 +133,9 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
 {
     private const string Endpoint = "http://127.0.0.1:2942/sc.game.telemetry.v1.GameTelemetryService/TelemetryStream";
     private const int MaxFrameBytes = 1_000_000;
-    private static readonly TimeSpan StreamIdleTimeout = TimeSpan.FromSeconds(10);
+    // The game telemetry stream is observed at roughly 17 frames per second; three seconds
+    // is a generous gap while still clearing stale live state promptly after a quiet stream.
+    internal static readonly TimeSpan StreamIdleTimeout = TimeSpan.FromSeconds(3);
     private readonly HttpClient _http;
     private readonly CancellationTokenSource _stop = new();
     private readonly object _gate = new();
@@ -233,13 +235,14 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
         }
     }
 
-    private static async Task<bool> ReadExactAsync(Stream stream, byte[] buffer, CancellationToken ct)
+    internal static async Task<bool> ReadExactAsync(Stream stream, byte[] buffer, CancellationToken ct, TimeSpan? idleTimeout = null)
     {
+        TimeSpan timeout = idleTimeout ?? StreamIdleTimeout;
         int offset = 0;
         while (offset < buffer.Length)
         {
             using var idle = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            idle.CancelAfter(StreamIdleTimeout);
+            idle.CancelAfter(timeout);
             int read;
             try
             {
@@ -247,7 +250,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
-                throw new TimeoutException($"Star Citizen telemetry stream was idle for {StreamIdleTimeout.TotalSeconds:0} seconds.");
+                throw new TimeoutException($"Star Citizen telemetry stream was idle for {timeout.TotalSeconds:0.###} seconds.");
             }
 
             if (read == 0) return false;
