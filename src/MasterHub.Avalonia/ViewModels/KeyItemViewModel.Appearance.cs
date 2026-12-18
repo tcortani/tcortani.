@@ -209,6 +209,11 @@ public partial class KeyItemViewModel
 
     public static Bitmap? LoadMediaBitmap(string path)
     {
+        if (string.IsNullOrWhiteSpace(path))
+            return null;
+
+        // Product profiles store bundled artwork as logical URIs, not absolute file paths.
+        path = MasterHubAssetPathResolver.Resolve(path) ?? "";
         if (string.IsNullOrWhiteSpace(path) || !File.Exists(path))
             return null;
 
@@ -285,8 +290,11 @@ public partial class KeyItemViewModel
         }
     }
 
-    public bool HasCustomImage => !string.IsNullOrWhiteSpace(ImagePath) && File.Exists(ImagePath);
-    public string ImageFileName => HasCustomImage ? Path.GetFileName(ImagePath) : "Brak grafiki";
+    public bool HasCustomImage => !string.IsNullOrWhiteSpace(ImagePath) &&
+        File.Exists(MasterHubAssetPathResolver.Resolve(ImagePath));
+    public string ImageFileName => HasCustomImage
+        ? Path.GetFileName(MasterHubAssetPathResolver.Resolve(ImagePath)!)
+        : "Brak grafiki";
     public Bitmap? CustomImageBitmap => _cachedBitmap;
 
     public string ActiveImagePath
@@ -310,8 +318,11 @@ public partial class KeyItemViewModel
         }
     }
 
-    public bool HasActiveImage => !string.IsNullOrWhiteSpace(ActiveImagePath) && File.Exists(ActiveImagePath);
-    public string ActiveImageFileName => HasActiveImage ? Path.GetFileName(ActiveImagePath) : "Brak grafiki";
+    public bool HasActiveImage => !string.IsNullOrWhiteSpace(ActiveImagePath) &&
+        File.Exists(MasterHubAssetPathResolver.Resolve(ActiveImagePath));
+    public string ActiveImageFileName => HasActiveImage
+        ? Path.GetFileName(MasterHubAssetPathResolver.Resolve(ActiveImagePath)!)
+        : "Brak grafiki";
     public Bitmap? ActiveImageBitmap => _cachedActiveBitmap;
 
     private string? _mediaValidationMessage;
