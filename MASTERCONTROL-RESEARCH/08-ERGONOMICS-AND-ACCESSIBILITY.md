@@ -23,3 +23,15 @@ Separate:
 5. Error or warning state.
 
 These dimensions should not all be represented by the same hue. Use icon shape, border/pulse, and explicit status markers in addition to color.
+
+## Additional human-factors findings from physical builds
+
+Firsthand panel builders repeatedly use guards/covers for emergency ejection or jettison, large easy-to-locate momentary controls for high-frequency functions, tactile toggles where state is obvious, and labels/engraving for muscle memory. One 2025 builder explicitly reported discovering after fabrication that a cooler power binding did not behave as expected. That is a strong reason to validate every mapping in game before producing permanent art or enclosure labels. [S21][S22][S31]
+
+For MasterControl:
+- Keep dangerous commands away from routine controls and require a deliberate confirmation.
+- Make the same high-frequency action occupy the same physical key across related contexts where possible.
+- Never rely on color alone: use distinct icon silhouettes and labels.
+- At television distance, favor simple high-contrast icons and short labels over tiny numerical readouts.
+- Show connection/freshness separately from action active state.
+- Avoid automatic context switching during a combat interaction; debounce, require stable telemetry, and preserve manual override.
