@@ -47,7 +47,7 @@ The maintained engine fork reads Star Citizen's local gRPC telemetry stream and 
 
 ## Testing limits
 
-CI builds and tests the source, validates both profile JSON files and their key/icon/fader assignments, and packages the installer. Automated checks cannot prove physical LCD rendering, module hot-plug, your personal in-game keybinds, or real-world fader feel. Those require testing with the actual Creator Kit and target PC. This project does not claim a finished analog-control implementation.
+CI builds and tests the source, validates all eleven profile JSON files and their key/icon/fader assignments, and packages the installer. Automated checks cannot prove physical LCD rendering, module hot-plug, your personal in-game keybinds, or real-world fader feel. Those require testing with the actual Creator Kit and target PC. This project does not claim a finished analog-control implementation.
 
 No firmware flashing, factory reset, or calibration writes are part of this project.
 
