@@ -64,6 +64,34 @@ public sealed class StarCitizenTelemetryParserTests
     }
 
     [Fact]
+    public void Accumulator_PreservesFieldsOmittedFromPartialUpdateWithinSameSection()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 18, 0, 0, 0, TimeSpan.Zero);
+
+        var complete = new StarCitizenTelemetryFrame(
+            new StarCitizenTelemetrySnapshot(
+                StarCitizenTelemetryStatus.Live, start,
+                ShipName: "Test Ship", MasterMode: "NAV", GearDeployed: true,
+                WeaponsOnline: true, SpeedMps: 42),
+            HasVehicle: true, HasWeapons: false, HasActor: false, HasGame: false);
+        accumulator.Apply(complete, start);
+
+        var partial = new StarCitizenTelemetryFrame(
+            new StarCitizenTelemetrySnapshot(
+                StarCitizenTelemetryStatus.Live, start.AddSeconds(1),
+                SpeedMps: 55),
+            HasVehicle: true, HasWeapons: false, HasActor: false, HasGame: false);
+        var merged = accumulator.Apply(partial, start.AddSeconds(1));
+
+        Assert.Equal("Test Ship", merged.ShipName);
+        Assert.Equal("NAV", merged.MasterMode);
+        Assert.True(merged.GearDeployed);
+        Assert.True(merged.WeaponsOnline);
+        Assert.Equal(55, merged.SpeedMps);
+    }
+
+    [Fact]
     public void Accumulator_KeepsVehicleStateAtFreshnessBoundaryAndExpiresImmediatelyAfter()
     {
         var accumulator = new StarCitizenTelemetryAccumulator();
