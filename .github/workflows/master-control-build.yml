@@ -17,7 +17,7 @@ permissions:
 
 # Keep only the newest validation run for this PR/branch; older full installer builds are superseded.
 concurrency:
-  group: master-control-${{ github.event.pull_request.number || github.ref }}
+  group: master-control-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
