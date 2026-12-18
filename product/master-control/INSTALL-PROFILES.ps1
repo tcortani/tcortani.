@@ -26,7 +26,7 @@ using System.IO;
 
 public static class MasterControlArtworkColorizer
 {
-    public static void Recolor(string path, byte red, byte green, byte blue)
+    public static void Recolor(string path, byte red, byte green, byte blue, int tier)
     {
         string temporary = path + ".colorized.png";
         using (Bitmap source = new Bitmap(path))
@@ -61,6 +61,8 @@ public static class MasterControlArtworkColorizer
 
                         double normalized = (peak - 25) / 230.0;
                         double intensity = 0.08 + 0.92 * Math.Pow(normalized, 0.72);
+                        double[] shadeFactors = { 0.58, 0.76, 0.94, 1.12 };
+                        intensity *= shadeFactors[Math.Abs(tier) % shadeFactors.Length];
                         pixels[offset] = (byte)Math.Max(0, Math.Min(255, Math.Round(blue * intensity)));
                         pixels[offset + 1] = (byte)Math.Max(0, Math.Min(255, Math.Round(green * intensity)));
                         pixels[offset + 2] = (byte)Math.Max(0, Math.Min(255, Math.Round(red * intensity)));
@@ -142,12 +144,18 @@ try {
     if ($shipImages.Count -ne 15 -or $personalImages.Count -ne 15) {
         throw "Expected 15 Ship Controls and 15 Personal Controls artwork images."
     }
-    foreach ($image in $shipImages) {
-        [MasterControlArtworkColorizer]::Recolor($image.FullName, 0, 168, 255)
+    function Set-ProfileArtworkTheme($images, $profileId, $red, $green, $blue) {
+        $profilePath = Join-Path $source ($profileId + ".json")
+        $profileData = Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json
+        $baseTier = [int][Math]::Floor([int]$profileData.BaseBrightness / 10)
+        $orderedImages = @($images | Sort-Object Name)
+        for ($index = 0; $index -lt $orderedImages.Count; $index++) {
+            $tier = ($index * 3 + $baseTier) % 4
+            [MasterControlArtworkColorizer]::Recolor($orderedImages[$index].FullName, $red, $green, $blue, $tier)
+        }
     }
-    foreach ($image in $personalImages) {
-        [MasterControlArtworkColorizer]::Recolor($image.FullName, 255, 170, 0)
-    }
+    Set-ProfileArtworkTheme $shipImages "star-citizen-cockpit" 0 168 255
+    Set-ProfileArtworkTheme $personalImages "personal-controls" 255 170 0
 
     # Refresh the installed manifest after intentional recoloring.
     $installedHashes = foreach ($image in (Get-ChildItem -Path $artworkRoot -Filter "*.png" -File -Recurse | Sort-Object FullName)) {
