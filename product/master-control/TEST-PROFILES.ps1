@@ -407,13 +407,13 @@ foreach ($id in $vehicleProfileIds) {
     if ($p.Id -ne $id -or $p.IsDefault) { throw "Vehicle profile $id has an invalid ID or Home/default flag." }
     $vehicleAccents = @{
         "ground-rover" = "#7CFF00"; "speeder-bike" = "#FF00D4"; "racing-vehicle" = "#FF4D00"
-        "industrial-mining" = "#E6FF00"; "cargo-logistics" = "#C65CFF"; "ground-combat" = "#FF315A"
-        "medical-ground" = "#00FF9D"; "power-suit" = "#8B83FF"
+        "industrial-mining" = "#E6FF00"; "cargo-logistics" = "#B000FF"; "ground-combat" = "#FF1744"
+        "medical-ground" = "#00FF9D"; "power-suit" = "#695CFF"
     }
     $vehicleTextAccents = @{
         "ground-rover" = "#7CFF00"; "speeder-bike" = "#FF00D4"; "racing-vehicle" = "#FF4D00"
-        "industrial-mining" = "#E6FF00"; "cargo-logistics" = "#B000FF"; "ground-combat" = "#FF1744"
-        "medical-ground" = "#00FF9D"; "power-suit" = "#695CFF"
+        "industrial-mining" = "#E6FF00"; "cargo-logistics" = "#C65CFF"; "ground-combat" = "#FF315A"
+        "medical-ground" = "#00FF9D"; "power-suit" = "#8B83FF"
     }
     $expectedVehicleAccent = $vehicleAccents[$id]
     $expectedVehicleText = $vehicleTextAccents[$id]
