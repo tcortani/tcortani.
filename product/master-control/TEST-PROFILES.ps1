@@ -299,9 +299,9 @@ foreach ($item in $profiles) {
             @{ Label = "WINDOWS"; Action = "Hotkey"; Parameter = "Win+I"; Icon = "settings" },
             @{ Label = "SEARCH"; Action = "Hotkey"; Parameter = "Win+S"; Icon = "search" },
             @{ Label = "GMAIL"; Action = "OpenWebsite"; Parameter = "https://mail.google.com"; Icon = "mail" },
-            @{ Label = "GITHUB"; Action = "OpenWebsite"; Parameter = "https://github.com"; Icon = "code" },
+            @{ Label = "GITHUB"; Action = "OpenWebsite"; Parameter = "https://github.com"; Icon = "git-branch" },
             @{ Label = "CHATGPT"; Action = "OpenWebsite"; Parameter = "https://chatgpt.com"; Icon = "message-circle" },
-            @{ Label = "RESERVED"; Action = "None"; Parameter = ""; Icon = "circle" }
+            @{ Label = "RESERVED"; Action = "None"; Parameter = ""; Icon = $null }
         )
     } elseif ($item.Id -eq "star-citizen-cockpit") {
         @(
@@ -350,7 +350,7 @@ foreach ($item in $profiles) {
         $expectedAction = if ($expected.ContainsKey("Action")) { $expected.Action } else { "Hotkey" }
         $expectedParameter = if ($expected.ContainsKey("Parameter")) { $expected.Parameter } else { $expected.Hotkey }
         $expectedImage = if ($item.Id -eq "windows-controls") {
-            "lucide:$($expected.Icon)"
+            if ($i -eq 14) { $null } else { "lucide:$($expected.Icon)" }
         } elseif ($item.Id -eq "star-citizen-cockpit") {
             "masterhub-asset:StarCitizen/Ship_Controls/$($shipArtwork[$i])"
         } else {
