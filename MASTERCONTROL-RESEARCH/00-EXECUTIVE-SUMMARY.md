@@ -2,7 +2,7 @@
 
 **Research date:** 2026-12-18  
 **Scope:** public CIG documentation, community control guides, current telemetry references, open-source integrations, and commercial smart-deck implementations.  
-**Status:** Initial evidence-backed research packet. Hardware-specific claims require hands-on validation.
+**Status:** Completed curated research pass; physical hardware/game validation remains a separate gate.
 
 ## Findings that materially change our design
 
@@ -46,3 +46,34 @@ Never let a display inference silently become a command. Every action needs a kn
 ## Source key
 
 See [13-SOURCE-REGISTER.md](13-SOURCE-REGISTER.md) for URLs, dates, evidence levels, and limitations.
+
+## Final research pass — important corrections and additional evidence (2026-12-18)
+
+This is the completed curated research pass across RSI Knowledge Base/Community Hub/Spectrum-indexed material, Reddit, YouTube, GitHub source code, hardware SDKs, and current third-party product documentation. It is broader than the initial packet, but it is not a claim that every post or video ever published has been reviewed. The coverage ledger and exact limitations are in [15-RESEARCH-COVERAGE-AND-VALIDATION.md](15-RESEARCH-COVERAGE-AND-VALIDATION.md).
+
+### The most important correction: telemetry is build-dependent and presently unavailable on the latest tested PTU builds
+
+The phrase “Star Citizen exposes a live local telemetry stream” needs a compatibility qualifier. The public GameGlass reference currently reports LIVE 4.10.3 active and PTU 5.0 disabled. SC Telemetry Deck's build-by-build tests report that the local gRPC service worked on earlier 5.0 PTU builds, but stopped registering on builds 13273298 and 13284307; the latter was tested Dec. 11, 2026. The game reads the telemetry settings but no service listens on port 2942. [S17][S18][S19]
+
+Therefore:
+- The 152-field reference is a schema/catalogue, not a promise that all 152 values are available in every channel/build.
+- Do not use the old “5.0 and later” enablement instructions as proof that the endpoint is running.
+- Runtime detection must confirm the service registration/port and actual stream, not merely the presence of a config flag.
+- Do not make the product appear broken when the game build has disabled the endpoint; show “game telemetry unavailable on this build” with a diagnostic reason.
+- The trigger-action RPC is not a generally available production interface. It was observed on earlier 5.0 PTU builds, while the later tested builds did not start the service. Keep the current keyboard-binding path as the dependable fallback. [S18][S19]
+
+### The MasterHUB SDK situation is more promising than the initial packet suggested — but not ready-made
+
+An unofficial Rust SDK, CoolTEK, now explicitly lists MasterHUB support as “partial.” Its code identifies the 15-key IPS, 5-fader, 3-knob, 2-roller, main dial IPS, and base modules by USB product ID. It can open HID devices, read serial numbers, and switch the 15-key and dial modules into software mode. It does not yet implement the complete input/output surface needed by MasterControl: key image transfer, key event decoding, RGB control, fader/knob/roller input handling, or dial-screen rendering. It is dual MIT/Apache-2.0. This is a useful protocol/USB reference and potential starting point, not a drop-in driver. [S20]
+
+### The hardware research corrects a common “more buttons is always better” assumption
+
+The best DIY examples repeatedly use tactile controls for high-frequency operations, guarded switches for dangerous functions, and screens for context/status. A 2025 low-cost build used wood, USB encoder boards, and laser-cut labels; a separate 2025 build used a Pro Mini and MMJoy2. A 2024 Drake startup panel used a Pro Micro and Arduino joystick library. These builds demonstrate that a practical panel can be made from inexpensive parts, but many are keyboard/HID-only and do not have authoritative game-state feedback. [S21][S22][S23][S24]
+
+### Power/fader interpretation
+
+Do not confuse six directional shield faces with six ship-power pools. Current reference key maps list three principal power-priority controls (weapons, thrusters/engines, shields) and six directional shield-rebalance commands. The current MasterControl design's six detent states (0–5) are a discrete control range for a selected target; they are not six independent systems. Current telemetry exposes on/off component flags and warning states, but not the numeric power-allocation value needed to synchronize an absolute slider position. [S25][S26][S27]
+
+### Final recommendation
+
+Proceed with MasterControl as a reliable local hardware/input layer plus optional telemetry enrichment, not as a telemetry-dependent cockpit. Keep the five faders relative and explicitly disengageable; use the dial for page/context navigation; keep the role selectors manual-first with telemetry assistance only when a field is present and fresh; and treat both rollers and knob 3 as intentionally unassigned until a verified use case appears.
