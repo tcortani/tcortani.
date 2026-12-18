@@ -17,6 +17,8 @@ $coordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Prof
 $roleCoordinatorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/StarCitizenRoleSelectionCoordinator.cs") -Raw
 $appSettingsSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Profiles/AppSettingsModel.cs") -Raw
 $starCitizenViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.StarCitizen.cs") -Raw
+$knobViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/KnobItemViewModel.cs") -Raw
+$knobInspectorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Inspector/KnobInspectorView.axaml") -Raw
 $slidersViewSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Canvas/SlidersModuleView.axaml") -Raw
 $keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
 $smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
@@ -41,6 +43,13 @@ if ($faderSource -notmatch "IsStarCitizenForeground" -or $faderSource -notmatch 
 }
 if ($profileLoadSource -notmatch "targetSlider.SetTarget\(s.TargetType, s.TargetProcessName" -or $profileLoadSource -match "targetSlider.SelectedTarget = s.DisplayTarget") {
     throw "Loading a profile must preserve the typed fader target and Star Citizen hotkey payload."
+}
+if ($knobViewModelSource -notmatch "CONTEXTUAL ROLE SELECTOR" -or
+    $knobViewModelSource -notmatch "BIND REQUIRED" -or
+    $knobInspectorSource -notmatch "AllRotateActions" -or
+    $knobInspectorSource -notmatch "AllPressActions" -or
+    $knobInspectorSource -notmatch "PressActionParameter") {
+    throw "Knob 3 must expose a configurable supported action and visibly report BIND REQUIRED until configured; knobs 1 and 2 retain contextual role selection."
 }
 if ($roleCoordinatorSource -notmatch "PreviewJob" -or $roleCoordinatorSource -notmatch "ConfirmJob" -or
     $roleCoordinatorSource -notmatch "PreviewStation" -or $roleCoordinatorSource -notmatch "ConfirmStation" -or
