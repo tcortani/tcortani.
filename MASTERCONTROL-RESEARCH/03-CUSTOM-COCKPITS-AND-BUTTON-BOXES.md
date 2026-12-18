@@ -42,3 +42,8 @@ Do not copy a cockpit's appearance without understanding its input path, game bi
 4. Reuse old PSUs for low-voltage LED lighting only with appropriate regulation, fusing, and safe wiring.
 5. Keep a tactile path for high-frequency controls; do not make every action a touchscreen target.
 6. Modular, magnetic or rail-mounted controls reduce rework when the game changes.
+
+
+## Additional cockpit video demonstration
+
+UndeadParrot's May 5, 2022 video documents a 3D-printed and laser-engraved button-box panel: CAD design, print, finishing, engraving, LEDs, switch assembly and cockpit connection. It is an end-to-end example of a custom physical panel rather than just a finished cockpit photo. [S54]
