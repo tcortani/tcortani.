@@ -24,7 +24,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/01_MOBIGLAS.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/01_MOBIGLAS.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -43,7 +43,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/02_STARMAP.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/02_STARMAP.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -62,7 +62,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/03_COMMS.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/03_COMMS.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -81,7 +81,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/04_CAMERA.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/04_CAMERA.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -100,7 +100,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/05_LANDING.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/05_LANDING.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -119,7 +119,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/06_VTOL.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/06_VTOL.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -138,7 +138,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/07_LIGHTS.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/07_LIGHTS.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -157,7 +157,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/08_DECOUPLE.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/08_DECOUPLE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -176,7 +176,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/09_NAV_MODE.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/09_NAV_MODE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -195,7 +195,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/10_CHAFF.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/10_CHAFF.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -214,7 +214,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/11_DECOY.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/11_DECOY.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -233,7 +233,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/12_GIMBAL.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/12_GIMBAL.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -252,7 +252,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/13_POWER.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/13_POWER.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -271,7 +271,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/14_ENGINES.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/14_ENGINES.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     },
@@ -290,7 +290,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/15_SHIELDS.png",
+      "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/15_SHIELDS.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#00A8FF"
     }
@@ -412,7 +412,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/01_MOBIGLAS.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/01_MOBIGLAS.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -431,7 +431,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/02_STARMAP.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/02_STARMAP.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -450,7 +450,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/03_COMMS.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/03_COMMS.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -469,7 +469,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/04_CAMERA.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/04_CAMERA.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -488,7 +488,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/05_LANDING.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/05_LANDING.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -507,7 +507,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/06_VTOL.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/06_VTOL.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -526,7 +526,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/07_LIGHTS.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/07_LIGHTS.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -545,7 +545,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/08_DECOUPLE.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/08_DECOUPLE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -564,7 +564,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/09_NAV_MODE.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/09_NAV_MODE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -583,7 +583,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/10_CHAFF.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/10_CHAFF.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -602,7 +602,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/11_DECOY.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/11_DECOY.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -621,7 +621,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/12_GIMBAL.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/12_GIMBAL.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -640,7 +640,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/13_POWER.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/13_POWER.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -659,7 +659,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/14_ENGINES.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/14_ENGINES.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         },
@@ -678,7 +678,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Ship_Controls/15_SHIELDS.png",
+          "ImagePath": "masterhub-asset:StarCitizen/star-citizen-cockpit/15_SHIELDS.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#00A8FF"
         }
