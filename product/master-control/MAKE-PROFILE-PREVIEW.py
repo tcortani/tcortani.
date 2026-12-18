@@ -81,21 +81,17 @@ def render_profile(profile, assets_root: Path, icons, output: Path):
                     raise KeyError(f'{profile["Id"]} key {index+1}: missing Lucide icon {name}')
                 glyph = icon_bitmap(name, icons, key_size)
                 tile.alpha_composite(glyph, (0, 0))
-            # Match the app's default Hotkey title and configured subtitle.
-            title_text = "⌨"
+            # Empty CustomTitle is intentional: the production renderer suppresses
+            # its action-icon fallback when the configured value is an empty string.
+            # Only the configured subtitle is shown on these vector-icon keys.
             label = (key.get("CustomSubtitle") or "").upper()
             td = ImageDraw.Draw(tile)
-            centered(td, (8, 16, key_size-8, 54), title_text, font(22, True), "#EAF1F8")
             if label:
                 label_size = 17 if len(label) <= 10 else 14 if len(label) <= 14 else 11
                 centered(td, (4, 108, key_size-4, 137), label, font(label_size, True),
-                         key.get("TextColorHex") or accent)
+                         key.get("SubtitleColorHex") or key.get("TextColorHex") or accent)
             tile = tile.convert("RGBA")
             image.paste(tile, (x, y), tile)
-
-        # Number tabs are preview-only indexing, outside the rendered key surface.
-        draw.rounded_rectangle((x+5, y+5, x+29, y+27), radius=6, fill=accent)
-        centered(draw, (x+5, y+5, x+29, y+27), index+1, font(12, True), "#071019")
 
     footer_y = header + 3 * key_size + 2 * gap + 14
     draw.text((margin, footer_y), "FADERS", font=font(12, True), fill=accent)
