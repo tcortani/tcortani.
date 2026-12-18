@@ -171,8 +171,22 @@ def render_profile(profile, assets_root: Path, icons, output: Path):
     image.save(output)
 
 
+def profile_key_label(key):
+    subtitle = (key.get("CustomSubtitle") or "").strip()
+    if subtitle:
+        return subtitle.upper()
+    image_path = (key.get("ImagePath") or "").strip()
+    if image_path.startswith("masterhub-asset:"):
+        filename = Path(image_path.split(":", 1)[1]).stem
+        # Artwork-backed controls carry their human-readable label in both the
+        # embedded image and its stable filename (for example 05_LANDING).
+        return filename.split("_", 1)[-1].replace("_", " ").upper()
+    parameter = (key.get("ActionParameter") or "").strip()
+    return parameter.upper() or "UNLABELLED"
+
+
 def render_gallery(profiles, output: Path):
-    w, h = 1500, 980
+    w, h = 1500, 1080
     image = Image.new("RGB", (w, h), "#0B1018")
     draw = ImageDraw.Draw(image)
     draw.text((55, 42), "MASTER CONTROL — PROFILE SYSTEM",
@@ -181,19 +195,19 @@ def render_gallery(profiles, output: Path):
               font=font(19), fill="#92A3B8")
     for i, profile in enumerate(profiles):
         col, row = i % 3, i // 3
-        x, y = 55 + col*475, 160 + row*205
+        x, y = 55 + col*475, 160 + row*225
         accent = profile["LedColorHex"]
-        draw.rounded_rectangle((x, y, x+440, y+170), radius=18,
+        draw.rounded_rectangle((x, y, x+440, y+195), radius=18,
                                fill="#111A25", outline=accent, width=3)
-        draw.text((x+22, y+22), profile["Name"], font=font(19, True), fill=accent)
-        draw.text((x+22, y+58), f'15 keys  |  5 faders  |  {accent}',
-                  font=font(15), fill="#EAF1F8")
-        labels = "  /  ".join((k.get("CustomSubtitle") or k.get("Action") or "ARTWORK")
-                             for k in profile["Keys"][:5])
-        draw.text((x+22, y+105), labels[:54], font=font(13), fill="#92A3B8")
-        labels2 = "  /  ".join((k.get("CustomSubtitle") or k.get("Action") or "ARTWORK")
-                              for k in profile["Keys"][5:10])
-        draw.text((x+22, y+132), labels2[:54], font=font(13), fill="#92A3B8")
+        draw.text((x+22, y+18), profile["Name"], font=font(18, True), fill=accent)
+        draw.text((x+22, y+49), f'15 keys  |  5 faders  |  {accent}',
+                  font=font(14), fill="#EAF1F8")
+        keys = profile["Keys"]
+        for line in range(3):
+            first = line * 5
+            labels = "  /  ".join(profile_key_label(k) for k in keys[first:first+5])
+            draw.text((x+22, y+91+line*27), labels[:58],
+                      font=font(12), fill="#92A3B8")
     output.parent.mkdir(parents=True, exist_ok=True)
     image.save(output)
 
