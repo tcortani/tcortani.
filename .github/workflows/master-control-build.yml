@@ -62,6 +62,8 @@ jobs:
 
       - name: Validate product profiles and source integration
         run: ./product/master-control/TEST-PROFILES.ps1
+      - name: Enforce complete new-generation artwork manifest and assets
+        run: python ./product/master-control/VALIDATE-ARTWORK.py --manifest ./product/master-control/Artwork/ARTWORK-MANIFEST.json --profiles-dir ./product/master-control/Profiles --assets-root ./product/master-control/assets
 
       - name: Test profile install and clean-install preservation
         run: ./product/master-control/TEST-INSTALL-PROFILES.ps1 -BundlePath ./product/master-control
