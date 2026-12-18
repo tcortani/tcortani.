@@ -9,7 +9,7 @@ Enablement described by that reference:
 - 5.0 and later: `user.cfg` lines `server.game.telemetry.enabled = 1` and optionally `server.game.telemetry.debug.displayinfo = 1`.
 - Stream endpoint: localhost port 2942. [S2]
 
-An RSI Community Hub post also describes the telemetry interface as local to the PC, with values remaining local and blank/absent when the game does not provide them. [S14]
+An RSI Community Hub post also describes the telemetry interface as local to the PC, with values remaining local and blank/absent when the game does not provide them. [S13]
 
 ## Schema and action API
 
