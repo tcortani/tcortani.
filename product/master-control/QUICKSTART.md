@@ -58,11 +58,13 @@ Personal Controls' INTERACT key is configured as a 500 ms hold. Confirm that hol
 
 | Fader | Increase hotkey | Decrease hotkey |
 |---|---|---|
-| Weapons | F5 | Alt+F5 |
-| Speed limiter | Alt+F8 | Alt+F9 |
-| Acceleration limiter | Alt+F10 | Alt+F11 |
+| Engines | F6 | Left Alt+F6 |
+| Shields | F7 | Left Alt+F7 |
+| Weapons | F5 | Left Alt+F5 |
+| Speed limiter | Left Alt+Wheel Up | Left Alt+Wheel Down |
+| Acceleration limiter | Right Alt+Wheel Up | Right Alt+Wheel Down |
 
-Engines and Shields remain on their dedicated LCD keys, not faders. These faders are not analog axes and do not read the game's current setting back. Moving across detents sends the configured increase/decrease hotkey or modified mouse-wheel event once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application.
+Engines and Shields are now assigned to faders; their dedicated LCD keys remain separate on/off controls. These faders are not analog axes and do not read the game's current setting back. Moving across detents sends the configured increase/decrease hotkey or modified mouse-wheel event once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application.
 
 **Windows Controls** faders are assigned to master output, microphone input, foreground-app volume, other-app audio, and Spotify volume. The Spotify fader only affects Spotify when it has an active audio session.
 
