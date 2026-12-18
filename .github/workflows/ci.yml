@@ -5,10 +5,12 @@ on:
     branches:
       - master
       - feature/star-citizen-studio-overhaul
+      - master-control-2.0/execution
   pull_request:
     branches:
       - master
       - feature/star-citizen-studio-overhaul
+      - master-control-2.0/execution
   workflow_dispatch:
 
 permissions:
