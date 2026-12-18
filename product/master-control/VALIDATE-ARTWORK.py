@@ -80,14 +80,22 @@ def main() -> None:
     seen_pixels: dict[str, str] = {}
     completed = 0
 
+    # Validate the shipped set by manifest identity, while allowing unrelated user-created profiles.
+    shipped_names = {f"{item.get('id', '')}.json" for item in profiles}
     profile_files = sorted(args.profiles_dir.glob("*.json"))
-    if len(profile_files) != EXPECTED_PROFILES:
-        fail(f"profile directory contains {len(profile_files)} JSON profiles; expected exactly 11")
+    for candidate in profile_files:
+        if candidate.name in shipped_names:
+            continue
+        custom = read_json(candidate)
+        custom_id = custom.get("Id")
+        if custom_id in {item.get("id") for item in profiles}:
+            fail(f"custom profile {candidate.name} shadows a shipped profile identity: {custom_id}")
 
     for spec in profiles:
         profile_id = spec.get("id", "")
-        if not profile_id or profile_id in seen_ids:
-            fail(f"missing or duplicate profile id: {profile_id!r}")
+        if (not profile_id or profile_id in seen_ids or Path(profile_id).name != profile_id
+                or "/" in profile_id or "\\" in profile_id):
+            fail(f"missing, unsafe, or duplicate profile id: {profile_id!r}")
         seen_ids.add(profile_id)
 
         key_specs = spec.get("keys", [])
@@ -149,7 +157,7 @@ def main() -> None:
             completed += 1
 
     if len(seen_ids) != EXPECTED_PROFILES:
-        fail("profile identity count is not 11")
+        fail("manifest shipped profile identity count is not 11")
     if len(seen_assets) != EXPECTED_ASSETS or completed != EXPECTED_ASSETS:
         fail(f"validated {completed} assets; expected exactly 165")
 
