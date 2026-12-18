@@ -16,7 +16,7 @@
 
 | Priority | Recommendation | Reason |
 |---|---|---|
-| P0 | Build a version-aware local telemetry adapter and diagnostic screen | It is the strongest route to accurate dynamic keys and dial telemetry. |
+| P0 | Harden the existing telemetry adapter with runtime build detection, schema discovery and a diagnostic screen | It is the strongest route to accurate dynamic keys and dial telemetry. |
 | P0 | Separate read-only telemetry from game-action dispatch | Different trust, failure, and compatibility requirements. |
 | P0 | Verify 5.0 action RPC availability against actual target build | Potentially replaces fragile simulated input for supported actions. |
 | P1 | Automatic context switching with manual override | Proven by current commercial cockpit implementations. |
