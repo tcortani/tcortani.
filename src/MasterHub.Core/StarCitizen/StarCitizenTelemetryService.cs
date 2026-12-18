@@ -73,10 +73,11 @@ internal sealed class StarCitizenTelemetryAccumulator
         bool weaponsFresh = IsFresh(_weaponsAt, now);
         bool actorFresh = IsFresh(_actorAt, now);
         bool gameFresh = IsFresh(_gameAt, now);
+        bool anySectionFresh = vehicleFresh || weaponsFresh || actorFresh || gameFresh;
         var incoming = frame.Snapshot;
 
         _latest = new StarCitizenTelemetrySnapshot(
-            StarCitizenTelemetryStatus.Live,
+            anySectionFresh ? StarCitizenTelemetryStatus.Live : StarCitizenTelemetryStatus.Connected,
             now,
             vehicleFresh ? (incoming.ShipName ?? _latest.ShipName) : null,
             vehicleFresh ? (incoming.ShipClass ?? _latest.ShipClass) : null,
