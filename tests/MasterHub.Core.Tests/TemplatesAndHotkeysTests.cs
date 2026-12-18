@@ -185,12 +185,17 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     {
         public List<string> Events { get; } = new();
         public bool ThrowOnMain { get; set; }
+        public bool ThrowOnMainUp { get; set; }
         public void Down(byte vk, bool extended, bool scanCode)
         {
             if (ThrowOnMain && vk == (byte)'A') throw new InvalidOperationException("boom");
             Events.Add($"down:{vk:X2}:{(scanCode ? "scan" : "vk")}{(extended ? ":ext" : "")}");
         }
-        public void Up(byte vk, bool extended, bool scanCode) => Events.Add($"up:{vk:X2}:{(scanCode ? "scan" : "vk")}{(extended ? ":ext" : "")}");
+        public void Up(byte vk, bool extended, bool scanCode)
+        {
+            if (ThrowOnMainUp && vk == (byte)'A') throw new InvalidOperationException("key-up boom");
+            Events.Add($"up:{vk:X2}:{(scanCode ? "scan" : "vk")}{(extended ? ":ext" : "")}");
+        }
     }
 
     [Fact]
@@ -241,6 +246,34 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
         Assert.Throws<InvalidOperationException>(() => new HotkeySender(keyboard, _ => { }).Send("Ctrl+A", HotkeySendMode.ForGames));
 
         Assert.Equal(new[] { "down:11:scan", "up:11:scan" }, keyboard.Events);   // no stuck Ctrl
+    }
+
+    [Fact]
+    public void MainKeyReleaseFailure_DoesNotPreventModifierReleaseAttempts()
+    {
+        var keyboard = new FakeKeyboard { ThrowOnMainUp = true };
+
+        Assert.Throws<InvalidOperationException>(() => new HotkeySender(keyboard, _ => { }).Send("Ctrl+A", HotkeySendMode.ForGames));
+
+        Assert.Contains("down:41:scan", keyboard.Events);
+        Assert.Contains("up:11:scan", keyboard.Events);
+    }
+
+    [Fact]
+    public void DelayFailure_AfterMainKeyDown_AttemptsToReleaseMainAndModifiers()
+    {
+        var keyboard = new FakeKeyboard();
+        int delays = 0;
+        var sender = new HotkeySender(keyboard, _ =>
+        {
+            delays++;
+            if (delays == 2) throw new InvalidOperationException("delay boom");
+        });
+
+        Assert.Throws<InvalidOperationException>(() => sender.Send("Ctrl+A", HotkeySendMode.ForGames));
+
+        Assert.Contains("up:41:scan", keyboard.Events);
+        Assert.Contains("up:11:scan", keyboard.Events);
     }
 
     [Fact]

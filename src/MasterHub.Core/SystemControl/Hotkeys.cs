@@ -144,27 +144,43 @@ public sealed class HotkeySender
         int hold = Math.Clamp(holdMs <= 0 ? DefaultHoldMs : holdMs, MinHoldMs, MaxHoldMs);
 
         var pressed = new List<byte>();
+        Exception? sendError = null;
         try
         {
             foreach (byte mod in combo.Modifiers)
             {
-                _keyboard.Down(mod, HotkeyParser.IsExtended(mod), scan);
+                // Track before sending: even a partially failed native call must get a release attempt.
                 pressed.Add(mod);
+                _keyboard.Down(mod, HotkeyParser.IsExtended(mod), scan);
             }
             _sleep(15);
 
             if (combo.MainKey != 0)
             {
+                pressed.Add(combo.MainKey);
                 _keyboard.Down(combo.MainKey, HotkeyParser.IsExtended(combo.MainKey), scan);
                 _sleep(hold);
                 _keyboard.Up(combo.MainKey, HotkeyParser.IsExtended(combo.MainKey), scan);
+                pressed.Remove(combo.MainKey);
             }
             _sleep(15);
         }
+        catch (Exception ex)
+        {
+            sendError = ex;
+            throw;
+        }
         finally
         {
-            // never leave a modifier "stuck" after an exception
-            for (int i = pressed.Count - 1; i >= 0; i--) _keyboard.Up(pressed[i], HotkeyParser.IsExtended(pressed[i]), scan);
+            // Attempt every release even if one native key-up call fails. Preserve the original
+            // send failure; otherwise surface a cleanup failure instead of silently succeeding.
+            Exception? releaseError = null;
+            for (int i = pressed.Count - 1; i >= 0; i--)
+            {
+                try { _keyboard.Up(pressed[i], HotkeyParser.IsExtended(pressed[i]), scan); }
+                catch (Exception ex) { releaseError ??= ex; }
+            }
+            if (sendError == null && releaseError != null) throw releaseError;
         }
         return true;
     }
