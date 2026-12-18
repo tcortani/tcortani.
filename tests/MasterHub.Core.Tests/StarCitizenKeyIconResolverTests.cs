@@ -42,6 +42,26 @@ public sealed class StarCitizenKeyIconResolverTests
         Assert.Equal(expected, StarCitizenKeyIconResolver.Resolve(label, snapshot));
     }
 
+
+    [Theory]
+    [InlineData("LANDING", "N")]
+    [InlineData("VTOL", "K")]
+    [InlineData("NAV MODE", "B")]
+    [InlineData("ENGINES", "I")]
+    [InlineData("SHIELDS", "O")]
+    public void ArtworkBackedShipKeys_AreFoundWithoutSubtitleOverlays(string label, string hotkey)
+    {
+        Assert.True(StarCitizenKeyIconResolver.MatchesControlLabel(label, "", hotkey));
+        Assert.False(StarCitizenKeyIconResolver.MatchesControlLabel("PRIMARY", "", hotkey));
+    }
+
+    [Fact]
+    public void ExistingSubtitleLabels_RemainThePreferredMatch()
+    {
+        Assert.True(StarCitizenKeyIconResolver.MatchesControlLabel("LANDING", "landing", "N"));
+        Assert.False(StarCitizenKeyIconResolver.MatchesControlLabel("VTOL", "LANDING", "K"));
+    }
+
     [Fact]
     public void UnknownOrUnavailableTelemetry_DoesNotOverrideProfileIcon()
     {
