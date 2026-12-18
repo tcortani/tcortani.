@@ -1,13 +1,14 @@
 # Star Citizen profiles
 
-The Windows installer installs Windows Controls and both Star Citizen profiles automatically. The optional `Master-Control-Profiles.zip` can update the profiles without reinstalling the application.
+All eleven profile JSONs (Windows Controls plus ten Star Citizen profiles) are bundled in the Windows installer and portable package. A separate profile ZIP is not required.
 
-1. Extract the profile bundle.
-2. Close Master Control.
-3. Run `INSTALL-PROFILES.ps1`.
-4. Open Master Control. **Ship Controls** is the Star Citizen Home/default profile; **Windows Controls** is the active desktop runtime profile. When `StarCitizen.exe` is foreground, **Personal Controls** activates automatically. Press the dial to switch between Personal Controls and **Ship Controls**.
+For a manual profile update from the product source bundle:
 
-The script is for a clean setup: it archives the existing `%APPDATA%\MasterHub` folder to a timestamped backup, then installs all three profiles and initializes Windows Controls as active. It does not import old settings or profiles.
+1. Close Master Control.
+2. Run `INSTALL-PROFILES.ps1` to add missing profiles while preserving existing profile customizations and settings.
+3. Use `INSTALL-PROFILES.ps1 -CleanInstall` only when you deliberately want a fresh setup; it archives the existing `%APPDATA%\MasterHub` folder to a timestamped backup, installs all eleven defaults, and initializes Windows Controls as active. It does not import old settings or profiles.
+
+Open Master Control. **Ship Controls** is the Star Citizen Home/default profile; **Windows Controls** is the active desktop runtime profile. When `StarCitizen.exe` is foreground, **Personal Controls** activates automatically. The main dial selects vehicle/profile context; Knob 1 previews/confirms a job and Knob 2 previews/confirms a crew station.
 
 **Before use:** verify every configured key against the current in-game Keybindings screen. The profile files contain intended mappings, not automatic detection of your personal keybinds.
 
