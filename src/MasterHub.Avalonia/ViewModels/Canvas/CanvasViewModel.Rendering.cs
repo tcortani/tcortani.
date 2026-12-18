@@ -65,9 +65,10 @@ public partial class CanvasViewModel
 
             var key = Keys[keyIndex];
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
-            string effectiveMedia = !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
-                ? key.TelemetryImagePath
-                : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath;
+            string effectiveMedia = MediaPaths.ResolveForRendering(
+                !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                    ? key.TelemetryImagePath
+                    : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath);
 
             if (!MediaValidationService.IsAnimatedOrVideo(effectiveMedia)) return;
 
@@ -97,9 +98,10 @@ public partial class CanvasViewModel
         try
         {
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
-            string effectiveMedia = !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
-                ? key.TelemetryImagePath
-                : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath;
+            string effectiveMedia = MediaPaths.ResolveForRendering(
+                !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                    ? key.TelemetryImagePath
+                    : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath);
 
             string effectiveFit = (isStateActive && key.HasActiveImage)
                 ? key.ActiveImageFitMode
@@ -154,11 +156,13 @@ public partial class CanvasViewModel
                     effectiveSubtitle,
                     key.RenderBackgroundHex,
                     key.RenderTextColorHex,
-                    !string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.TelemetryImagePath : key.ImagePath,
+                    effectiveMedia,
                     key.FontFamily,
                     key.FontSize,
                     key.IsPressed,
-                    string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.ActiveImagePath : "",
+                    string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                        ? MediaPaths.ResolveForRendering(key.ActiveImagePath)
+                        : "",
                     string.IsNullOrWhiteSpace(key.TelemetryImagePath) && key.IsActiveToggleState,
                     key.RenderSubtitleColorHex,
                     key.IsBold,
@@ -205,7 +209,8 @@ public partial class CanvasViewModel
                 jpeg = ButtonImageRenderer.RenderStreamDeckKeyJpeg(
                     pluginImageJpeg: key.PluginDynamicImageBytes,
                     title: effectiveTitle,
-                    fallbackImagePath: !string.IsNullOrEmpty(key.PluginStateImagePath) ? key.PluginStateImagePath : key.ImagePath,
+                    fallbackImagePath: MediaPaths.ResolveForRendering(
+                        !string.IsNullOrEmpty(key.PluginStateImagePath) ? key.PluginStateImagePath : key.ImagePath),
                     isPressed: key.IsPressed,
                     fontFamily: !string.IsNullOrWhiteSpace(key.TitleFontFamily) ? key.TitleFontFamily : key.FontFamily,
                     fontSize: key.TitleFontSize > 0 ? key.TitleFontSize : key.FontSize,
