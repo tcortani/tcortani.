@@ -115,3 +115,11 @@ jobs:
             D:\a\master-control-src\Master-Control-Portable-2.0.0-dev.zip
           if-no-files-found: error
           retention-days: 90
+
+      - name: Upload actual artwork contact sheets
+        uses: actions/upload-artifact@v4
+        with:
+          name: Master-Control-Artwork-Contact-Sheets
+          path: artwork-contact-sheets/*.png
+          if-no-files-found: error
+          retention-days: 90
