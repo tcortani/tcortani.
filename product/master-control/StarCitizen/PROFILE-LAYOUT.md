@@ -68,17 +68,15 @@ These are the configured profile bindings. Check the in-game Keybindings menu if
 
 ## Five faders
 
-The Ship Controls profile assigns five faders as 10-detent keyboard controls. They send one configured increase/decrease hotkey per detent crossed; they are **not analog axes**, do not transmit a continuous value, and do not read the game's current value back into the fader. Input is gated so hotkeys are sent only while Star Citizen is the foreground application.
+The Ship Controls profile assigns three of its five physical faders as 10-detent relative keyboard controls; two positions remain unassigned. Each detent crossed sends one configured increase/decrease hotkey. These are **not analog axes**, do not transmit a continuous value, and do not read the game's current value back. Input is gated so hotkeys are sent only while Star Citizen is the foreground application.
 
 | Fader | Increase | Decrease |
 |---|---|---|
-| Engines | F6 | Alt+F6 |
-| Shields | F7 | Alt+F7 |
 | Weapons | F5 | Alt+F5 |
 | Speed limiter | Alt+F8 | Alt+F9 |
 | Acceleration limiter | Alt+F10 | Alt+F11 |
 
-Personal Controls leaves all five faders unassigned. These hotkeys must match the bindings configured in Star Citizen before use. Test each one with a small movement in a safe situation.
+Engines and Shields remain on their dedicated LCD keys. Personal Controls exposes role-specific candidate labels, but those controls remain **BIND REQUIRED** until verified against the installed game configuration; Fader 3 remains unassigned. Test assigned faders with a small movement in a safe situation.
 
 ## Knobs and rollers
 
