@@ -9,7 +9,9 @@ public sealed class StarCitizenFaderPickupState
 {
     public const int DisengageThreshold = 5;
     public const int EngageThreshold = 8;
-    private const int DetentPercent = 10;
+    // Six game-aligned power levels (0..5) across the physical fader's full travel.
+    // Five transitions are available; the bottom OFF zone remains separate.
+    private const int DetentPercent = 20;
     private const int DetentHysteresisPercent = 2;
 
     private bool _engaged;
@@ -45,7 +47,7 @@ public sealed class StarCitizenFaderPickupState
         // Add a 2% dead band around each detent boundary. A small sensor fluctuation
         // cannot repeatedly emit increase/decrease inputs while the fader rests on an edge.
         int detent = _lastDetent.Value;
-        while (detent < 10 &&
+        while (detent < 5 &&
                value >= detent * DetentPercent + (DetentPercent / 2) + DetentHysteresisPercent)
         {
             detent++;
@@ -68,5 +70,5 @@ public sealed class StarCitizenFaderPickupState
     }
 
     private static int ToDetent(int percent) =>
-        Math.Clamp((int)Math.Round(percent / (double)DetentPercent), 0, 10);
+        Math.Clamp((int)Math.Round(percent / (double)DetentPercent), 0, 5);
 }

@@ -26,6 +26,7 @@ using MasterHub.Core.Monitoring;
 using MasterHub.Core.Profiles;
 using MasterHub.Core.Razer;
 using MasterHub.Core.Rendering;
+using MasterHub.Core.StarCitizen;
 using MasterHub.Core.SystemControl;
 using MasterHub.Core.Wooting;
 using MasterHub.Core.Localization;
@@ -64,9 +65,10 @@ public partial class CanvasViewModel
 
             var key = Keys[keyIndex];
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
-            string effectiveMedia = !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
-                ? key.TelemetryImagePath
-                : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath;
+            string effectiveMedia = MediaPaths.ResolveForRendering(
+                !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                    ? key.TelemetryImagePath
+                    : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath);
 
             if (!MediaValidationService.IsAnimatedOrVideo(effectiveMedia)) return;
 
@@ -96,9 +98,15 @@ public partial class CanvasViewModel
         try
         {
             bool isStateActive = (key.IsActiveToggleState || key.IsPressed);
-            string effectiveMedia = !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
-                ? key.TelemetryImagePath
-                : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath;
+            string effectiveMedia = MediaPaths.ResolveForRendering(
+                !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                    ? key.TelemetryImagePath
+                    : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath);
+            string renderBaseImagePath = MediaPaths.ResolveForRendering(
+                !string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.TelemetryImagePath : key.ImagePath);
+            string renderActiveImagePath = string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                ? MediaPaths.ResolveForRendering(key.ActiveImagePath)
+                : "";
 
             string effectiveFit = (isStateActive && key.HasActiveImage)
                 ? key.ActiveImageFitMode
@@ -138,6 +146,14 @@ public partial class CanvasViewModel
                 ? (!string.IsNullOrEmpty(activeSubtitle) ? activeSubtitle : baseSubtitle)
                 : baseSubtitle;
 
+            // Artwork-backed Ship Controls intentionally have no static subtitle. When live telemetry
+            // replaces that artwork with a state icon, restore only the matching control label so the
+            // physical key remains identifiable. Never overlay labels on the normal embedded artwork.
+            effectiveSubtitle = StarCitizenKeyIconResolver.ResolveTelemetryOverrideLabel(
+                telemetryImageActive: !string.IsNullOrWhiteSpace(key.TelemetryImagePath),
+                configuredSubtitle: effectiveSubtitle,
+                actionParameter: key.ActionParameter);
+
             byte[] RenderCustom() => ButtonImageRenderer.RenderCustomKeyJpeg(
                     key.AssignedAction,
                     key.Number,
@@ -145,11 +161,11 @@ public partial class CanvasViewModel
                     effectiveSubtitle,
                     key.RenderBackgroundHex,
                     key.RenderTextColorHex,
-                    !string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.TelemetryImagePath : key.ImagePath,
+                    renderBaseImagePath,
                     key.FontFamily,
                     key.FontSize,
                     key.IsPressed,
-                    string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.ActiveImagePath : "",
+                    renderActiveImagePath,
                     string.IsNullOrWhiteSpace(key.TelemetryImagePath) && key.IsActiveToggleState,
                     key.RenderSubtitleColorHex,
                     key.IsBold,
@@ -196,7 +212,8 @@ public partial class CanvasViewModel
                 jpeg = ButtonImageRenderer.RenderStreamDeckKeyJpeg(
                     pluginImageJpeg: key.PluginDynamicImageBytes,
                     title: effectiveTitle,
-                    fallbackImagePath: !string.IsNullOrEmpty(key.PluginStateImagePath) ? key.PluginStateImagePath : key.ImagePath,
+                    fallbackImagePath: MediaPaths.ResolveForRendering(
+                        !string.IsNullOrEmpty(key.PluginStateImagePath) ? key.PluginStateImagePath : key.ImagePath),
                     isPressed: key.IsPressed,
                     fontFamily: !string.IsNullOrWhiteSpace(key.TitleFontFamily) ? key.TitleFontFamily : key.FontFamily,
                     fontSize: key.TitleFontSize > 0 ? key.TitleFontSize : key.FontSize,

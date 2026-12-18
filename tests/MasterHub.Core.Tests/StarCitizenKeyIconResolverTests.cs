@@ -42,6 +42,74 @@ public sealed class StarCitizenKeyIconResolverTests
         Assert.Equal(expected, StarCitizenKeyIconResolver.Resolve(label, snapshot));
     }
 
+
+    [Theory]
+    [InlineData("N", "LANDING")]
+    [InlineData("K", "VTOL")]
+    [InlineData("B", "NAV MODE")]
+    [InlineData("I", "ENGINES")]
+    [InlineData("O", "SHIELDS")]
+    public void TelemetryImages_RestoreOnlyTheMatchingEmbeddedArtworkLabel(string hotkey, string expectedLabel)
+    {
+        Assert.Equal(expectedLabel, StarCitizenKeyIconResolver.ResolveTelemetryOverrideLabel(true, null, hotkey));
+    }
+
+    [Theory]
+    [InlineData(false, null, "N")]
+    [InlineData(false, "", "K")]
+    [InlineData(true, null, "F1")]
+    [InlineData(true, null, "L")]
+    public void StaticArtworkAndUnsupportedTelemetryKeys_DoNotGainLabels(bool telemetryActive, string? subtitle, string hotkey)
+    {
+        Assert.Null(StarCitizenKeyIconResolver.ResolveTelemetryOverrideLabel(telemetryActive, subtitle, hotkey));
+    }
+
+    [Fact]
+    public void TelemetryOverride_PreservesAnExistingConfiguredSubtitle()
+    {
+        Assert.Equal("CUSTOM LABEL", StarCitizenKeyIconResolver.ResolveTelemetryOverrideLabel(true, "CUSTOM LABEL", "N"));
+    }
+
+    [Theory]
+    [InlineData("N", "LANDING")]
+    [InlineData("K", "VTOL")]
+    [InlineData("B", "NAV MODE")]
+    [InlineData("I", "ENGINES")]
+    [InlineData("O", "SHIELDS")]
+    public void TelemetryIconOverride_RestoresTheMatchingVisibleControlLabel(string hotkey, string expectedLabel)
+    {
+        Assert.Equal(expectedLabel, StarCitizenKeyIconResolver.ResolveControlLabel(hotkey));
+    }
+
+    [Theory]
+    [InlineData(null)]
+    [InlineData("")]
+    [InlineData("F1")]
+    [InlineData("L")]
+    public void UnsupportedHotkeys_DoNotGainTelemetryLabels(string? hotkey)
+    {
+        Assert.Null(StarCitizenKeyIconResolver.ResolveControlLabel(hotkey));
+    }
+
+    [Theory]
+    [InlineData("LANDING", "N")]
+    [InlineData("VTOL", "K")]
+    [InlineData("NAV MODE", "B")]
+    [InlineData("ENGINES", "I")]
+    [InlineData("SHIELDS", "O")]
+    public void ArtworkBackedShipKeys_AreFoundWithoutSubtitleOverlays(string label, string hotkey)
+    {
+        Assert.True(StarCitizenKeyIconResolver.MatchesControlLabel(label, "", hotkey));
+        Assert.False(StarCitizenKeyIconResolver.MatchesControlLabel("PRIMARY", "", hotkey));
+    }
+
+    [Fact]
+    public void ExistingSubtitleLabels_RemainThePreferredMatch()
+    {
+        Assert.True(StarCitizenKeyIconResolver.MatchesControlLabel("LANDING", "landing", "N"));
+        Assert.False(StarCitizenKeyIconResolver.MatchesControlLabel("VTOL", "LANDING", "K"));
+    }
+
     [Fact]
     public void UnknownOrUnavailableTelemetry_DoesNotOverrideProfileIcon()
     {

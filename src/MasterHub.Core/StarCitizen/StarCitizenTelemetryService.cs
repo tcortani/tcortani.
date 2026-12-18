@@ -73,37 +73,38 @@ internal sealed class StarCitizenTelemetryAccumulator
         bool weaponsFresh = IsFresh(_weaponsAt, now);
         bool actorFresh = IsFresh(_actorAt, now);
         bool gameFresh = IsFresh(_gameAt, now);
+        bool anySectionFresh = vehicleFresh || weaponsFresh || actorFresh || gameFresh;
         var incoming = frame.Snapshot;
 
         _latest = new StarCitizenTelemetrySnapshot(
-            StarCitizenTelemetryStatus.Live,
+            anySectionFresh ? StarCitizenTelemetryStatus.Live : StarCitizenTelemetryStatus.Connected,
             now,
-            vehicleFresh ? (frame.HasVehicle ? incoming.ShipName : _latest.ShipName) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.ShipClass : _latest.ShipClass) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.MasterMode : _latest.MasterMode) : null,
-            actorFresh ? (frame.HasActor ? incoming.OperatorMode : _latest.OperatorMode) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.SpeedMps : _latest.SpeedMps) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.HydrogenFuel : _latest.HydrogenFuel) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.QuantumFuel : _latest.QuantumFuel) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.RadarAltitudeM : _latest.RadarAltitudeM) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.VerticalSpeedMps : _latest.VerticalSpeedMps) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.HeadingDegrees : _latest.HeadingDegrees) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.ShieldLevel : _latest.ShieldLevel) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.HullHealth : _latest.HullHealth) : null,
-            weaponsFresh ? (frame.HasWeapons ? incoming.WeaponsReady : _latest.WeaponsReady) : null,
-            weaponsFresh ? (frame.HasWeapons ? incoming.WeaponsTotal : _latest.WeaponsTotal) : null,
-            weaponsFresh ? (frame.HasWeapons ? incoming.Decoys : _latest.Decoys) : null,
-            weaponsFresh ? (frame.HasWeapons ? incoming.Noise : _latest.Noise) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.QuantumState : _latest.QuantumState) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.QuantumDestination : _latest.QuantumDestination) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.QuantumEtaSeconds : _latest.QuantumEtaSeconds) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.GearDeployed : _latest.GearDeployed) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.VtolDeployed : _latest.VtolDeployed) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.EnginesOnline : _latest.EnginesOnline) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.WeaponsOnline : _latest.WeaponsOnline) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.ShieldsOnline : _latest.ShieldsOnline) : null,
-            vehicleFresh ? (frame.HasVehicle ? incoming.CoolersOnline : _latest.CoolersOnline) : null,
-            gameFresh ? (frame.HasGame ? incoming.GameMode : _latest.GameMode) : null);
+            vehicleFresh ? (incoming.ShipName ?? _latest.ShipName) : null,
+            vehicleFresh ? (incoming.ShipClass ?? _latest.ShipClass) : null,
+            vehicleFresh ? (incoming.MasterMode ?? _latest.MasterMode) : null,
+            actorFresh ? (incoming.OperatorMode ?? _latest.OperatorMode) : null,
+            vehicleFresh ? (incoming.SpeedMps ?? _latest.SpeedMps) : null,
+            vehicleFresh ? (incoming.HydrogenFuel ?? _latest.HydrogenFuel) : null,
+            vehicleFresh ? (incoming.QuantumFuel ?? _latest.QuantumFuel) : null,
+            vehicleFresh ? (incoming.RadarAltitudeM ?? _latest.RadarAltitudeM) : null,
+            vehicleFresh ? (incoming.VerticalSpeedMps ?? _latest.VerticalSpeedMps) : null,
+            vehicleFresh ? (incoming.HeadingDegrees ?? _latest.HeadingDegrees) : null,
+            vehicleFresh ? (incoming.ShieldLevel ?? _latest.ShieldLevel) : null,
+            vehicleFresh ? (incoming.HullHealth ?? _latest.HullHealth) : null,
+            weaponsFresh ? (incoming.WeaponsReady ?? _latest.WeaponsReady) : null,
+            weaponsFresh ? (incoming.WeaponsTotal ?? _latest.WeaponsTotal) : null,
+            weaponsFresh ? (incoming.Decoys ?? _latest.Decoys) : null,
+            weaponsFresh ? (incoming.Noise ?? _latest.Noise) : null,
+            vehicleFresh ? (incoming.QuantumState ?? _latest.QuantumState) : null,
+            vehicleFresh ? (incoming.QuantumDestination ?? _latest.QuantumDestination) : null,
+            vehicleFresh ? (incoming.QuantumEtaSeconds ?? _latest.QuantumEtaSeconds) : null,
+            vehicleFresh ? (incoming.GearDeployed ?? _latest.GearDeployed) : null,
+            vehicleFresh ? (incoming.VtolDeployed ?? _latest.VtolDeployed) : null,
+            vehicleFresh ? (incoming.EnginesOnline ?? _latest.EnginesOnline) : null,
+            vehicleFresh ? (incoming.WeaponsOnline ?? _latest.WeaponsOnline) : null,
+            vehicleFresh ? (incoming.ShieldsOnline ?? _latest.ShieldsOnline) : null,
+            vehicleFresh ? (incoming.CoolersOnline ?? _latest.CoolersOnline) : null,
+            gameFresh ? (incoming.GameMode ?? _latest.GameMode) : null);
 
         return _latest;
     }
@@ -133,7 +134,9 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
 {
     private const string Endpoint = "http://127.0.0.1:2942/sc.game.telemetry.v1.GameTelemetryService/TelemetryStream";
     private const int MaxFrameBytes = 1_000_000;
-    private static readonly TimeSpan StreamIdleTimeout = TimeSpan.FromSeconds(10);
+    // The game telemetry stream is observed at roughly 17 frames per second; three seconds
+    // is a generous gap while still clearing stale live state promptly after a quiet stream.
+    internal static readonly TimeSpan StreamIdleTimeout = TimeSpan.FromSeconds(3);
     private readonly HttpClient _http;
     private readonly CancellationTokenSource _stop = new();
     private readonly object _gate = new();
@@ -233,13 +236,15 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
         }
     }
 
-    private static async Task<bool> ReadExactAsync(Stream stream, byte[] buffer, CancellationToken ct)
+    // The idle window is restarted after every successful partial read, so slow frame fragmentation is tolerated.
+    internal static async Task<bool> ReadExactAsync(Stream stream, byte[] buffer, CancellationToken ct, TimeSpan? idleTimeout = null)
     {
+        TimeSpan timeout = idleTimeout ?? StreamIdleTimeout;
         int offset = 0;
         while (offset < buffer.Length)
         {
             using var idle = CancellationTokenSource.CreateLinkedTokenSource(ct);
-            idle.CancelAfter(StreamIdleTimeout);
+            idle.CancelAfter(timeout);
             int read;
             try
             {
@@ -247,7 +252,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
             }
             catch (OperationCanceledException) when (!ct.IsCancellationRequested)
             {
-                throw new TimeoutException($"Star Citizen telemetry stream was idle for {StreamIdleTimeout.TotalSeconds:0} seconds.");
+                throw new TimeoutException($"Star Citizen telemetry stream was idle for {timeout.TotalSeconds:0.###} seconds.");
             }
 
             if (read == 0) return false;

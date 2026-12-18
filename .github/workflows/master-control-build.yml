@@ -4,14 +4,21 @@ on:
   push:
     branches:
       - v2/star-citizen-profile-expansion
+      - design/profile-visual-system
   pull_request:
     branches:
       - draft-2/integration-hardening
       - v2/unified-product-foundation
+      - fix/master-control-faders-and-profile-audit
   workflow_dispatch:
 
 permissions:
   contents: read
+
+# Keep only the newest validation run for this PR/branch; older full installer builds are superseded.
+concurrency:
+  group: master-control-${{ github.event.pull_request.head.ref || github.ref_name }}
+  cancel-in-progress: true
 
 jobs:
   build-test-package:
@@ -54,8 +61,17 @@ jobs:
       - name: Run tests
         run: ./.github/scripts/run-tests.ps1
 
+      - name: Install artwork validation dependency
+        run: python -m pip install --disable-pip-version-check pillow
+
       - name: Validate product profiles and source integration
         run: ./product/master-control/TEST-PROFILES.ps1
+
+      - name: Test artwork validator failure conditions
+        run: python ./product/master-control/TEST-VALIDATE-ARTWORK.py
+
+      - name: Enforce complete new-generation artwork manifest and assets
+        run: python ./product/master-control/VALIDATE-ARTWORK.py --manifest ./product/master-control/Artwork/ARTWORK-MANIFEST.json --profiles-dir ./product/master-control/Profiles --assets-root ./product/master-control/assets
 
       - name: Test profile install and clean-install preservation
         run: ./product/master-control/TEST-INSTALL-PROFILES.ps1 -BundlePath ./product/master-control
@@ -76,24 +92,30 @@ jobs:
           New-Item -ItemType Directory -Path "publish/profiles", "publish/assets/StarCitizen" -Force | Out-Null
           Copy-Item "$product/Profiles/*.json" "publish/profiles/" -Force
           Copy-Item "$product/settings.default.json" "publish/settings.json" -Force
-          $extract = Join-Path $env:RUNNER_TEMP "master-control-artwork"
-          Expand-Archive -LiteralPath "$product/assets/StarCitizen/Master-Control-Artwork-Source.zip" -DestinationPath $extract -Force
-          $artwork = Join-Path $extract "Master-Control-Artwork"
-          $pngs = @(Get-ChildItem -Path $artwork -Filter "*.png" -File -Recurse)
-          if ($pngs.Count -ne 30) { throw "Expected 30 artwork images; found $($pngs.Count)." }
-          Copy-Item (Join-Path $artwork "*") "publish/assets/StarCitizen/" -Recurse -Force
-          if (@(Get-ChildItem "publish/assets/StarCitizen" -Filter "*.png" -File -Recurse).Count -ne 30) { throw "Artwork staging did not produce 30 PNG files." }
+          Copy-Item "$product/MIGRATE-PROFILE-ARTWORK.ps1" "publish/" -Force
+          New-Item -ItemType Directory -Path "publish/Artwork" -Force | Out-Null
+          Copy-Item "$product/Artwork/ARTWORK-MANIFEST.json" "publish/Artwork/" -Force
+          $sourceAssets = "$product/assets/StarCitizen"
+          if (Test-Path "$sourceAssets/Master-Control-Artwork-Source.zip") {
+            Write-Warning "Legacy 30-image artwork archive is present in source but will not be staged or shipped."
+          }
+          $profileAssetFolders = @(Get-ChildItem -Path $sourceAssets -Directory)
+          foreach ($folder in $profileAssetFolders) {
+            Copy-Item -LiteralPath $folder.FullName -Destination "publish/assets/StarCitizen" -Recurse -Force
+          }
+          $stagedPngs = @(Get-ChildItem "publish/assets/StarCitizen" -Filter "*.png" -File -Recurse)
+          if ($stagedPngs.Count -ne 165) { throw "Expected 165 new profile artwork PNGs in staging; found $($stagedPngs.Count)." }
+          if (@(Get-ChildItem "publish/assets/StarCitizen" -Filter "*.zip" -File -Recurse).Count -ne 0) { throw "Legacy artwork archive must not be included in release assets." }
 
       - name: Generate actual artwork contact sheets
         run: |
-          python -m pip install --disable-pip-version-check pillow
-          $artworkRoot = Join-Path (Join-Path $env:RUNNER_TEMP "master-control-artwork") "Master-Control-Artwork"
-          python ./product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py "$artworkRoot" ./artwork-contact-sheets
-          if (@(Get-ChildItem artwork-contact-sheets -Filter "*.png" -File).Count -ne 2) { throw "Expected two artwork contact sheets." }
+          python ./product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py ./product/master-control/Artwork/ARTWORK-MANIFEST.json ./publish/assets ./artwork-contact-sheets
+          if (@(Get-ChildItem artwork-contact-sheets -Filter "*.png" -File).Count -ne 11) { throw "Expected eleven profile artwork contact sheets." }
 
       - name: Generate all profile key and theme previews
         run: |
-          python ./product/master-control/MAKE-PROFILE-PREVIEW.py ./product/master-control/Profiles ./publish/assets ./profile-previews
+          dotnet run --project ./product/master-control/tools/ProfileIconRenderer/ProfileIconRenderer.csproj -- ./product/master-control/Profiles ./profile-icon-cache
+          python ./product/master-control/MAKE-PROFILE-PREVIEW.py ./product/master-control/Profiles ./publish/assets ./profile-previews ./profile-icon-cache
           if (@(Get-ChildItem profile-previews -Filter "*.png" -File).Count -ne 12) { throw "Expected eleven profile previews and one theme gallery." }
 
       - name: Upload profile key and theme previews

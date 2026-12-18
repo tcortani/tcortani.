@@ -24,7 +24,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:scan-eye",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/01_MOBIGLAS.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -43,7 +43,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:map",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/02_STARMAP.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -62,7 +62,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:mouse-pointer",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/03_CURSOR.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -81,7 +81,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:camera",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/04_CAMERA.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -100,7 +100,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-up",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/05_DRIVE_FWD.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -119,7 +119,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-down",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/06_REVERSE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -138,7 +138,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-left",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/07_STEER_LEFT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -157,7 +157,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-right",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/08_STEER_RIGHT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -176,7 +176,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:circle-stop",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/09_BRAKE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -195,7 +195,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:zap",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/10_BOOST.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -214,7 +214,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:volume-2",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/11_HORN.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -233,7 +233,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:eye",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/12_FREELOOK.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -252,7 +252,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:log-out",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/13_EXIT_SEAT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -271,7 +271,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:lock",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/14_PORT_LOCK.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     },
@@ -290,7 +290,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:power",
+      "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/15_SYSTEMS_READY.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF00D4"
     }
@@ -412,7 +412,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:scan-eye",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/01_MOBIGLAS.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -431,7 +431,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:map",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/02_STARMAP.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -450,7 +450,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:mouse-pointer",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/03_CURSOR.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -469,7 +469,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:camera",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/04_CAMERA.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -488,7 +488,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-up",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/05_DRIVE_FWD.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -507,7 +507,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-down",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/06_REVERSE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -526,7 +526,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-left",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/07_STEER_LEFT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -545,7 +545,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-right",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/08_STEER_RIGHT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -564,7 +564,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:circle-stop",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/09_BRAKE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -583,7 +583,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:zap",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/10_BOOST.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -602,7 +602,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:volume-2",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/11_HORN.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -621,7 +621,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:eye",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/12_FREELOOK.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -640,7 +640,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:log-out",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/13_EXIT_SEAT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -659,7 +659,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:lock",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/14_PORT_LOCK.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         },
@@ -678,7 +678,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:power",
+          "ImagePath": "masterhub-asset:StarCitizen/speeder-bike/15_SYSTEMS_READY.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FF00D4"
         }

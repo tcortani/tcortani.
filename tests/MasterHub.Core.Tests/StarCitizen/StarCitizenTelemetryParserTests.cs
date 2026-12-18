@@ -1,6 +1,8 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Threading;
+using System.Threading.Tasks;
 using MasterHub.Core.StarCitizen;
 using Xunit;
 
@@ -62,6 +64,68 @@ public sealed class StarCitizenTelemetryParserTests
     }
 
     [Fact]
+    public void Accumulator_PreservesFieldsOmittedFromPartialUpdateWithinSameSection()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 18, 0, 0, 0, TimeSpan.Zero);
+
+        var complete = new StarCitizenTelemetryFrame(
+            new StarCitizenTelemetrySnapshot(
+                StarCitizenTelemetryStatus.Live, start,
+                ShipName: "Test Ship", MasterMode: "NAV", GearDeployed: true,
+                WeaponsOnline: true, SpeedMps: 42),
+            HasVehicle: true, HasWeapons: false, HasActor: false, HasGame: false);
+        accumulator.Apply(complete, start);
+
+        var partial = new StarCitizenTelemetryFrame(
+            new StarCitizenTelemetrySnapshot(
+                StarCitizenTelemetryStatus.Live, start.AddSeconds(1),
+                SpeedMps: 55),
+            HasVehicle: true, HasWeapons: false, HasActor: false, HasGame: false);
+        var merged = accumulator.Apply(partial, start.AddSeconds(1));
+
+        Assert.Equal("Test Ship", merged.ShipName);
+        Assert.Equal("NAV", merged.MasterMode);
+        Assert.True(merged.GearDeployed);
+        Assert.True(merged.WeaponsOnline);
+        Assert.Equal(55, merged.SpeedMps);
+    }
+
+    [Fact]
+    public void Accumulator_KeepsVehicleStateAtFreshnessBoundaryAndExpiresImmediatelyAfter()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 17, 0, 0, 0, TimeSpan.Zero);
+        var initial = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateResponse()), start);
+        var atBoundary = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(Array.Empty<byte>()), start.AddSeconds(3));
+        Assert.Equal(initial.GearDeployed, atBoundary.GearDeployed);
+        Assert.Equal(initial.VtolDeployed, atBoundary.VtolDeployed);
+        var expired = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(Array.Empty<byte>()), start.AddMilliseconds(3001));
+        Assert.Null(expired.GearDeployed);
+        Assert.Null(expired.VtolDeployed);
+        Assert.Null(expired.MasterMode);
+        Assert.Equal(StarCitizenTelemetryStatus.Connected, expired.Status);
+    }
+
+    [Fact]
+    public void Accumulator_RefreshesOnlyTheSectionThatActuallyArrives()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 17, 0, 0, 0, TimeSpan.Zero);
+        accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateResponse()), start);
+        var actorOnly = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateActorResponse()), start.AddSeconds(2));
+        Assert.Equal(false, actorOnly.GearDeployed);
+        Assert.Equal(true, actorOnly.VtolDeployed);
+        Assert.Equal("NAV", actorOnly.MasterMode);
+        Assert.Equal("FLIGHT", actorOnly.OperatorMode);
+        var afterVehicleExpiry = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateActorResponse()), start.AddMilliseconds(3001));
+        Assert.Null(afterVehicleExpiry.GearDeployed);
+        Assert.Null(afterVehicleExpiry.VtolDeployed);
+        Assert.Null(afterVehicleExpiry.MasterMode);
+        Assert.Equal("FLIGHT", afterVehicleExpiry.OperatorMode);
+    }
+
+    [Fact]
     public void ParsePower_TreatsOmittedProto3BooleansAsOffWhenPowerSectionExists()
     {
         var power = new List<byte>();
@@ -119,6 +183,37 @@ public sealed class StarCitizenTelemetryParserTests
 
         Assert.Throws<InvalidDataException>(() =>
             StarCitizenTelemetryService.ParseResponse(malformed));
+    }
+
+    [Fact]
+    public async Task ReadExactAsync_UsesTheConfiguredIdleTimeout()
+    {
+        Assert.Equal(TimeSpan.FromSeconds(3), StarCitizenTelemetryService.StreamIdleTimeout);
+
+        using var stream = new BlockingReadStream();
+        await Assert.ThrowsAsync<TimeoutException>(() =>
+            StarCitizenTelemetryService.ReadExactAsync(
+                stream, new byte[1], CancellationToken.None, TimeSpan.FromMilliseconds(25)));
+    }
+
+    private sealed class BlockingReadStream : Stream
+    {
+        public override bool CanRead => true;
+        public override bool CanSeek => false;
+        public override bool CanWrite => false;
+        public override long Length => throw new NotSupportedException();
+        public override long Position { get => throw new NotSupportedException(); set => throw new NotSupportedException(); }
+        public override void Flush() { }
+        public override int Read(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+        public override long Seek(long offset, SeekOrigin origin) => throw new NotSupportedException();
+        public override void SetLength(long value) => throw new NotSupportedException();
+        public override void Write(byte[] buffer, int offset, int count) => throw new NotSupportedException();
+
+        public override async ValueTask<int> ReadAsync(Memory<byte> buffer, CancellationToken cancellationToken = default)
+        {
+            await Task.Delay(Timeout.Infinite, cancellationToken);
+            return 0;
+        }
     }
 
     private static byte[] CreateActorResponse()

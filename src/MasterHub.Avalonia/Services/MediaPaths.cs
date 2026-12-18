@@ -40,12 +40,31 @@ public static class MediaPaths
         }
     }
 
-    /// <summary>The path of a media-store copy, or the resolved source path when no store is available.</summary>
+    /// <summary>
+    /// Resolves a profile image for rendering. Missing portable assets are intentionally
+    /// rendered as empty media, while their original token remains available for persistence.
+    /// </summary>
+    public static string ResolveForRendering(string path, string? dataRoot = null)
+    {
+        if (string.IsNullOrWhiteSpace(path)) return path;
+        if (!path.StartsWith(AssetPrefix, StringComparison.OrdinalIgnoreCase)) return path;
+        return ResolveAssetPath(path, dataRoot);
+    }
+
+    /// <summary>
+    /// Returns a media-store copy, the resolved source path, or the original portable token
+    /// when its bundled asset is not currently installed. Preserving the token prevents a
+    /// missing asset from being erased by profile autosave.
+    /// </summary>
     public static string ToStore(string path)
     {
         if (string.IsNullOrWhiteSpace(path)) return path;
         string resolved = ResolveAssetPath(path);
-        if (string.IsNullOrWhiteSpace(resolved)) return resolved;
+        if (string.IsNullOrWhiteSpace(resolved))
+        {
+            return path.StartsWith(AssetPrefix, StringComparison.OrdinalIgnoreCase) ? path : resolved;
+        }
+
         try
         {
             return App.Services?.GetService<IMediaStore>()?.Import(resolved) ?? resolved;

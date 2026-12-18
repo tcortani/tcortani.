@@ -32,7 +32,7 @@ try {
     if ($settings.ActiveProfileId -ne "windows-controls") { throw "Clean install did not seed Windows Controls as active." }
     if ($settings.AppSettings.AutoSwitchProfiles -ne $true) { throw "Clean install did not enable automatic profile switching." }
     $artworkCount = @(Get-ChildItem (Join-Path $dataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse).Count
-    if ($artworkCount -ne 30) { throw "Installer installed $artworkCount artwork images; expected 30." }
+    if ($artworkCount -ne 165) { throw "Installer installed $artworkCount artwork images; expected 165 new assets." }
 
     $customProfile = "customized-user-profile-sentinel"
     [IO.File]::WriteAllText((Join-Path $profileDir "windows-controls.json"), $customProfile)
@@ -56,11 +56,11 @@ try {
     if (-not (Test-Path (Join-Path $dataRoot "settings.json"))) { throw "Uninstall removed user settings." }
     foreach ($name in @("windows-controls.json", "star-citizen-cockpit.json", "personal-controls.json", "ground-rover.json", "speeder-bike.json", "racing-vehicle.json", "industrial-mining.json", "cargo-logistics.json", "ground-combat.json", "medical-ground.json", "power-suit.json")) { if (-not (Test-Path (Join-Path $profileDir $name))) { throw "Uninstall removed user profile $name." } }
     $remainingArtwork = @(Get-ChildItem (Join-Path $dataRoot "assets/StarCitizen") -Filter "*.png" -File -Recurse).Count
-    if ($remainingArtwork -ne 30) { throw "Uninstall removed user artwork or changed its contents; $remainingArtwork PNG files remain." }
+    if ($remainingArtwork -ne 165) { throw "Uninstall removed user artwork or changed its contents; $remainingArtwork PNG files remain, expected 165." }
 
     Write-Host "PASS: first install archives orphaned prior data and seeds clean Master Control defaults."
     Write-Host "PASS: update preserves customized profiles and settings."
-    Write-Host "PASS: uninstall removes program files but preserves user data."
+    Write-Host "PASS: uninstall removes program files but preserves user settings, profiles, and all 165 artwork assets."
 }
 finally {
     if (Test-Path $dataRoot) { Remove-Item -LiteralPath $dataRoot -Recurse -Force }

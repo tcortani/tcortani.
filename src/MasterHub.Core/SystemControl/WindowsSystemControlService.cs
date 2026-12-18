@@ -543,7 +543,19 @@ public class WindowsSystemControlService : ISystemControlService
             inputs[1].u.ki.time = 0;
             inputs[1].u.ki.dwExtraInfo = UIntPtr.Zero;
 
-            SendInput(2, inputs, inputSize);
+            uint inserted = SendInput(2, inputs, inputSize);
+            if (inserted != 2)
+            {
+                int errorCode = Marshal.GetLastWin32Error();
+                // If only key-down was accepted, make a best-effort key-up before reporting failure.
+                if (inserted == 1)
+                {
+                    uint released = SendInput(1, new[] { inputs[1] }, inputSize);
+                    if (released != 1)
+                        Debug.WriteLine($"[SystemControl] Unicode key-up cleanup was rejected ({released}/1).");
+                }
+                WindowsKeyboardSender.EnsureInputInserted(inserted, 2, errorCode);
+            }
         }
     }
 
@@ -560,103 +572,8 @@ public class WindowsSystemControlService : ISystemControlService
         if (string.IsNullOrWhiteSpace(hotkeyString)) return;
         try
         {
-            var parts = hotkeyString.Split(new[] { '+', ' ' }, StringSplitOptions.RemoveEmptyEntries);
-            var modifiers = new System.Collections.Generic.List<byte>();
-            byte mainKey = 0;
-
-            foreach (var part in parts)
-            {
-                string p = part.Trim().ToLowerInvariant();
-                switch (p)
-                {
-                    case "ctrl" or "control":
-                        if (!modifiers.Contains(VK_CONTROL)) modifiers.Add(VK_CONTROL);
-                        break;
-                    case "shift":
-                        if (!modifiers.Contains(VK_SHIFT)) modifiers.Add(VK_SHIFT);
-                        break;
-                    case "alt":
-                        if (!modifiers.Contains(VK_MENU)) modifiers.Add(VK_MENU);
-                        break;
-                    case "win" or "windows" or "meta":
-                        if (!modifiers.Contains(VK_LWIN)) modifiers.Add(VK_LWIN);
-                        break;
-                    case "space": mainKey = 0x20; break;
-                    case "enter" or "return": mainKey = 0x0D; break;
-                    case "tab": mainKey = 0x09; break;
-                    case "esc" or "escape": mainKey = 0x1B; break;
-                    case "del" or "delete": mainKey = 0x2E; break;
-                    case "backspace": mainKey = 0x08; break;
-                    case "home": mainKey = 0x24; break;
-                    case "end": mainKey = 0x23; break;
-                    case "pageup": mainKey = 0x21; break;
-                    case "pagedown": mainKey = 0x22; break;
-                    case "up": mainKey = 0x26; break;
-                    case "down": mainKey = 0x28; break;
-                    case "left": mainKey = 0x25; break;
-                    case "right": mainKey = 0x27; break;
-                    case "insert": mainKey = 0x2D; break;
-                    case "f1": mainKey = 0x70; break;
-                    case "f2": mainKey = 0x71; break;
-                    case "f3": mainKey = 0x72; break;
-                    case "f4": mainKey = 0x73; break;
-                    case "f5": mainKey = 0x74; break;
-                    case "f6": mainKey = 0x75; break;
-                    case "f7": mainKey = 0x76; break;
-                    case "f8": mainKey = 0x77; break;
-                    case "f9": mainKey = 0x78; break;
-                    case "f10": mainKey = 0x79; break;
-                    case "f11": mainKey = 0x7A; break;
-                    case "f12": mainKey = 0x7B; break;
-                    case "f13": mainKey = 0x7C; break;
-                    case "f14": mainKey = 0x7D; break;
-                    case "f15": mainKey = 0x7E; break;
-                    case "f16": mainKey = 0x7F; break;
-                    case "f17": mainKey = 0x80; break;
-                    case "f18": mainKey = 0x81; break;
-                    case "f19": mainKey = 0x82; break;
-                    case "f20": mainKey = 0x83; break;
-                    case "f21": mainKey = 0x84; break;
-                    case "f22": mainKey = 0x85; break;
-                    case "f23": mainKey = 0x86; break;
-                    case "f24": mainKey = 0x87; break;
-                    default:
-                        if (p.Length == 1 && char.IsLetterOrDigit(p[0]))
-                        {
-                            mainKey = (byte)char.ToUpperInvariant(p[0]);
-                        }
-                        break;
-                }
-            }
-
-            if (mainKey == 0 && modifiers.Count == 0) return;
-
-            try
-            {
-                // Press modifiers
-                foreach (var mod in modifiers)
-                {
-                    SendKeyEvent(mod, false);
-                }
-                Thread.Sleep(15);
-
-                // Press main key
-                if (mainKey != 0)
-                {
-                    SendKeyEvent(mainKey, false);
-                    Thread.Sleep(30);
-                    SendKeyEvent(mainKey, true);
-                }
-                Thread.Sleep(15);
-            }
-            finally
-            {
-                // Release modifiers - zawsze, by nie zostawić "przyklejonego" Ctrl/Alt/Win po wyjątku
-                for (int i = modifiers.Count - 1; i >= 0; i--)
-                {
-                    SendKeyEvent(modifiers[i], true);
-                }
-            }
+            if (!_gameHotkeys.Send(hotkeyString, HotkeySendMode.Normal))
+                Debug.WriteLine($"[SystemControl] Ignored invalid hotkey: {hotkeyString}");
         }
         catch (Exception ex) { Debug.WriteLine($"[SystemControl] Windows action failed: {ex.Message}"); }
     }

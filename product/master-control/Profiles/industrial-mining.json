@@ -24,7 +24,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:scan-eye",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/01_MOBIGLAS.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -43,7 +43,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:map",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/02_STARMAP.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -62,7 +62,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:mouse-pointer",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/03_CURSOR.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -81,7 +81,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:camera",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/04_CAMERA.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -100,7 +100,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-up",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/05_DRIVE_FWD.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -119,7 +119,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-down",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/06_REVERSE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -138,7 +138,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-left",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/07_STEER_LEFT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -157,7 +157,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-right",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/08_STEER_RIGHT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -176,7 +176,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:circle-stop",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/09_BRAKE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -195,7 +195,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:zap",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/10_BOOST.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -214,7 +214,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:pickaxe",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/11_MINING_MODE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -233,7 +233,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:crosshair",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/12_GIMBAL.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -252,7 +252,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:cpu",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/13_MODULE_1.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -271,7 +271,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:circuit-board",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/14_MODULE_2.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -290,7 +290,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:log-out",
+      "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/15_EXIT_SEAT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     }
@@ -412,7 +412,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:scan-eye",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/01_MOBIGLAS.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -431,7 +431,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:map",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/02_STARMAP.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -450,7 +450,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:mouse-pointer",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/03_CURSOR.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -469,7 +469,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:camera",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/04_CAMERA.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -488,7 +488,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-up",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/05_DRIVE_FWD.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -507,7 +507,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-down",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/06_REVERSE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -526,7 +526,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-left",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/07_STEER_LEFT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -545,7 +545,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-right",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/08_STEER_RIGHT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -564,7 +564,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:circle-stop",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/09_BRAKE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -583,7 +583,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:zap",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/10_BOOST.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -602,7 +602,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:pickaxe",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/11_MINING_MODE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -621,7 +621,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:crosshair",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/12_GIMBAL.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -640,7 +640,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:cpu",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/13_MODULE_1.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -659,7 +659,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:circuit-board",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/14_MODULE_2.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         },
@@ -678,7 +678,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:log-out",
+          "ImagePath": "masterhub-asset:StarCitizen/industrial-mining/15_EXIT_SEAT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#E6FF00"
         }

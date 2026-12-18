@@ -1,4 +1,5 @@
 using System;
+using System.ComponentModel;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Threading;
@@ -30,41 +31,88 @@ public static class HotkeyParser
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
 
+        // A plus sign denotes a required token boundary. Do not silently collapse malformed
+        // expressions such as "+A", "Ctrl++A", or "Ctrl+ +A" into a different hotkey.
+        string trimmed = text.Trim();
+        if (trimmed.StartsWith('+') || trimmed.EndsWith('+')) return null;
+        for (int i = 0; i < trimmed.Length; i++)
+        {
+            if (trimmed[i] != '+') continue;
+            int next = i + 1;
+            while (next < trimmed.Length && char.IsWhiteSpace(trimmed[next])) next++;
+            if (next == trimmed.Length || trimmed[next] == '+') return null;
+            int previous = i - 1;
+            while (previous >= 0 && char.IsWhiteSpace(trimmed[previous])) previous--;
+            if (previous < 0 || trimmed[previous] == '+') return null;
+        }
+
         var modifiers = new List<byte>();
         byte main = 0;
+        int tokenCount = 0;
 
         foreach (string raw in text.Split(new[] { '+', ' ' }, StringSplitOptions.RemoveEmptyEntries))
         {
+            tokenCount++;
             string p = raw.Trim().ToLowerInvariant();
             switch (p)
             {
                 case "ctrl" or "control": Add(modifiers, VkControl); break;
+                case "leftctrl" or "leftcontrol": Add(modifiers, 0xA2); break;
+                case "rightctrl" or "rightcontrol": Add(modifiers, 0xA3); break;
                 case "shift": Add(modifiers, VkShift); break;
+                case "leftshift": Add(modifiers, 0xA0); break;
+                case "rightshift": Add(modifiers, 0xA1); break;
                 case "alt": Add(modifiers, VkMenu); break;
-                case "win" or "windows" or "meta": Add(modifiers, VkLWin); break;
-                case "space": main = 0x20; break;
-                case "enter" or "return": main = 0x0D; break;
-                case "tab": main = 0x09; break;
-                case "esc" or "escape": main = 0x1B; break;
-                case "del" or "delete": main = 0x2E; break;
-                case "backspace": main = 0x08; break;
-                case "home": main = 0x24; break;
-                case "end": main = 0x23; break;
-                case "pageup": main = 0x21; break;
-                case "pagedown": main = 0x22; break;
-                case "up": main = 0x26; break;
-                case "down": main = 0x28; break;
-                case "left": main = 0x25; break;
-                case "right": main = 0x27; break;
-                case "insert": main = 0x2D; break;
+                case "leftalt": Add(modifiers, 0xA4); break;
+                case "rightalt": Add(modifiers, 0xA5); break;
+                case "win" or "windows" or "meta" or "leftwin" or "leftwindows": Add(modifiers, VkLWin); break;
+                case "rightwin" or "rightwindows": Add(modifiers, 0x5C); break;
+                case "space": if (!TrySetMain(ref main, 0x20)) return null; break;
+                case "enter" or "return": if (!TrySetMain(ref main, 0x0D)) return null; break;
+                case "tab": if (!TrySetMain(ref main, 0x09)) return null; break;
+                case "esc" or "escape": if (!TrySetMain(ref main, 0x1B)) return null; break;
+                case "del" or "delete": if (!TrySetMain(ref main, 0x2E)) return null; break;
+                case "backspace": if (!TrySetMain(ref main, 0x08)) return null; break;
+                case "home": if (!TrySetMain(ref main, 0x24)) return null; break;
+                case "end": if (!TrySetMain(ref main, 0x23)) return null; break;
+                case "pageup": if (!TrySetMain(ref main, 0x21)) return null; break;
+                case "pagedown": if (!TrySetMain(ref main, 0x22)) return null; break;
+                case "up": if (!TrySetMain(ref main, 0x26)) return null; break;
+                case "down": if (!TrySetMain(ref main, 0x28)) return null; break;
+                case "left": if (!TrySetMain(ref main, 0x25)) return null; break;
+                case "right": if (!TrySetMain(ref main, 0x27)) return null; break;
+                case "insert": if (!TrySetMain(ref main, 0x2D)) return null; break;
                 default:
-                    if (p.Length >= 2 && p[0] == 'f' && int.TryParse(p[1..], out int f) && f is >= 1 and <= 24) main = (byte)(0x6F + f);
-                    else if (p.Length == 1 && char.IsAsciiLetterOrDigit(p[0])) main = (byte)char.ToUpperInvariant(p[0]);
+                    if (p.Length >= 2 && p[0] == 'f' && int.TryParse(p[1..], out int f) && f is >= 1 and <= 24)
+                    {
+                        if (!TrySetMain(ref main, (byte)(0x6F + f))) return null;
+                    }
+                    else if (p.Length == 1 && char.IsAsciiLetterOrDigit(p[0]))
+                    {
+                        if (!TrySetMain(ref main, (byte)char.ToUpperInvariant(p[0]))) return null;
+                    }
+                    else return null;
                     break;
             }
         }
 
-        return main == 0 && modifiers.Count == 0 ? null : new HotkeyCombo(modifiers, main);
+        // A single modifier token is also a legitimate standalone key binding (for example
+        // the user's LeftShift and Ctrl deck buttons). Two modifiers without a main key remain invalid.
+        if (main == 0)
+        {
+            return tokenCount == 1 && modifiers.Count == 1
+                ? new HotkeyCombo(Array.Empty<byte>(), modifiers[0])
+                : null;
+        }
+
+        return new HotkeyCombo(modifiers, main);
+    }
+
+    private static bool TrySetMain(ref byte main, byte key)
+    {
+        if (main != 0) return false;
+        main = key;
+        return true;
     }
 
     private static void Add(List<byte> list, byte vk)
@@ -115,27 +163,43 @@ public sealed class HotkeySender
         int hold = Math.Clamp(holdMs <= 0 ? DefaultHoldMs : holdMs, MinHoldMs, MaxHoldMs);
 
         var pressed = new List<byte>();
+        Exception? sendError = null;
         try
         {
             foreach (byte mod in combo.Modifiers)
             {
-                _keyboard.Down(mod, HotkeyParser.IsExtended(mod), scan);
+                // Track before sending: even a partially failed native call must get a release attempt.
                 pressed.Add(mod);
+                _keyboard.Down(mod, HotkeyParser.IsExtended(mod), scan);
             }
             _sleep(15);
 
             if (combo.MainKey != 0)
             {
+                pressed.Add(combo.MainKey);
                 _keyboard.Down(combo.MainKey, HotkeyParser.IsExtended(combo.MainKey), scan);
                 _sleep(hold);
                 _keyboard.Up(combo.MainKey, HotkeyParser.IsExtended(combo.MainKey), scan);
+                pressed.Remove(combo.MainKey);
             }
             _sleep(15);
         }
+        catch (Exception ex)
+        {
+            sendError = ex;
+            throw;
+        }
         finally
         {
-            // never leave a modifier "stuck" after an exception
-            for (int i = pressed.Count - 1; i >= 0; i--) _keyboard.Up(pressed[i], HotkeyParser.IsExtended(pressed[i]), scan);
+            // Attempt every release even if one native key-up call fails. Preserve the original
+            // send failure; otherwise surface a cleanup failure instead of silently succeeding.
+            Exception? releaseError = null;
+            for (int i = pressed.Count - 1; i >= 0; i--)
+            {
+                try { _keyboard.Up(pressed[i], HotkeyParser.IsExtended(pressed[i]), scan); }
+                catch (Exception ex) { releaseError ??= ex; }
+            }
+            if (sendError == null && releaseError != null) throw releaseError;
         }
         return true;
     }
@@ -171,6 +235,12 @@ public sealed class WindowsKeyboardSender : IKeyboardSender
 
     private static readonly int InputSize = Marshal.SizeOf<INPUT>();
 
+    internal static void EnsureInputInserted(uint inserted, uint expected, int errorCode)
+    {
+        if (inserted != expected)
+            throw new Win32Exception(errorCode, $"Windows accepted {inserted} of {expected} requested keyboard input events.");
+    }
+
     public void Down(byte vk, bool extended, bool scanCode) => Send(vk, extended, scanCode, up: false);
 
     public void Up(byte vk, bool extended, bool scanCode) => Send(vk, extended, scanCode, up: true);
@@ -178,13 +248,16 @@ public sealed class WindowsKeyboardSender : IKeyboardSender
     private static void Send(byte vk, bool extended, bool scanCode, bool up)
     {
         uint scan = MapVirtualKeyW(vk, 0 /* MAPVK_VK_TO_VSC */);
-        uint flags = (extended ? KeyeventfExtendedKey : 0) | (up ? KeyeventfKeyUp : 0) | (scanCode ? KeyeventfScanCode : 0);
+        if (scanCode && scan == 0)
+            throw new InvalidOperationException($"Windows could not map virtual key 0x{vk:X2} to a hardware scan code.");
 
+        uint flags = (extended ? KeyeventfExtendedKey : 0) | (up ? KeyeventfKeyUp : 0) | (scanCode ? KeyeventfScanCode : 0);
         var input = new INPUT
         {
             type = InputKeyboard,
             u = new InputUnion { ki = new KEYBDINPUT { wVk = scanCode ? (ushort)0 : vk, wScan = (ushort)scan, dwFlags = flags } }
         };
-        SendInput(1, new[] { input }, InputSize);
+        uint inserted = SendInput(1, new[] { input }, InputSize);
+        EnsureInputInserted(inserted, 1, Marshal.GetLastWin32Error());
     }
 }

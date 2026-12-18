@@ -1,3 +1,4 @@
+using System.Text.Json;
 using MasterHub.Core.Actions;
 using MasterHub.Core.Profiles;
 using MasterHub.Core.Profiles.Templates;
@@ -121,7 +122,73 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
         Assert.Single(profiles.GetAllProfiles());                                // only the default profile exists
     }
 
+    [Fact]
+    public void EveryShippedProfileHotkey_ParsesWithProductionParser()
+    {
+        string repositoryRoot = FindRepositoryRoot();
+        string profilesDirectory = Path.Combine(repositoryRoot, "product", "master-control", "Profiles");
+        string[] profileFiles = Directory.GetFiles(profilesDirectory, "*.json", SearchOption.TopDirectoryOnly)
+            .OrderBy(path => path, StringComparer.OrdinalIgnoreCase)
+            .ToArray();
+
+        Assert.Equal(11, profileFiles.Length);
+
+        int hotkeyCount = 0;
+        foreach (string profilePath in profileFiles)
+        {
+            using JsonDocument document = JsonDocument.Parse(File.ReadAllText(profilePath));
+            JsonElement root = document.RootElement;
+            Assert.True(root.TryGetProperty("Keys", out JsonElement keys) && keys.ValueKind == JsonValueKind.Array,
+                $"{Path.GetFileName(profilePath)}: missing Keys array.");
+
+            foreach (JsonElement key in keys.EnumerateArray())
+            {
+                if (!key.TryGetProperty("Action", out JsonElement action) ||
+                    action.ValueKind != JsonValueKind.String ||
+                    !string.Equals(action.GetString(), "Hotkey", StringComparison.Ordinal))
+                    continue;
+
+                string keyId = key.TryGetProperty("Index", out JsonElement index) && index.TryGetInt32(out int indexValue)
+                    ? (indexValue + 1).ToString()
+                    : "unknown";
+                string? parameter = key.TryGetProperty("ActionParameter", out JsonElement parameterElement) &&
+                    parameterElement.ValueKind == JsonValueKind.String
+                    ? parameterElement.GetString()
+                    : null;
+
+                Assert.True(HotkeyParser.Parse(parameter) is not null,
+                    $"{Path.GetFileName(profilePath)} key {keyId}: invalid hotkey ActionParameter '{parameter ?? "<null>"}'.");
+                hotkeyCount++;
+            }
+        }
+
+        Assert.Equal(153, hotkeyCount);
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        for (DirectoryInfo? directory = new(AppContext.BaseDirectory); directory is not null; directory = directory.Parent)
+        {
+            string profilesDirectory = Path.Combine(directory.FullName, "product", "master-control", "Profiles");
+            if (Directory.Exists(profilesDirectory))
+                return directory.FullName;
+        }
+
+        throw new DirectoryNotFoundException(
+            $"Could not locate product/master-control/Profiles above test output directory '{AppContext.BaseDirectory}'.");
+    }
+
     // ── hotkeys ─────────────────────────────────────────────────────────────────────────────
+
+    [Theory]
+    [InlineData("Ctrl", 0x11)]
+    [InlineData("LeftShift", 0xA0)]
+    public void Parser_TreatsASingleModifierAsAStandaloneKey(string text, int expectedKey)
+    {
+        var combo = HotkeyParser.Parse(text)!;
+        Assert.Empty(combo.Modifiers);
+        Assert.Equal(expectedKey, combo.MainKey);
+    }
 
     [Theory]
     [InlineData("Ctrl+Shift+S", 2, 'S')]
@@ -131,6 +198,9 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     [InlineData("Win+D", 1, 'D')]
     [InlineData("Tab", 0, 0x09)]
     [InlineData("7", 0, '7')]
+    [InlineData("RightAlt+K", 1, 'K')]
+    [InlineData("LeftAlt+1", 1, '1')]
+    [InlineData("RightControl+R", 1, 'R')]
     public void Parser_ReadsModifiersAndTheMainKey(string text, int modifiers, int main)
     {
         var combo = HotkeyParser.Parse(text)!;
@@ -144,16 +214,57 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     [InlineData("nonsense-key")]
     public void Parser_RejectsText_ThatIsNotAHotkey(string text) => Assert.Null(HotkeyParser.Parse(text));
 
+    [Theory]
+    [InlineData("Ctrl+")]
+    [InlineData("Shift+Alt")]
+    public void Parser_RejectsModifierOnlyCombinations(string text)
+    {
+        Assert.Null(HotkeyParser.Parse(text));
+
+        var keyboard = new FakeKeyboard();
+        Assert.False(new HotkeySender(keyboard, _ => { }).Send(text, HotkeySendMode.ForGames));
+        Assert.Empty(keyboard.Events);
+    }
+
+    [Theory]
+    [InlineData("Ctrl+garbage+A")]
+    [InlineData("Ctrl+Q+W")]
+    [InlineData("Ctrl+F25")]
+    [InlineData("Ctrl+?")]
+    public void Parser_RejectsUnknownOrAmbiguousTokens(string text)
+    {
+        Assert.Null(HotkeyParser.Parse(text));
+
+        var keyboard = new FakeKeyboard();
+        Assert.False(new HotkeySender(keyboard, _ => { }).Send(text, HotkeySendMode.ForGames));
+        Assert.Empty(keyboard.Events);
+    }
+
+    [Theory]
+    [InlineData("+A")]
+    [InlineData("Ctrl++A")]
+    [InlineData("Ctrl+ +A")]
+    [InlineData("Ctrl+")]
+    public void Parser_RejectsMissingPlusDelimitedTokens(string text)
+    {
+        Assert.Null(HotkeyParser.Parse(text));
+    }
+
     private sealed class FakeKeyboard : IKeyboardSender
     {
         public List<string> Events { get; } = new();
         public bool ThrowOnMain { get; set; }
+        public bool ThrowOnMainUp { get; set; }
         public void Down(byte vk, bool extended, bool scanCode)
         {
             if (ThrowOnMain && vk == (byte)'A') throw new InvalidOperationException("boom");
             Events.Add($"down:{vk:X2}:{(scanCode ? "scan" : "vk")}{(extended ? ":ext" : "")}");
         }
-        public void Up(byte vk, bool extended, bool scanCode) => Events.Add($"up:{vk:X2}:{(scanCode ? "scan" : "vk")}{(extended ? ":ext" : "")}");
+        public void Up(byte vk, bool extended, bool scanCode)
+        {
+            if (ThrowOnMainUp && vk == (byte)'A') throw new InvalidOperationException("key-up boom");
+            Events.Add($"up:{vk:X2}:{(scanCode ? "scan" : "vk")}{(extended ? ":ext" : "")}");
+        }
     }
 
     [Fact]
@@ -197,13 +308,64 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     }
 
     [Fact]
+    public void WindowsKeyboardSender_RejectsIncompleteNativeInputAcceptance()
+    {
+        Assert.Throws<System.ComponentModel.Win32Exception>(() =>
+            WindowsKeyboardSender.EnsureInputInserted(0, 1, 5));
+        Assert.Throws<System.ComponentModel.Win32Exception>(() =>
+            WindowsKeyboardSender.EnsureInputInserted(1, 2, 5));
+
+        WindowsKeyboardSender.EnsureInputInserted(1, 1, 0);
+    }
+
+    [Fact]
+    public void LeftAndRightModifiers_UseTheirDistinctVirtualKeysInBothModes()
+    {
+        foreach (var mode in new[] { HotkeySendMode.Normal, HotkeySendMode.ForGames })
+        {
+            var keyboard = new FakeKeyboard();
+            Assert.True(new HotkeySender(keyboard, _ => { }).Send("RightAlt+K", mode));
+            Assert.Contains("down:A5:" + (mode == HotkeySendMode.ForGames ? "scan:ext" : "vk:ext"), keyboard.Events);
+            Assert.Contains("up:A5:" + (mode == HotkeySendMode.ForGames ? "scan:ext" : "vk:ext"), keyboard.Events);
+        }
+    }
+
+    [Fact]
     public void ModifiersAreAlwaysReleased_EvenWhenSendingTheMainKeyFails()
     {
         var keyboard = new FakeKeyboard { ThrowOnMain = true };
 
         Assert.Throws<InvalidOperationException>(() => new HotkeySender(keyboard, _ => { }).Send("Ctrl+A", HotkeySendMode.ForGames));
 
-        Assert.Equal(new[] { "down:11:scan", "up:11:scan" }, keyboard.Events);   // no stuck Ctrl
+        Assert.Equal(new[] { "down:11:scan", "up:41:scan", "up:11:scan" }, keyboard.Events);   // attempt main-key cleanup, then release Ctrl
+    }
+
+    [Fact]
+    public void MainKeyReleaseFailure_DoesNotPreventModifierReleaseAttempts()
+    {
+        var keyboard = new FakeKeyboard { ThrowOnMainUp = true };
+
+        Assert.Throws<InvalidOperationException>(() => new HotkeySender(keyboard, _ => { }).Send("Ctrl+A", HotkeySendMode.ForGames));
+
+        Assert.Contains("down:41:scan", keyboard.Events);
+        Assert.Contains("up:11:scan", keyboard.Events);
+    }
+
+    [Fact]
+    public void DelayFailure_AfterMainKeyDown_AttemptsToReleaseMainAndModifiers()
+    {
+        var keyboard = new FakeKeyboard();
+        int delays = 0;
+        var sender = new HotkeySender(keyboard, _ =>
+        {
+            delays++;
+            if (delays == 2) throw new InvalidOperationException("delay boom");
+        });
+
+        Assert.Throws<InvalidOperationException>(() => sender.Send("Ctrl+A", HotkeySendMode.ForGames));
+
+        Assert.Contains("up:41:scan", keyboard.Events);
+        Assert.Contains("up:11:scan", keyboard.Events);
     }
 
     [Fact]
