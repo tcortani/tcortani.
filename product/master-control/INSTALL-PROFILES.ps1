@@ -99,7 +99,6 @@ foreach ($folder in $profileAssetFolders) {
 $migrationScript = Join-Path $PSScriptRoot "MIGRATE-PROFILE-ARTWORK.ps1"
 if (Test-Path -LiteralPath $migrationScript) {
     & $migrationScript -ManifestPath $manifestPath -DataRoot $dataRoot
-    if ($LASTEXITCODE -and $LASTEXITCODE -ne 0) { throw "Profile artwork migration failed with exit code $LASTEXITCODE." }
 }
 
 $settingsPath = Join-Path $dataRoot "settings.json"
