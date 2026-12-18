@@ -142,8 +142,12 @@ def render_profile(profile, assets_root: Path, icons, output: Path):
                 name = image_path.split(":", 1)[1]
                 if name not in icons:
                     raise KeyError(f'{profile["Id"]} key {index+1}: missing Lucide icon {name}')
-                glyph = icon_bitmap(name, icons, key_size, accent, tier)
-                tile.alpha_composite(glyph, (0, 0))
+                # Reserve the lower portion of the physical key for its readable label.
+                # The production preview previously drew a full-tile glyph underneath the
+                # subtitle, causing the icon and action name to collide on 72x72 keys.
+                icon_size = int(key_size * 0.68)
+                glyph = icon_bitmap(name, icons, icon_size, accent, tier)
+                tile.alpha_composite(glyph, ((key_size - icon_size) // 2, 3))
             # Empty CustomTitle is intentional: the production renderer suppresses
             # its action-icon fallback when the configured value is an empty string.
             # Only the configured subtitle is shown on these vector-icon keys.
