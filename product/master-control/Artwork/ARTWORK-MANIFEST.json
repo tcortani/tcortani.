@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "purpose": "Production artwork manifest generated from the 11 shipped profile JSON files. Profile key assignments are authoritative; do not change them during artwork production.",
+  "purpose": "Fresh artwork production specification for the current Master Control version. All 165 physical key positions require newly designed, version-consistent artwork. Older artwork from the original build is legacy reference material only and must not be counted as completed or automatically reused.",
   "sourceBranch": "design/profile-visual-system",
   "profiles": [
     {
@@ -15,7 +15,9 @@
           "actionParameter": "F1",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/01_MOBIGLAS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -24,7 +26,9 @@
           "actionParameter": "F2",
           "currentImage": "lucide:map",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/02_STARMAP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -33,7 +37,9 @@
           "actionParameter": "F11",
           "currentImage": "lucide:mouse-pointer",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/03_CURSOR.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -42,7 +48,9 @@
           "actionParameter": "F4",
           "currentImage": "lucide:camera",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/04_CAMERA.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -51,7 +59,9 @@
           "actionParameter": "W",
           "currentImage": "lucide:arrow-up",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/05_DRIVE_FWD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -60,7 +70,9 @@
           "actionParameter": "S",
           "currentImage": "lucide:arrow-down",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/06_REVERSE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -69,7 +81,9 @@
           "actionParameter": "A",
           "currentImage": "lucide:arrow-left",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/07_STEER_LEFT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -78,7 +92,9 @@
           "actionParameter": "D",
           "currentImage": "lucide:arrow-right",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/08_STEER_RIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -87,7 +103,9 @@
           "actionParameter": "X",
           "currentImage": "lucide:circle-stop",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/09_BRAKE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -96,7 +114,9 @@
           "actionParameter": "LeftShift",
           "currentImage": "lucide:zap",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/10_BOOST.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -105,7 +125,9 @@
           "actionParameter": "F",
           "currentImage": "lucide:hand",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/11_INTERACT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -114,7 +136,9 @@
           "actionParameter": "I",
           "currentImage": "lucide:package",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/12_INVENTORY.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -123,7 +147,9 @@
           "actionParameter": "Z",
           "currentImage": "lucide:eye",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/13_FREELOOK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -132,7 +158,9 @@
           "actionParameter": "RightAlt+K",
           "currentImage": "lucide:lock",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/14_PORT_LOCK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -141,7 +169,9 @@
           "actionParameter": "Y",
           "currentImage": "lucide:log-out",
           "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/15_EXIT_SEAT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     },
@@ -157,7 +187,9 @@
           "actionParameter": "F1",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/01_MOBIGLAS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -166,7 +198,9 @@
           "actionParameter": "F2",
           "currentImage": "lucide:map",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/02_STARMAP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -175,7 +209,9 @@
           "actionParameter": "F11",
           "currentImage": "lucide:mouse-pointer",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/03_CURSOR.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -184,7 +220,9 @@
           "actionParameter": "F4",
           "currentImage": "lucide:camera",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/04_CAMERA.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -193,7 +231,9 @@
           "actionParameter": "W",
           "currentImage": "lucide:arrow-up",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/05_DRIVE_FWD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -202,7 +242,9 @@
           "actionParameter": "S",
           "currentImage": "lucide:arrow-down",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/06_REVERSE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -211,7 +253,9 @@
           "actionParameter": "A",
           "currentImage": "lucide:arrow-left",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/07_STEER_LEFT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -220,7 +264,9 @@
           "actionParameter": "D",
           "currentImage": "lucide:arrow-right",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/08_STEER_RIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -229,7 +275,9 @@
           "actionParameter": "X",
           "currentImage": "lucide:circle-stop",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/09_BRAKE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -238,7 +286,9 @@
           "actionParameter": "LeftShift",
           "currentImage": "lucide:zap",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/10_BOOST.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -247,7 +297,9 @@
           "actionParameter": "Space",
           "currentImage": "lucide:volume-2",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/11_HORN.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -256,7 +308,9 @@
           "actionParameter": "Z",
           "currentImage": "lucide:eye",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/12_FREELOOK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -265,7 +319,9 @@
           "actionParameter": "Y",
           "currentImage": "lucide:log-out",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/13_EXIT_SEAT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -274,7 +330,9 @@
           "actionParameter": "RightAlt+K",
           "currentImage": "lucide:lock",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/14_PORT_LOCK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -283,7 +341,9 @@
           "actionParameter": "RightAlt+R",
           "currentImage": "lucide:power",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/15_SYSTEMS_READY.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     },
@@ -299,7 +359,9 @@
           "actionParameter": "F1",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/01_MOBIGLAS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -308,7 +370,9 @@
           "actionParameter": "F2",
           "currentImage": "lucide:map",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/02_STARMAP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -317,7 +381,9 @@
           "actionParameter": "F11",
           "currentImage": "lucide:mouse-pointer",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/03_CURSOR.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -326,7 +392,9 @@
           "actionParameter": "F4",
           "currentImage": "lucide:camera",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/04_CAMERA.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -335,7 +403,9 @@
           "actionParameter": "W",
           "currentImage": "lucide:arrow-up",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/05_DRIVE_FWD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -344,7 +414,9 @@
           "actionParameter": "S",
           "currentImage": "lucide:arrow-down",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/06_REVERSE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -353,7 +425,9 @@
           "actionParameter": "A",
           "currentImage": "lucide:arrow-left",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/07_STEER_LEFT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -362,7 +436,9 @@
           "actionParameter": "D",
           "currentImage": "lucide:arrow-right",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/08_STEER_RIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -371,7 +447,9 @@
           "actionParameter": "X",
           "currentImage": "lucide:circle-stop",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/09_BRAKE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -380,7 +458,9 @@
           "actionParameter": "LeftShift",
           "currentImage": "lucide:zap",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/10_BOOST.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -389,7 +469,9 @@
           "actionParameter": "Space",
           "currentImage": "lucide:volume-2",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/11_HORN.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -398,7 +480,9 @@
           "actionParameter": "Z",
           "currentImage": "lucide:eye",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/12_FREELOOK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -407,7 +491,9 @@
           "actionParameter": "Y",
           "currentImage": "lucide:log-out",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/13_EXIT_SEAT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -416,7 +502,9 @@
           "actionParameter": "RightAlt+K",
           "currentImage": "lucide:lock",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/14_PORT_LOCK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -425,7 +513,9 @@
           "actionParameter": "RightAlt+R",
           "currentImage": "lucide:power",
           "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/15_SYSTEMS_READY.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     },
@@ -441,7 +531,9 @@
           "actionParameter": "F1",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/01_MOBIGLAS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -450,7 +542,9 @@
           "actionParameter": "F2",
           "currentImage": "lucide:map",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/02_STARMAP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -459,7 +553,9 @@
           "actionParameter": "F11",
           "currentImage": "lucide:mouse-pointer",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/03_CURSOR.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -468,7 +564,9 @@
           "actionParameter": "F4",
           "currentImage": "lucide:camera",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/04_CAMERA.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -477,7 +575,9 @@
           "actionParameter": "W",
           "currentImage": "lucide:arrow-up",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/05_DRIVE_FWD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -486,7 +586,9 @@
           "actionParameter": "S",
           "currentImage": "lucide:arrow-down",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/06_REVERSE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -495,7 +597,9 @@
           "actionParameter": "A",
           "currentImage": "lucide:arrow-left",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/07_STEER_LEFT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -504,7 +608,9 @@
           "actionParameter": "D",
           "currentImage": "lucide:arrow-right",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/08_STEER_RIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -513,7 +619,9 @@
           "actionParameter": "X",
           "currentImage": "lucide:circle-stop",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/09_BRAKE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -522,7 +630,9 @@
           "actionParameter": "LeftShift",
           "currentImage": "lucide:zap",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/10_BOOST.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -531,7 +641,9 @@
           "actionParameter": "M",
           "currentImage": "lucide:pickaxe",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/11_MINING_MODE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -540,7 +652,9 @@
           "actionParameter": "G",
           "currentImage": "lucide:crosshair",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/12_GIMBAL.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -549,7 +663,9 @@
           "actionParameter": "LeftAlt+1",
           "currentImage": "lucide:cpu",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/13_MODULE_1.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -558,7 +674,9 @@
           "actionParameter": "LeftAlt+2",
           "currentImage": "lucide:circuit-board",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/14_MODULE_2.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -567,7 +685,9 @@
           "actionParameter": "Y",
           "currentImage": "lucide:log-out",
           "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/15_EXIT_SEAT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     },
@@ -583,7 +703,9 @@
           "actionParameter": "F1",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/01_MOBIGLAS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -592,7 +714,9 @@
           "actionParameter": "F2",
           "currentImage": "lucide:map",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/02_STARMAP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -601,7 +725,9 @@
           "actionParameter": "F11",
           "currentImage": "lucide:mouse-pointer",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/03_CURSOR.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -610,7 +736,9 @@
           "actionParameter": "F4",
           "currentImage": "lucide:camera",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/04_CAMERA.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -619,7 +747,9 @@
           "actionParameter": "W",
           "currentImage": "lucide:arrow-up",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/05_DRIVE_FWD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -628,7 +758,9 @@
           "actionParameter": "S",
           "currentImage": "lucide:arrow-down",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/06_REVERSE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -637,7 +769,9 @@
           "actionParameter": "A",
           "currentImage": "lucide:arrow-left",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/07_STEER_LEFT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -646,7 +780,9 @@
           "actionParameter": "D",
           "currentImage": "lucide:arrow-right",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/08_STEER_RIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -655,7 +791,9 @@
           "actionParameter": "X",
           "currentImage": "lucide:circle-stop",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/09_BRAKE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -664,7 +802,9 @@
           "actionParameter": "LeftShift",
           "currentImage": "lucide:zap",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/10_BOOST.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -673,7 +813,9 @@
           "actionParameter": "F",
           "currentImage": "lucide:hand",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/11_INTERACT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -682,7 +824,9 @@
           "actionParameter": "I",
           "currentImage": "lucide:package",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/12_INVENTORY.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -691,7 +835,9 @@
           "actionParameter": "LeftAlt+X",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/13_VISOR_WIPE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -700,7 +846,9 @@
           "actionParameter": "T",
           "currentImage": "lucide:flashlight",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/14_FLASHLIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -709,7 +857,9 @@
           "actionParameter": "Y",
           "currentImage": "lucide:log-out",
           "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/15_EXIT_SEAT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     },
@@ -725,7 +875,9 @@
           "actionParameter": "F",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/01_INTERACT.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/01_F.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 2,
@@ -734,7 +886,9 @@
           "actionParameter": "I",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/02_INVENTORY.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/02_I.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 3,
@@ -743,7 +897,9 @@
           "actionParameter": "F1",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/03_MOBIGLAS.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/03_F1.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 4,
@@ -752,7 +908,9 @@
           "actionParameter": "F2",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/04_STARMAP.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/04_F2.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 5,
@@ -761,7 +919,9 @@
           "actionParameter": "F11",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/05_COMMS.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/05_F11.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 6,
@@ -770,7 +930,9 @@
           "actionParameter": "F12",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/06_CHAT.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/06_F12.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 7,
@@ -779,7 +941,9 @@
           "actionParameter": "3",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/07_SIDEARM.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/07_3.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 8,
@@ -788,7 +952,9 @@
           "actionParameter": "1",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/08_PRIMARY.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/08_1.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 9,
@@ -797,7 +963,9 @@
           "actionParameter": "2",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/09_SECONDARY.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/09_2.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 10,
@@ -806,7 +974,9 @@
           "actionParameter": "4",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/10_GADGET.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/10_4.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 11,
@@ -815,7 +985,9 @@
           "actionParameter": "G",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/11_GRENADE.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/11_G.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 12,
@@ -824,7 +996,9 @@
           "actionParameter": "R",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/12_RELOAD.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/12_R.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 13,
@@ -833,7 +1007,9 @@
           "actionParameter": "T",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/13_FLASHLIGHT.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/13_T.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 14,
@@ -842,7 +1018,9 @@
           "actionParameter": "Space",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/14_JUMP.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/14_SPACE.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 15,
@@ -851,7 +1029,9 @@
           "actionParameter": "Ctrl",
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/15_PRONE.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/15_CTRL.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         }
       ]
     },
@@ -867,7 +1047,9 @@
           "actionParameter": "F",
           "currentImage": "lucide:hand",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/01_INTERACT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -876,7 +1058,9 @@
           "actionParameter": "I",
           "currentImage": "lucide:backpack",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/02_INVENTORY.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -885,7 +1069,9 @@
           "actionParameter": "F1",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/03_MOBIGLAS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -894,7 +1080,9 @@
           "actionParameter": "F2",
           "currentImage": "lucide:map",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/04_STARMAP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -903,7 +1091,9 @@
           "actionParameter": "F11",
           "currentImage": "lucide:users",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/05_CONTACTS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -912,7 +1102,9 @@
           "actionParameter": "F12",
           "currentImage": "lucide:messages-square",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/06_CHAT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -921,7 +1113,9 @@
           "actionParameter": "1",
           "currentImage": "lucide:crosshair",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/07_SIDEARM.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -930,7 +1124,9 @@
           "actionParameter": "2",
           "currentImage": "lucide:swords",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/08_PRIMARY.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -939,7 +1135,9 @@
           "actionParameter": "4",
           "currentImage": "lucide:package",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/09_GADGET.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -948,7 +1146,9 @@
           "actionParameter": "G",
           "currentImage": "lucide:bomb",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/10_GRENADE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -957,7 +1157,9 @@
           "actionParameter": "R",
           "currentImage": "lucide:refresh-cw",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/11_RELOAD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -966,7 +1168,9 @@
           "actionParameter": "T",
           "currentImage": "lucide:flashlight",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/12_SUIT_LIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -975,7 +1179,9 @@
           "actionParameter": "Space",
           "currentImage": "lucide:move-up",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/13_JUMP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -984,7 +1190,9 @@
           "actionParameter": "LeftShift",
           "currentImage": "lucide:zap",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/14_BOOST.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -993,7 +1201,9 @@
           "actionParameter": "Y",
           "currentImage": "lucide:log-out",
           "proposedAsset": "masterhub-asset:StarCitizen/power-suit/15_EXIT_SUIT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     },
@@ -1009,7 +1219,9 @@
           "actionParameter": "F1",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/01_MOBIGLAS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -1018,7 +1230,9 @@
           "actionParameter": "F2",
           "currentImage": "lucide:map",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/02_STARMAP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -1027,7 +1241,9 @@
           "actionParameter": "F11",
           "currentImage": "lucide:mouse-pointer",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/03_CURSOR.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -1036,7 +1252,9 @@
           "actionParameter": "F4",
           "currentImage": "lucide:camera",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/04_CAMERA.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -1045,7 +1263,9 @@
           "actionParameter": "W",
           "currentImage": "lucide:arrow-up",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/05_DRIVE_FWD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -1054,7 +1274,9 @@
           "actionParameter": "S",
           "currentImage": "lucide:arrow-down",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/06_REVERSE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -1063,7 +1285,9 @@
           "actionParameter": "A",
           "currentImage": "lucide:arrow-left",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/07_STEER_LEFT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -1072,7 +1296,9 @@
           "actionParameter": "D",
           "currentImage": "lucide:arrow-right",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/08_STEER_RIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -1081,7 +1307,9 @@
           "actionParameter": "X",
           "currentImage": "lucide:circle-stop",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/09_BRAKE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -1090,7 +1318,9 @@
           "actionParameter": "LeftShift",
           "currentImage": "lucide:zap",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/10_BOOST.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -1099,7 +1329,9 @@
           "actionParameter": "C",
           "currentImage": "lucide:gauge",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/11_AUTO_BRAKE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -1108,7 +1340,9 @@
           "actionParameter": "Space",
           "currentImage": "lucide:volume-2",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/12_HORN.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -1117,7 +1351,9 @@
           "actionParameter": "Z",
           "currentImage": "lucide:eye",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/13_FREELOOK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -1126,7 +1362,9 @@
           "actionParameter": "RightAlt+K",
           "currentImage": "lucide:lock",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/14_PORT_LOCK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -1135,7 +1373,9 @@
           "actionParameter": "Y",
           "currentImage": "lucide:log-out",
           "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/15_EXIT_SEAT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     },
@@ -1151,7 +1391,9 @@
           "actionParameter": "F1",
           "currentImage": "lucide:scan-eye",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/01_MOBIGLAS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -1160,7 +1402,9 @@
           "actionParameter": "F2",
           "currentImage": "lucide:map",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/02_STARMAP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -1169,7 +1413,9 @@
           "actionParameter": "F11",
           "currentImage": "lucide:mouse-pointer",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/03_CURSOR.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -1178,7 +1424,9 @@
           "actionParameter": "F4",
           "currentImage": "lucide:camera",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/04_CAMERA.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -1187,7 +1435,9 @@
           "actionParameter": "W",
           "currentImage": "lucide:arrow-up",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/05_DRIVE_FWD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -1196,7 +1446,9 @@
           "actionParameter": "S",
           "currentImage": "lucide:arrow-down",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/06_REVERSE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -1205,7 +1457,9 @@
           "actionParameter": "A",
           "currentImage": "lucide:arrow-left",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/07_STEER_LEFT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -1214,7 +1468,9 @@
           "actionParameter": "D",
           "currentImage": "lucide:arrow-right",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/08_STEER_RIGHT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -1223,7 +1479,9 @@
           "actionParameter": "X",
           "currentImage": "lucide:circle-stop",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/09_BRAKE.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -1232,7 +1490,9 @@
           "actionParameter": "LeftShift",
           "currentImage": "lucide:zap",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/10_BOOST.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -1241,7 +1501,9 @@
           "actionParameter": "Space",
           "currentImage": "lucide:volume-2",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/11_HORN.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -1250,7 +1512,9 @@
           "actionParameter": "Z",
           "currentImage": "lucide:eye",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/12_FREELOOK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -1259,7 +1523,9 @@
           "actionParameter": "Y",
           "currentImage": "lucide:log-out",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/13_EXIT_SEAT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -1268,7 +1534,9 @@
           "actionParameter": "RightAlt+K",
           "currentImage": "lucide:lock",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/14_PORT_LOCK.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -1277,7 +1545,9 @@
           "actionParameter": "RightAlt+R",
           "currentImage": "lucide:power",
           "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/15_SYSTEMS_READY.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     },
@@ -1293,7 +1563,9 @@
           "actionParameter": "F1",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/01_MOBIGLAS.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/01_F1.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 2,
@@ -1302,7 +1574,9 @@
           "actionParameter": "F2",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/02_STARMAP.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/02_F2.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 3,
@@ -1311,7 +1585,9 @@
           "actionParameter": "F11",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/03_COMMS.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/03_F11.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 4,
@@ -1320,7 +1596,9 @@
           "actionParameter": "F4",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/04_CAMERA.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/04_F4.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 5,
@@ -1329,7 +1607,9 @@
           "actionParameter": "N",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/05_LANDING.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/05_N.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 6,
@@ -1338,7 +1618,9 @@
           "actionParameter": "K",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/06_VTOL.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/06_K.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 7,
@@ -1347,7 +1629,9 @@
           "actionParameter": "L",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/07_LIGHTS.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/07_L.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 8,
@@ -1356,7 +1640,9 @@
           "actionParameter": "C",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/08_DECOUPLE.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/08_C.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 9,
@@ -1365,7 +1651,9 @@
           "actionParameter": "B",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/09_NAV_MODE.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/09_B.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 10,
@@ -1374,7 +1662,9 @@
           "actionParameter": "J",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/10_CHAFF.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/10_J.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 11,
@@ -1383,7 +1673,9 @@
           "actionParameter": "H",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/11_DECOY.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/11_H.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 12,
@@ -1392,7 +1684,9 @@
           "actionParameter": "G",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/12_GIMBAL.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/12_G.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 13,
@@ -1401,7 +1695,9 @@
           "actionParameter": "U",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/13_POWER.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/13_U.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 14,
@@ -1410,7 +1706,9 @@
           "actionParameter": "I",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/14_ENGINES.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/14_I.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         },
         {
           "physicalKey": 15,
@@ -1419,7 +1717,9 @@
           "actionParameter": "O",
           "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/15_SHIELDS.png",
           "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/15_O.png",
-          "artworkRequired": false
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": true,
+          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
         }
       ]
     },
@@ -1435,7 +1735,9 @@
           "actionParameter": "rsi-launcher",
           "currentImage": "lucide:gamepad-2",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/01_STAR_CITIZEN.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 2,
@@ -1444,7 +1746,9 @@
           "actionParameter": "MasterHub.Avalonia",
           "currentImage": "lucide:app-window",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/02_MASTER_CONTROL.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 3,
@@ -1453,7 +1757,9 @@
           "actionParameter": "https://robertsspaceindustries.com/",
           "currentImage": "lucide:globe",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/03_RSI.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 4,
@@ -1462,7 +1768,9 @@
           "actionParameter": "",
           "currentImage": "lucide:compass",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/04_BROWSER.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 5,
@@ -1471,7 +1779,9 @@
           "actionParameter": "Win+E",
           "currentImage": "lucide:folder",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/05_FILES.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 6,
@@ -1480,7 +1790,9 @@
           "actionParameter": "",
           "currentImage": "lucide:activity",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/06_TASK_MGR.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 7,
@@ -1489,7 +1801,9 @@
           "actionParameter": "",
           "currentImage": "lucide:scan",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/07_SCREENSHOT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 8,
@@ -1498,7 +1812,9 @@
           "actionParameter": "",
           "currentImage": "lucide:clipboard",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/08_CLIPBOARD.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 9,
@@ -1507,7 +1823,9 @@
           "actionParameter": "",
           "currentImage": "lucide:monitor",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/09_DESKTOP.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 10,
@@ -1516,7 +1834,9 @@
           "actionParameter": "Win+I",
           "currentImage": "lucide:settings",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/10_WINDOWS.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 11,
@@ -1525,7 +1845,9 @@
           "actionParameter": "Win+S",
           "currentImage": "lucide:search",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/11_SEARCH.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 12,
@@ -1534,7 +1856,9 @@
           "actionParameter": "https://mail.google.com",
           "currentImage": "lucide:mail",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/12_GMAIL.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 13,
@@ -1543,7 +1867,9 @@
           "actionParameter": "https://github.com",
           "currentImage": "lucide:git-branch",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/13_GITHUB.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 14,
@@ -1552,7 +1878,9 @@
           "actionParameter": "https://chatgpt.com",
           "currentImage": "lucide:message-circle",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/14_CHATGPT.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         },
         {
           "physicalKey": 15,
@@ -1561,7 +1889,9 @@
           "actionParameter": "",
           "currentImage": "",
           "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/15_RESERVED.png",
-          "artworkRequired": true
+          "artworkRequired": true,
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "generic-placeholder-replace"
         }
       ]
     }
@@ -1569,8 +1899,8 @@
   "summary": {
     "profileCount": 11,
     "physicalKeyCount": 165,
-    "artworkPositions": 165,
-    "existingCustomArtwork": 30,
-    "positionsCurrentlyUsingNonCustomImages": 135
+    "newArtworkRequired": 165,
+    "legacyArtworkFromOriginalBuild": 30,
+    "legacyArtworkReuseApproved": 0
   }
 }
