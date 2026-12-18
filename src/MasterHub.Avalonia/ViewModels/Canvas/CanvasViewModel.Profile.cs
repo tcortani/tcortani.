@@ -136,8 +136,10 @@ public partial class CanvasViewModel
                     targetKey.ActiveBackgroundColorHex = k.ActiveBackgroundColorHex ?? "";
                     targetKey.ActiveTextColorHex = k.ActiveTextColorHex ?? "";
                     targetKey.ActiveSubtitleColorHex = k.ActiveSubtitleColorHex ?? "";
-                    targetKey.ImagePath = k.ImagePath ?? "";
-                    targetKey.ActiveImagePath = k.ActiveImagePath ?? "";
+                    // Profile artwork can be a portable masterhub-asset: token. Resolve it and import
+                    // into the per-user media store before assigning it to the key; the renderer needs a real file path.
+                    targetKey.ImagePath = MediaPaths.ToStore(k.ImagePath ?? "");
+                    targetKey.ActiveImagePath = MediaPaths.ToStore(k.ActiveImagePath ?? "");
                     targetKey.ImageFitMode = !string.IsNullOrWhiteSpace(k.ImageFitMode) ? k.ImageFitMode : "Cover";
                     targetKey.ImageScale = k.ImageScale > 0 ? k.ImageScale : 100;
                     targetKey.ImageOffsetX = k.ImageOffsetX;
