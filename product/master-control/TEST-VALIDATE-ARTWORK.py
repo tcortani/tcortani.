@@ -13,7 +13,7 @@ from pathlib import Path
 
 from PIL import Image
 
-REPO = Path(__file__).resolve().parents[1]
+REPO = Path(__file__).resolve().parent
 VALIDATOR = REPO / "VALIDATE-ARTWORK.py"
 
 
