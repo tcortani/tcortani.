@@ -127,6 +127,7 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
                 OnPropertyChanged(nameof(RotateActionDisplayName));
                 OnPropertyChanged(nameof(HasAction));
                 OnPropertyChanged(nameof(IsModesAction));
+                OnPropertyChanged(nameof(BindingStatusDisplay));
                 ActionChangedCallback?.Invoke(this);
             }
         }
@@ -141,6 +142,7 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
             {
                 OnPropertyChanged(nameof(PressActionDisplayName));
                 OnPropertyChanged(nameof(HasAction));
+                OnPropertyChanged(nameof(BindingStatusDisplay));
                 ActionChangedCallback?.Invoke(this);
             }
         }
@@ -240,7 +242,18 @@ public partial class KnobItemViewModel : ObservableObject, IDisposable
         set => SetField(ref _speed, value);
     }
 
+    public static RollerActionType[] AllRotateActions { get; } = (RollerActionType[])Enum.GetValues(typeof(RollerActionType));
+    public static DeckActionType[] AllPressActions { get; } = (DeckActionType[])Enum.GetValues(typeof(DeckActionType));
+
     public bool HasAction => _rotateAction != RollerActionType.None || _pressAction != DeckActionType.None;
+
+    /// <summary>
+    /// Knobs 1 and 2 have their dedicated contextual Star Citizen selectors.
+    /// Knob 3 is intentionally unbound until the user configures a supported action.
+    /// </summary>
+    public string BindingStatusDisplay => HasAction
+        ? "CONFIGURED"
+        : Index is 0 or 1 ? "CONTEXTUAL ROLE SELECTOR" : "BIND REQUIRED";
 
     public string RotateActionDisplayName
     {
