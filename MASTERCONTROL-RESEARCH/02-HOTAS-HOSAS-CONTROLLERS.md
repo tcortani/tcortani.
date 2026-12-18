@@ -2,7 +2,7 @@
 
 ## What experienced users do
 
-HOSAS layouts commonly allocate primary rotational flight axes to one stick and translational strafe axes to the other, while throttle/slider/pedals are assigned to additional continuous controls. Exact left/right assignments vary; verify the user's handedness and preference rather than prescribing one universal layout. NOMAN's guide covers inversion and device-order troubleshooting. [S11]
+HOSAS layouts commonly allocate primary rotational flight axes to one stick and translational strafe axes to the other, while throttle/slider/pedals are assigned to additional continuous controls. Exact left/right assignments vary; verify the user's handedness and preference rather than prescribing one universal layout. NOMAN's guide covers inversion and device-order troubleshooting. [S10]
 
 Community profiles often pair XML mappings with Joystick Gremlin configurations, diagrams, virtual joystick devices, and HIDHide filtering. This solves device ordering and adds modifier, long/short press, axis remapping, and macro behavior. [S5][S6]
 
