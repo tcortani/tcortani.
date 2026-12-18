@@ -11,7 +11,7 @@ Official setup instructions warn that similar bindings across Joystick and Mouse
 - Experienced HOSAS authors publish device-specific XML layouts, diagrams, and middleware profiles rather than assuming a universal layout. [S9]
 - BuzZzKiller's community layouts use a keyboard modifier generated from a joystick button to work around Star Citizen's lack of native joystick-button modifiers in the cited guide. [S10]
 - Subliminal's curated configuration docs describe vJoy/HIDHide/Joystick Gremlin device consolidation, device hiding, and the need to keep Windows/SC device enumeration stable. [S5][S6]
-- Community joystick guides emphasize correct axis inversion, device order, and testing before saving a baseline profile. [S11]
+- Community joystick guides emphasize correct axis inversion, device order, and testing before saving a baseline profile. [S10]
 
 ## What this means for MasterControl
 
