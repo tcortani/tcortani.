@@ -14,7 +14,7 @@ public interface ISystemControlService
     // Mysz (scroll)
     void ScrollVertical(int clicks);
     /// <summary>Scrolls while holding a supported keyboard modifier (LeftAlt or RightAlt).</summary>
-    void ScrollVerticalModified(int clicks, string modifier);
+    void ScrollVerticalModified(int clicks, string modifier) => ScrollVertical(clicks);
     void ScrollHorizontal(int clicks);
 
     // System (istniejące)
