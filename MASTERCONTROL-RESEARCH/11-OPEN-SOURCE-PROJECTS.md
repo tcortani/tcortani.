@@ -66,3 +66,26 @@ Not implemented in the inspected source:
 - Full module state/firmware management.
 
 Recommendation: inspect and potentially reuse the MIT/Apache-licensed device-identification and software-mode primitives after compatibility review, but do not add the SDK as if it completes MasterHUB integration. MasterControl still needs its own tested HID report implementation or a more complete upstream contribution. [S20]
+
+
+## New projects: VerseMFD and Hardpoint
+
+### VerseMFD / VerseGuide
+
+Website: https://verseguide.com/tools/versemfd  
+Launch discussion: https://www.reddit.com/r/starcitizen/comments/1yn4atr/versemfd_mfdverseguidecom_modular_fully/  
+Capabilities advertised: modular panels and MFDs, drag-and-drop values/actions/logic, automatic context pages, seat-aware action availability, 70+ layouts, 12+ themes, and modules for Stream Deck, Corsair iCUE, VIRPIL, OBS, ROG Azoth, FleetYards and VerseGuide. Free to use; open-source example add-ons are advertised. No MasterHUB module is listed. The app's source/license terms were not established from the reviewed public pages, so do not reuse its app code or assets without confirming the license. [S43][S44]
+
+Recommendation: benchmark the page builder and seat-aware control model; consider a module integration only if its API is public and the license is suitable. Do not make MasterControl dependent on a separate dashboard app.
+
+### Hardpoint / CIC
+
+Repository: https://github.com/SpyIncognito/cic-hardpoint  
+Fleet server: https://github.com/SpyIncognito/cic-panel  
+License: Apache-2.0 for both repositories. The Hardpoint README describes a Rust app with a gRPC telemetry client, replay/scrub, schema crate, per-ship dashboards, game-action buttons through the telemetry API, native windows, companion tablet/laptop links, and optional fleet/CIC integration. Its README explicitly says it does not inject keys or modify game files. The repository metadata showed its last push on Nov. 24, 2026, before the later PTU telemetry outage/re-enable changes. [S49][S50]
+
+Recommendation: inspect its telemetry client/schema design and action safety model as a possible Apache-licensed reference. Do not copy blindly or assume it works on the newest PTU until the maintainer updates and tests it. MasterControl does not need fleet infrastructure.
+
+### VerseGuide Desktop local API
+
+VerseGuide Desktop exposes a separate WebSocket API (default port 2950) for paired local apps, with explicit read/control scopes, pairing tokens, subscriptions, and event/state updates. The reviewed documentation says it serves VerseMFD only, and it does not forward the entire game telemetry stream—only selected derived guide information. The desktop app is PolyForm Noncommercial 1.0.0. This is an example of a narrow, permissioned companion API, not a general Star Citizen telemetry gateway or a dependency MasterControl should assume it can use. [S45][S46]
