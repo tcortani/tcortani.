@@ -269,7 +269,7 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
 
         Assert.Throws<InvalidOperationException>(() => new HotkeySender(keyboard, _ => { }).Send("Ctrl+A", HotkeySendMode.ForGames));
 
-        Assert.Equal(new[] { "down:11:scan", "up:11:scan" }, keyboard.Events);   // no stuck Ctrl
+        Assert.Equal(new[] { "down:11:scan", "up:41:scan", "up:11:scan" }, keyboard.Events);   // attempt main-key cleanup, then release Ctrl
     }
 
     [Fact]
