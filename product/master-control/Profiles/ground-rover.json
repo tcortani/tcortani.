@@ -24,7 +24,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:scan-eye",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/01_MOBIGLAS.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -43,7 +43,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:map",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/02_STARMAP.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -62,7 +62,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:mouse-pointer",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/03_CURSOR.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -81,7 +81,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:camera",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/04_CAMERA.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -100,7 +100,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-up",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/05_DRIVE_FWD.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -119,7 +119,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-down",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/06_REVERSE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -138,7 +138,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-left",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/07_STEER_LEFT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -157,7 +157,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:arrow-right",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/08_STEER_RIGHT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -176,7 +176,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:circle-stop",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/09_BRAKE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -195,7 +195,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:zap",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/10_BOOST.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -214,7 +214,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:volume-2",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/11_HORN.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -233,7 +233,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:eye",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/12_FREELOOK.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -252,7 +252,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:log-out",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/13_EXIT_SEAT.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -271,7 +271,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:lock",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/14_PORT_LOCK.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     },
@@ -290,7 +290,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:power",
+      "ImagePath": "masterhub-asset:StarCitizen/ground-rover/15_SYSTEMS_READY.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#7CFF00"
     }
@@ -412,7 +412,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:scan-eye",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/01_MOBIGLAS.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -431,7 +431,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:map",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/02_STARMAP.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -450,7 +450,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:mouse-pointer",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/03_CURSOR.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -469,7 +469,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:camera",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/04_CAMERA.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -488,7 +488,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-up",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/05_DRIVE_FWD.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -507,7 +507,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-down",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/06_REVERSE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -526,7 +526,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-left",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/07_STEER_LEFT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -545,7 +545,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:arrow-right",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/08_STEER_RIGHT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -564,7 +564,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:circle-stop",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/09_BRAKE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -583,7 +583,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:zap",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/10_BOOST.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -602,7 +602,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:volume-2",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/11_HORN.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -621,7 +621,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:eye",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/12_FREELOOK.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -640,7 +640,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:log-out",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/13_EXIT_SEAT.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -659,7 +659,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:lock",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/14_PORT_LOCK.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         },
@@ -678,7 +678,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:power",
+          "ImagePath": "masterhub-asset:StarCitizen/ground-rover/15_SYSTEMS_READY.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#7CFF00"
         }
