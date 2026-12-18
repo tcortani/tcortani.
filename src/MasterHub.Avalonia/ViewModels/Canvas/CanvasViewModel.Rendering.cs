@@ -142,8 +142,10 @@ public partial class CanvasViewModel
             // Artwork-backed Ship Controls intentionally have no static subtitle. When live telemetry
             // replaces that artwork with a state icon, restore only the matching control label so the
             // physical key remains identifiable. Never overlay labels on the normal embedded artwork.
-            if (!string.IsNullOrWhiteSpace(key.TelemetryImagePath) && string.IsNullOrWhiteSpace(effectiveSubtitle))
-                effectiveSubtitle = StarCitizenKeyIconResolver.ResolveControlLabel(key.ActionParameter);
+            effectiveSubtitle = StarCitizenKeyIconResolver.ResolveTelemetryOverrideLabel(
+                telemetryImageActive: !string.IsNullOrWhiteSpace(key.TelemetryImagePath),
+                configuredSubtitle: effectiveSubtitle,
+                actionParameter: key.ActionParameter);
 
             byte[] RenderCustom() => ButtonImageRenderer.RenderCustomKeyJpeg(
                     key.AssignedAction,
