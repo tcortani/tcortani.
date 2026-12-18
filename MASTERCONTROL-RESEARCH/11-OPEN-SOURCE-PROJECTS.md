@@ -11,7 +11,7 @@ Action: inspect architecture and protobuf handling; evaluate license before reus
 
 Project documentation: https://muchimi.github.io/JoystickGremlinEx/devices/star_citizen_user_guide/  
 Useful for: device mapping, telemetry-driven input/state, virtual remapping, profile logic, cockpit panels.  
-Caution: Star Citizen integration is described as experimental and build/vehicle dependent. [S16]  
+Caution: Star Citizen integration is described as experimental and build/vehicle dependent. [S15]  
 Action: learn patterns; do not add as required dependency.
 
 ## Subliminal's Curated Bindings
