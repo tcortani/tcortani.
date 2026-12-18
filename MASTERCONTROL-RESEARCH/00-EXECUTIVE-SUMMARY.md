@@ -53,7 +53,7 @@ This is the completed curated research pass across RSI Knowledge Base/Community 
 
 ### The most important correction: telemetry is build-dependent and presently unavailable on the latest tested PTU builds
 
-The phrase “Star Citizen exposes a live local telemetry stream” needs a compatibility qualifier. The public GameGlass reference currently reports LIVE 4.10.3 active and PTU 5.0 disabled. SC Telemetry Deck's build-by-build tests report that the local gRPC service worked on earlier 5.0 PTU builds, but stopped registering on builds 13273298 and 13284307; the latter was tested Dec. 11, 2026. The game reads the telemetry settings but no service listens on port 2942. [S17][S18][S19]
+The phrase “Star Citizen exposes a live local telemetry stream” needs a compatibility qualifier. The public GameGlass reference and SC Telemetry Deck build matrix documented the PTU service disabled through build 13284307 (Dec. 11). On Dec. 18, after PTU 5.0 RC1 build 13459838 and a subsequent small patch, multiple players reported that telemetry had been re-enabled with new options and actions. This later report supersedes the earlier disabled status for the newest build, but it has not yet been independently confirmed in the SC Telemetry Deck maintainer's build matrix. [S17][S18][S19][S47][S48]
 
 Therefore:
 - The 152-field reference is a schema/catalogue, not a promise that all 152 values are available in every channel/build.
@@ -77,3 +77,18 @@ Do not confuse six directional shield faces with six ship-power pools. Current r
 ### Final recommendation
 
 Proceed with MasterControl as a reliable local hardware/input layer plus optional telemetry enrichment, not as a telemetry-dependent cockpit. Keep the five faders relative and explicitly disengageable; use the dial for page/context navigation; keep the role selectors manual-first with telemetry assistance only when a field is present and fresh; and treat both rollers and knob 3 as intentionally unassigned until a verified use case appears.
+
+
+## Breaking update — telemetry re-enabled reports (Dec. 18, 2026)
+
+After the initial research conclusion, a December 18 community report and a separate discussion reported that a small PTU patch re-enabled the telemetry service after it had been disabled in builds 13273298 and 13284307. Users report new action coverage and optional LAN access. This is fresh community evidence, not yet a CIG-published API contract or a maintainer-verified build matrix. The 5.0 RC1 build 13459838 was posted Dec. 17; community reports say the service came back in a subsequent small patch. [S47][S48]
+
+A current VerseGuide Desktop technical README documents the 5.0+ game telemetry passphrase, optional Local Services Access External setting, remote-PC connection, and bearer authorization. Its implementation describes gRPC over plaintext with the bearer passphrase; the passphrase is authentication, not transport encryption. Do not expose the game endpoint to the public internet. Keep it local unless remote access is actually needed, and use a firewall/private LAN. [S45][S46]
+
+**Revised status:** treat telemetry as potentially available on the newest 5.0 PTU build, but require runtime proof from Game.log and a successful stream. Do not use the old “PTU disabled” status as the current answer; retain it in the build-history record. Likewise, do not assume the new actions, fields, or power-pip values until enumerated and tested against the actual build.
+
+## Newly discovered projects
+
+- **VerseMFD:** a free, modular MFD framework with a drag-and-drop panel builder, 70+ layouts, 12+ themes, automatic page switching, seat-aware action availability, and modules for Stream Deck, Corsair iCUE/XENEON EDGE, VIRPIL, OBS and ROG Azoth. No MasterHUB module is listed. It is a strong competitor and integration target, but not a reason to abandon MasterControl's hardware-specific work. [S43][S44]
+- **Hardpoint:** an Apache-2.0 Rust app that reads telemetry, builds per-ship dashboards, sends actions through the game API, and includes companion/fleet status architecture. Its repository was last pushed Nov. 24, before the latest PTU telemetry changes, so it is a source/architecture reference until retested. [S49][S50]
+- **HotasHelper:** a free community tool that reads exported bindings, visualizes them on 20+ supported devices, and can light up physical buttons for testing. It is a useful UX reference for an offline binding inspector. [S53]
