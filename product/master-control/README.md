@@ -4,9 +4,9 @@ A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on 
 
 ## Included
 - Self-contained Windows x64 installer and portable build.
-- Three bundled profiles: **Ship Controls** (blue/cyan, Star Citizen Home/default), **Personal Controls** (amber/gold, on-foot game profile), and **Windows Controls** (desktop startup).
-- Fifteen LCD keys in each profile, with bundled Lucide vector icons.
-- Star Citizen automatically activates Personal Controls when `StarCitizen.exe` is foreground. Dial press switches between Personal Controls and Ship Controls; dial rotation cycles six Command Bridge views.
+- Eleven bundled profiles: **Windows Controls** plus ten Star Citizen profiles covering cockpit, on-foot, ground vehicles, mining, logistics, combat, racing, medical vehicles, and powered suits.
+- Fifteen LCD keys per profile, with readable text labels and icons. Ship Controls and Personal Controls also include the 30-image custom PNG artwork set; vehicle and specialist profiles use the bundled Lucide icon library.
+- Star Citizen foreground detection and live vehicle identity drive profile selection. The main dial previews/selects the active vehicle profile and cycles six Command Bridge views; Knob 1 previews/confirms the job and Knob 2 previews/confirms a crew station. Knob 3 remains unassigned until a safe, verified function is defined.
 - Five Ship Controls faders send configured keyboard hotkeys only while Star Citizen is the foreground application. They are stepped hotkey controls, **not analog axes**.
 - All three knobs and both rollers remain unassigned.
 
