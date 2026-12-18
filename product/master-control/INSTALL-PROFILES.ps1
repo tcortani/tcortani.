@@ -86,7 +86,12 @@ foreach ($name in $requiredProfiles) {
 
 # Assets are versioned product resources. Copy the complete current tree, including all 165 PNGs.
 # Never tint or mutate authored artwork during installation.
-Copy-Item -Path (Join-Path $assetSource "StarCitizen") -Destination $assetDestination -Recurse -Force
+$starCitizenSource = Join-Path $assetSource "StarCitizen"
+$profileAssetFolders = @(Get-ChildItem -Path $starCitizenSource -Directory)
+if ($profileAssetFolders.Count -ne 11) { throw "Expected 11 new profile artwork folders; found $($profileAssetFolders.Count)." }
+foreach ($folder in $profileAssetFolders) {
+    Copy-Item -LiteralPath $folder.FullName -Destination $assetDestination -Recurse -Force
+}
 
 $settingsPath = Join-Path $dataRoot "settings.json"
 if ($CleanInstall -or -not (Test-Path $settingsPath)) {
