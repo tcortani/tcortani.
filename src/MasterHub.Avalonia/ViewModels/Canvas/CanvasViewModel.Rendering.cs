@@ -102,6 +102,11 @@ public partial class CanvasViewModel
                 !string.IsNullOrWhiteSpace(key.TelemetryImagePath)
                     ? key.TelemetryImagePath
                     : (isStateActive && key.HasActiveImage) ? key.ActiveImagePath : key.ImagePath);
+            string renderBaseImagePath = MediaPaths.ResolveForRendering(
+                !string.IsNullOrWhiteSpace(key.TelemetryImagePath) ? key.TelemetryImagePath : key.ImagePath);
+            string renderActiveImagePath = string.IsNullOrWhiteSpace(key.TelemetryImagePath)
+                ? MediaPaths.ResolveForRendering(key.ActiveImagePath)
+                : "";
 
             string effectiveFit = (isStateActive && key.HasActiveImage)
                 ? key.ActiveImageFitMode
@@ -156,13 +161,11 @@ public partial class CanvasViewModel
                     effectiveSubtitle,
                     key.RenderBackgroundHex,
                     key.RenderTextColorHex,
-                    effectiveMedia,
+                    renderBaseImagePath,
                     key.FontFamily,
                     key.FontSize,
                     key.IsPressed,
-                    string.IsNullOrWhiteSpace(key.TelemetryImagePath)
-                        ? MediaPaths.ResolveForRendering(key.ActiveImagePath)
-                        : "",
+                    renderActiveImagePath,
                     string.IsNullOrWhiteSpace(key.TelemetryImagePath) && key.IsActiveToggleState,
                     key.RenderSubtitleColorHex,
                     key.IsBold,
