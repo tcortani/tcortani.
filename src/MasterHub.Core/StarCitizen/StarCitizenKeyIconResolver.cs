@@ -6,6 +6,31 @@ namespace MasterHub.Core.StarCitizen;
 /// </summary>
 public static class StarCitizenKeyIconResolver
 {
+
+    /// <summary>
+    /// Matches a live-state control to its profile key. Artwork-backed keys intentionally
+    /// have no subtitle overlay, so fall back to their stable configured hotkey identifier.
+    /// </summary>
+    public static bool MatchesControlLabel(string? controlLabel, string? configuredSubtitle, string? actionParameter)
+    {
+        if (string.IsNullOrWhiteSpace(controlLabel)) return false;
+
+        string expected = controlLabel.Trim();
+        if (!string.IsNullOrWhiteSpace(configuredSubtitle))
+            return string.Equals(expected, configuredSubtitle.Trim(), StringComparison.OrdinalIgnoreCase);
+
+        string? inferred = actionParameter?.Trim().ToUpperInvariant() switch
+        {
+            "N" => "LANDING",
+            "K" => "VTOL",
+            "B" => "NAV MODE",
+            "I" => "ENGINES",
+            "O" => "SHIELDS",
+            _ => null
+        };
+        return string.Equals(expected, inferred, StringComparison.OrdinalIgnoreCase);
+    }
+
     public static string? Resolve(string? controlLabel, StarCitizenTelemetrySnapshot snapshot)
     {
         if (snapshot.Status != StarCitizenTelemetryStatus.Live || string.IsNullOrWhiteSpace(controlLabel))
