@@ -60,6 +60,12 @@ These are source observations, not proof of physical hardware operation.
 - The telemetry accumulator independently tracks vehicle, weapons, actor, and game sections and expires stale sections after three seconds. Unit tests and live integration still need to verify partial updates, stale transitions, reconnects, and UI recovery.
 - Profile-specific themes and full application visual consistency have not yet been validated across all screens.
 
+## Changes made during this audit
+
+- Updated PR #6 title and description to reflect the new-generation scope and explicitly document confirmed legacy package assumptions.
+- Added `product/master-control/VALIDATE-ARTWORK.py`, a fail-closed validator requiring 11 profiles, 165 unique manifest mappings, profile/action mapping consistency, zero approved legacy reuse, and 165 present 72×72 PNG assets.
+- Added the validator to `.github/workflows/master-control-build.yml` as a release gate. The gate is expected to fail until the profile definitions and all 165 new assets are actually integrated; it prevents a partial or legacy-only package from passing as complete.
+
 ## Work remaining
 
 1. Replace all 30-image assumptions in build, installer, clean-install, and smoke-test paths.
