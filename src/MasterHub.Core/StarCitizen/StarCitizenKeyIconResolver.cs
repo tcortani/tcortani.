@@ -31,6 +31,20 @@ public static class StarCitizenKeyIconResolver
         return string.Equals(expected, inferred, StringComparison.OrdinalIgnoreCase);
     }
 
+    /// <summary>
+    /// Returns the stable display label for the five supported telemetry-driven ship controls.
+    /// This label is used only while telemetry artwork replaces the normal labeled artwork.
+    /// </summary>
+    public static string? ResolveControlLabel(string? actionParameter) => actionParameter?.Trim().ToUpperInvariant() switch
+    {
+        "N" => "LANDING",
+        "K" => "VTOL",
+        "B" => "NAV MODE",
+        "I" => "ENGINES",
+        "O" => "SHIELDS",
+        _ => null
+    };
+
     public static string? Resolve(string? controlLabel, StarCitizenTelemetrySnapshot snapshot)
     {
         if (snapshot.Status != StarCitizenTelemetryStatus.Live || string.IsNullOrWhiteSpace(controlLabel))
