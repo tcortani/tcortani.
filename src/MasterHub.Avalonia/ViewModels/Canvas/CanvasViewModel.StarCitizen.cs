@@ -118,7 +118,7 @@ public partial class CanvasViewModel
     {
         foreach (var key in Keys)
         {
-            if (!string.Equals(key.CustomSubtitle?.Trim(), keyLabel, StringComparison.OrdinalIgnoreCase))
+            if (!StarCitizenKeyIconResolver.MatchesControlLabel(keyLabel, key.CustomSubtitle, key.ActionParameter))
                 continue;
             if (string.Equals(key.TelemetryImagePath, imagePath, StringComparison.Ordinal)) return;
             key.TelemetryImagePath = imagePath;
