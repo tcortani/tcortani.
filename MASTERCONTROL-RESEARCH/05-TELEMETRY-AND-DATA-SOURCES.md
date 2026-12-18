@@ -76,3 +76,29 @@ The observed service listens on 127.0.0.1:2942, gRPC over HTTP/2 plaintext, with
 ### Recommended telemetry contract
 
 Each normalized field should carry: value, present, sourceBuild, receivedAt, section, optional, freshness, and quality. Maintain per-section freshness and merge partial frames only within the same schema/build. Use the observed ~17 frames/sec as a benchmark, not a guaranteed cadence. A 3-second stale threshold is used by the community implementation; MasterControl should make it configurable and test with live captures. [S19]
+
+
+## Breaking update — 5.0 RC1 telemetry may be re-enabled (Dec. 18, 2026)
+
+The disabled-service matrix above remains accurate for the exact builds it records (13273298 and 13284307). It is no longer safe to extrapolate that status to the newest PTU. On Dec. 18, users reported that a small patch after the 5.0 RC1 release-candidate build re-enabled telemetry and added new options/actions. One thread reports new LAN binding; a separate thread confirms users were seeing it enabled after the overnight update. These are fresh, multiple-user reports, but the current SC Telemetry Deck API page has not yet added the new build to its matrix. [S47][S48][S19]
+
+### New remote-access security model
+
+VerseGuide Desktop's current technical documentation says 5.0+ can expose telemetry to another PC when the user enables Local Services Access External and supplies the game telemetry passphrase. The client sends the passphrase as a Bearer authorization value over gRPC. The documented game transport is plaintext (no TLS), so the passphrase is an authentication gate, not encryption. Do not forward this endpoint through a router, expose it to the public internet, or trust arbitrary LAN clients. Prefer loopback; if a tablet/second PC is needed, use a private trusted LAN, firewall rules, and a local authenticated/encrypted gateway for any other app-facing access. [S45][S46]
+
+### Runtime verification now required for every build
+
+1. Record exact channel and build.
+2. Confirm the user enabled Game Telemetry in the game's own options.
+3. If remote access is required, verify Local Services Access External and the game passphrase; do not store the passphrase in logs or export it.
+4. Inspect Game.log for telemetry service registration and the port actually opened.
+5. Connect and verify a stream after character spawn; check field presence and timestamps.
+6. Enumerate triggerable actions from the running game; never hardcode the previous 112-action count.
+7. Test one harmless action (for example, lights) and verify a corresponding state change before enabling any further actions.
+
+### Unknowns after the new patch
+
+- Exact new PTU build number that re-enabled the service is not established by the sources reviewed here.
+- Whether the service binds loopback only by default or changes its bind address only after External access is enabled must be checked on the installed build.
+- Whether the action list changed, which new actions are safe, and whether power-pip adjustment was added remain unverified.
+- Whether numerical power allocation and shield-face values are exposed in the new schema remains unverified. The older schema conclusions above must not be carried forward as facts about the new build until the new descriptor is scanned.
