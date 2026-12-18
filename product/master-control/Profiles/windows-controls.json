@@ -25,7 +25,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:gamepad-2",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/01_STAR_CITIZEN.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -44,7 +44,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:app-window",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/02_MASTER_CONTROL.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -63,7 +63,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:globe",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/03_RSI.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -82,7 +82,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:compass",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/04_BROWSER.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -101,7 +101,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:folder",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/05_FILES.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -120,7 +120,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:activity",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/06_TASK_MGR.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -139,7 +139,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:scan",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/07_SCREENSHOT.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -158,7 +158,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:clipboard",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/08_CLIPBOARD.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -177,7 +177,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:monitor",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/09_DESKTOP.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -196,7 +196,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:settings",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/10_WINDOWS.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -215,7 +215,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:search",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/11_SEARCH.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -234,7 +234,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:mail",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/12_GMAIL.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -253,7 +253,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:git-branch",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/13_GITHUB.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -272,7 +272,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:message-circle",
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/14_CHATGPT.png",
       "ImageFitMode": "Contain"
     },
     {
@@ -291,7 +291,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": null,
+      "ImagePath": "masterhub-asset:StarCitizen/windows-controls/15_RESERVED.png",
       "ImageFitMode": "Contain"
     }
   ],
@@ -413,7 +413,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:gamepad-2",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/01_STAR_CITIZEN.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -432,7 +432,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:app-window",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/02_MASTER_CONTROL.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -451,7 +451,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:globe",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/03_RSI.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -470,7 +470,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:compass",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/04_BROWSER.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -489,7 +489,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:folder",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/05_FILES.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -508,7 +508,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:activity",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/06_TASK_MGR.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -527,7 +527,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:scan",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/07_SCREENSHOT.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -546,7 +546,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:clipboard",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/08_CLIPBOARD.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -565,7 +565,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:monitor",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/09_DESKTOP.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -584,7 +584,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:settings",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/10_WINDOWS.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -603,7 +603,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:search",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/11_SEARCH.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -622,7 +622,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:mail",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/12_GMAIL.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -641,7 +641,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:git-branch",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/13_GITHUB.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -660,7 +660,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:message-circle",
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/14_CHATGPT.png",
           "ImageFitMode": "Contain"
         },
         {
@@ -679,7 +679,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": null,
+          "ImagePath": "masterhub-asset:StarCitizen/windows-controls/15_RESERVED.png",
           "ImageFitMode": "Contain"
         }
       ],
