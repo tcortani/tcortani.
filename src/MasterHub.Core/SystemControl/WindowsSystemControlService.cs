@@ -176,6 +176,26 @@ public class WindowsSystemControlService : ISystemControlService
         mouse_event(MOUSEEVENTF_WHEEL, 0, 0, data, UIntPtr.Zero);
     }
 
+    public void ScrollVerticalModified(int clicks, string modifier)
+    {
+        byte virtualKey = modifier?.Trim().ToUpperInvariant() switch
+        {
+            "LEFTALT" => 0xA4,
+            "RIGHTALT" => 0xA5,
+            _ => throw new ArgumentException("Only LeftAlt and RightAlt wheel modifiers are supported.", nameof(modifier))
+        };
+
+        SendKeyEvent(virtualKey, keyUp: false);
+        try
+        {
+            ScrollVertical(clicks);
+        }
+        finally
+        {
+            SendKeyEvent(virtualKey, keyUp: true);
+        }
+    }
+
     public void ScrollHorizontal(int clicks)
     {
         uint data = (uint)(clicks * 120);
