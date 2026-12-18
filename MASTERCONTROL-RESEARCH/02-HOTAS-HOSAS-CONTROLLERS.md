@@ -33,3 +33,17 @@ Do not copy a curve from another pilot. Device mechanics, stick tension, sensor 
 The MasterHUB is not a substitute for a full analog flight stick. Its faders/knobs can complement an existing controller but should not be presented as flight axes until their resolution, return behavior, and game binding support are verified.
 
 Keep Joystick Gremlin/vJoy/HIDHide integration optional. MasterControl can offer export/import diagnostics and detect visible device-order changes without forcing a virtual-device architecture on all users.
+
+## Additional firsthand controller findings
+
+A large HOSAS community author publishes multiple device-specific XML profiles and diagrams, with support for dual T.16000M, VKB Gladiator, Virpil Alpha/Alpha Prime, and HOTAS combinations. The author uses JoyToKey to translate a joystick button into a keyboard modifier because native joystick modifiers are not available in the cited setup. [S28]
+
+Recent player discussions show no single universal HOSAS axis map. Common patterns split rotation and translation between hands; an omni-throttle angle can make twist/translation more intuitive. Some users add rudder pedals for forward/reverse or yaw; others use a thumb hat for vertical strafe. HOTAS remains viable when the throttle has enough additional axes or pedals fill the missing degrees of freedom. HOSAS is frequently preferred for precise 6DOF combat maneuvering, but HOTAS can be more economical or more comfortable for industrial/large-ship work. These are firsthand preferences, not measured performance trials or consensus statistics. [S29][S30]
+
+### MasterControl implications
+
+- Do not try to emulate a flight stick with the five faders. They are discrete/relative controls in the current implementation, not 6DOF axes.
+- Do not impose HOSAS assumptions on a keyboard/controller user.
+- For future integrations, offer optional binding templates for HOSAS, HOTAS, HOSAM, and gamepad users.
+- Preserve the player's existing joystick XML and device order. Device-order errors can make correct bindings appear swapped; Subliminal's guide recommends correcting order in Star Citizen with pp_resortdevices, not editing exported XML by hand. [S5][S6]
+- Avoid stacking joystick firmware curves, Gremlin curves, and in-game sensitivity curves without measuring the combined result.
