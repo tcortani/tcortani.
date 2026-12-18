@@ -35,3 +35,34 @@ Action: compare interaction patterns; do not reuse proprietary assets/code.
 ## GameGlass Shards / Touch Portal / VoiceAttack / SimHub
 
 These are potential adjacent tools, but this initial source set does not establish current direct MasterHUB compatibility or full Star Citizen API support for each. Evaluate them only against a concrete requirement and current official documentation.
+
+## Additional project audit: CoolTEK SDK
+
+Repository: https://github.com/projectzero7/cooltek-sdk  
+License: MIT OR Apache-2.0.  
+Repository status at research time: active public repository, last pushed July 23, 2026; repo metadata updated Dec. 6, 2026.  
+MasterHUB status: **partial**.
+
+Inspected module identifiers:
+- Base 4×6: product ID 0x01F6.
+- 15×Key IPS: 0x01FE.
+- 5×Fader: 0x0200.
+- 3×Knob: 0x0202.
+- 2×Roller: 0x0204.
+- 1×Dial IPS: 0x0206.
+
+Implemented capabilities found in source:
+- HID device discovery/open through hidapi.
+- Read module serial number.
+- Enter software mode for the 15-key IPS and dial IPS.
+- Type-state connection/disconnection wrapper.
+
+Not implemented in the inspected source:
+- Decoding physical key/fader/knob/roller events.
+- Sending key image data.
+- Sending RGB/lighting state.
+- Rendering/updating dial IPS content.
+- Reading fader/knob/roller positions.
+- Full module state/firmware management.
+
+Recommendation: inspect and potentially reuse the MIT/Apache-licensed device-identification and software-mode primitives after compatibility review, but do not add the SDK as if it completes MasterHUB integration. MasterControl still needs its own tested HID report implementation or a more complete upstream contribution. [S20]
