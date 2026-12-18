@@ -126,6 +126,27 @@ public sealed class StarCitizenTelemetryParserTests
     }
 
     [Fact]
+    public void Accumulator_ClearsFutureDatedSectionsAfterSystemClockMovesBackwards()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 18, 12, 0, 0, TimeSpan.Zero);
+
+        var initial = accumulator.Apply(
+            StarCitizenTelemetryService.ParseFrame(CreateResponse()), start);
+        Assert.Equal(false, initial.GearDeployed);
+        Assert.Equal(true, initial.VtolDeployed);
+
+        // Simulate a wall-clock correction: a prior section timestamp is now in the future.
+        var afterClockCorrection = accumulator.Apply(
+            StarCitizenTelemetryService.ParseFrame(Array.Empty<byte>()), start.AddSeconds(-1));
+
+        Assert.Null(afterClockCorrection.GearDeployed);
+        Assert.Null(afterClockCorrection.VtolDeployed);
+        Assert.Null(afterClockCorrection.MasterMode);
+        Assert.Equal(StarCitizenTelemetryStatus.Connected, afterClockCorrection.Status);
+    }
+
+    [Fact]
     public void ParsePower_TreatsOmittedProto3BooleansAsOffWhenPowerSectionExists()
     {
         var power = new List<byte>();
