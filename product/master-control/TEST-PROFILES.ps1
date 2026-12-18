@@ -115,6 +115,23 @@ $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*
 $shipArtwork = @("01_MOBIGLAS.png","02_STARMAP.png","03_COMMS.png","04_CAMERA.png","05_LANDING.png","06_VTOL.png","07_LIGHTS.png","08_DECOUPLE.png","09_NAV_MODE.png","10_CHAFF.png","11_DECOY.png","12_GIMBAL.png","13_POWER.png","14_ENGINES.png","15_SHIELDS.png")
 $personalArtwork = @("01_INTERACT.png","02_INVENTORY.png","03_MOBIGLAS.png","04_STARMAP.png","05_COMMS.png","06_CHAT.png","07_SIDEARM.png","08_PRIMARY.png","09_SECONDARY.png","10_GADGET.png","11_GRENADE.png","12_RELOAD.png","13_FLASHLIGHT.png","14_JUMP.png","15_PRONE.png")
 
+# Enforce the physical Cooler Master MasterHUB layout for every shipped profile.
+$allProfileFiles = @(Get-ChildItem (Join-Path $root "Profiles") -File -Filter "*.json")
+if ($allProfileFiles.Count -ne 11) { throw "Expected 11 shipped profiles, found $($allProfileFiles.Count)." }
+foreach ($profileFile in $allProfileFiles) {
+    $profileData = Get-Content $profileFile.FullName -Raw | ConvertFrom-Json
+    if (@($profileData.Keys).Count -ne 15) { throw "$($profileFile.Name) must contain exactly 15 physical keys." }
+    if (@($profileData.Pages).Count -lt 1 -or @($profileData.Pages[0].Keys).Count -ne 15) { throw "$($profileFile.Name) page 1 must contain exactly 15 physical keys." }
+    $expectedIndices = @(0..14)
+    $topIndices = @($profileData.Keys | ForEach-Object { [int]$_.Index })
+    $pageIndices = @($profileData.Pages[0].Keys | ForEach-Object { [int]$_.Index })
+    if (($topIndices -join ",") -ne ($expectedIndices -join ",")) { throw "$($profileFile.Name) top-level key indices must be exactly 0 through 14 in physical order." }
+    if (($pageIndices -join ",") -ne ($expectedIndices -join ",")) { throw "$($profileFile.Name) page 1 key indices must be exactly 0 through 14 in physical order." }
+    $top = ConvertTo-Json -InputObject @($profileData.Keys) -Depth 20 -Compress
+    $page = ConvertTo-Json -InputObject @($profileData.Pages[0].Keys) -Depth 20 -Compress
+    if ($top -ne $page) { throw "$($profileFile.Name) top-level keys and page 1 keys must match exactly." }
+}
+
 $profiles = @(
     @{ Path = Join-Path $root "Profiles/windows-controls.json"; Id = "windows-controls"; Name = "Windows Controls" },
     @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Ship Controls"; Other = "personal-controls" },
