@@ -513,4 +513,4 @@ if ($faderSource -notmatch "ScrollVerticalModified" -or
     $faderSource -notmatch "WheelUp" -or $faderSource -notmatch "WheelDown") {
     throw "Star Citizen faders must support modifier-qualified mouse wheel events for both limiter controls."
 }
-Write-Host "PASS: Ship Controls five faders use Engines, Shields, Weapons, Speed Limiter, and Acceleration Limiter; Personal Controls faders are safely unassigned."
+Write-Host "PASS: Ship Controls five faders use Engines, Shields, Weapons, Speed Limiter, and Acceleration Limiter; Personal Controls keeps its approved optic-zoom, zeroing, blank, movement-speed, and visibly unbound sensitivity layout."
