@@ -71,3 +71,28 @@ Accessed: 2026-12-18. Confidence is per finding, not an endorsement of every sta
 - S3/S19 action RPCs are build-specific and were not available in the latest tested PTU build matrix.
 - The RSI Community Hub SC Telemetry post is a community-authored tool announcement, not an official CIG API specification.
 - S25's keybind guide was last edited in 2023; use it as a checklist, not a current authoritative binding file.
+
+
+## Dec. 18 telemetry and ecosystem additions
+
+| ID | Source | Date / status | Evidence level | Relevant finding |
+|---|---|---|---|---|
+| S43 | VerseMFD official page: https://verseguide.com/tools/versemfd | Accessed Dec. 18, 2026 | MEDIUM-HIGH for advertised feature set | Free modular MFD framework, 70+ layouts, auto context pages, seat-aware controls, Stream Deck/iCUE/VIRPIL/OBS/ROG Azoth modules; no MasterHUB module listed. |
+| S44 | VerseMFD launch discussion: https://www.reddit.com/r/starcitizen/comments/1yn4atr/versemfd_mfdverseguidecom_modular_fully/ | Dec. 17, 2026 | MEDIUM | Author explains modular panel builder, pages, themes, add-ons and device modules; community feedback. |
+| S45 | VerseGuide Desktop README: https://gitlab.com/verseguide/VerseGuide-Desktop/-/blob/main/README.md | Updated Dec. 18, 2026 | HIGH for inspected technical description | 5.0+ game telemetry, passphrase, optional remote-PC connection, Local Services Access External, game gRPC transport and PolyForm Noncommercial 1.0.0 license. |
+| S46 | VerseGuide Desktop Local API: https://gitlab.com/verseguide/VerseGuide-Desktop/-/blob/main/docs/local-api.md | Accessed Dec. 18, 2026 | HIGH for published API contract | Separate WebSocket API, pairing, read/control scopes, token, subscriptions and access restrictions; not a full game telemetry relay. |
+| S47 | Reddit — Telemetry is back! Lets see everyone's projects: https://www.reddit.com/r/starcitizen/comments/1yntpge/telemetry_is_back_lets_see_everyones_projects/ | Dec. 18, 2026 | LOW-MEDIUM / breaking report | Users report a small patch re-enabled telemetry, expanded actions and optional LAN binding; not yet in maintainer's build matrix. |
+| S48 | Reddit — State of 5.0 telemetry: https://www.reddit.com/r/starcitizen/comments/1ynuhoh/state_of_50_telemetry/ | Dec. 18, 2026 | LOW-MEDIUM / corroborating report | Multiple users say an overnight/small patch restored telemetry; no exact build/API schema verified. |
+| S49 | Hardpoint source repository: https://github.com/SpyIncognito/cic-hardpoint | Created Nov. 22, last pushed Nov. 24, 2026 | HIGH for inspected source/metadata | Apache-2.0 Rust app, gRPC client, replay/scrub, schema crate, per-ship dashboards, game actions, companion and fleet features; not verified on newest PTU. |
+| S50 | Hardpoint CIC server: https://github.com/SpyIncognito/cic-panel | Last pushed Nov. 30, 2026 | HIGH for repository metadata/license | Apache-2.0 fleet/CIC server; probably unnecessary for MasterControl's single-user device focus. |
+| S51 | Hardpoint developer discussion: https://www.reddit.com/r/starcitizen/comments/1y4mlkr/new_telemetry_isnt_just_a_dashboard_so_much_more/ | Approx. Nov. 2026 | MEDIUM | Developer describes opt-in field sharing, local API-only actions, TLS fleet/companion links and open-source architecture. |
+| S52 | Reddit — A better experience for pilots: https://www.reddit.com/r/starcitizen/comments/1yjy9es/a_better_experience_for_pilots_mfd_screens_cougar/ | Dec. 13, 2026 | LOW-MEDIUM | Player describes MFD pages on external displays, Stream Deck live values, auto flight/on-foot/turret pages, voice callouts and MOZA force-feedback script. |
+| S53 | RSI Community Hub — HotasHelper.com: https://robertsspaceindustries.com/community-hub/post/hotas-helper-com-mEyGVkaG1q72J | Approx. July 2026 | MEDIUM | Free binding visualizer/tester; upload XML, visualize supported device maps and highlight button presses; author reports 20+ devices. |
+| S54 | YouTube — Building a 3D Printed and Laser Engraved Button Box: https://www.youtube.com/watch?v=Mrhiw4ZQZ5Y | May 5, 2022 | MEDIUM | End-to-end CAD, 3D printing, painting, laser engraving, LEDs, assembly and cockpit test. |
+| S55 | YouTube — How To Import My Custom Bindings in Star Citizen Alpha 3.22+: https://www.youtube.com/watch?v=47rOd69XFmE | Jan. 14, 2024 | MEDIUM | Detailed joystick profile import, JoyToKey setup, device numbering, inversion and testing walkthrough; version-specific. |
+| S56 | MFDIY development observation: https://mfdiy.app/ and https://domainarrivals.com/issues/2026-11-27/domains/mfdiy-app/ | Observed Nov. 27, 2026 | LOW-MEDIUM | In-development no-code browser MFD builder; demo data explicitly labelled; not a dependable integration dependency yet. |
+| S57 | RSI Spectrum — Alpha 5.0 RC1 PTU Patch Notes 13459838: https://robertsspaceindustries.com/spectrum/community/SC/forum/190048/thread/all-waves-star-citizen-alpha-5-0-ptu-patch-notes-3 | Dec. 17, 2026 | HIGH for the published patch notes | Official RC1 build/version and patch focus; telemetry re-enable was reported in a later small patch and is not documented in these notes. |
+
+### Status note for breaking telemetry reports
+
+The S47/S48 reports appeared after the earlier S19 build matrix was published. The matrix remains correct for the builds it lists, but it is stale for the latest reported patch. Do not treat the new availability as confirmed until a developer or user tests the exact current build and captures service registration plus a successful stream. The S45/S46 documentation provides the current passphrase/remote-access model, but should also be checked against the exact PTU build.
