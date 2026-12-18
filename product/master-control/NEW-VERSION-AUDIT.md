@@ -13,7 +13,7 @@ This document records source-verified findings. A requirement is not marked comp
 - The manifest explicitly records `legacyArtworkReuseApproved: 0`.
 - The 30 `legacyImageFromOriginalBuild: true` entries are provenance markers identifying old image references. They are not reuse approvals.
 - All 11 inspected profile definitions contain 15 keys, 5 sliders, 3 knobs, and a dial configuration.
-- The physical product documentation describes a Fader 5 module. The current profile schema also has five slider entries. The user-facing requirement mentions six power-level bars; this needs reconciliation as a display/UI requirement versus physical fader count. Do not invent a sixth physical input.
+- The product uses five physical faders (Fader 5), while the approved behavior is six discrete power levels across each fader's travel: levels 0–5 with five transitions. Six levels must not be mistaken for six physical sliders.
 - Windows Controls currently has five desktop slider assignments. The Ship Controls profile has five pilot-related assignments. Other Star Citizen profile files currently store five unassigned slider targets; role-selection code applies profile/role configuration dynamically.
 
 ## Confirmed legacy artwork/package carryovers
@@ -43,7 +43,7 @@ This document records source-verified findings. A requirement is not marked comp
 - Knob 2 previews stations; its press confirms.
 - Role selections are stored per vehicle profile; the coordinator notes that crew station cannot safely be inferred from the current telemetry feed.
 - Role selector previews time out and return to Command Bridge.
-- Five Star Citizen faders have an OFF threshold, engage hysteresis, and a fresh pickup baseline after re-engagement/profile transitions.
+- Five Star Citizen faders have an OFF threshold, engage hysteresis, and a fresh pickup baseline after re-engagement/profile transitions. The prior implementation used ten detents (0–10); it has now been corrected to six discrete levels (0–5) with five transitions. Unit tests were updated to cover the six-level full-travel behavior, OFF zone, pickup, and hysteresis.
 - Telemetry service reads the local Star Citizen gRPC endpoint; the UI subscribes and dispatches updates, clears telemetry icon overrides when live telemetry is lost, and restores configured artwork.
 
 These are source observations, not proof of physical hardware operation.
@@ -51,7 +51,7 @@ These are source observations, not proof of physical hardware operation.
 ### Confirmed gap / unresolved requirement
 
 - Knob 3 is explicitly left to generic configured behavior and has no Star Citizen contextual precision assignment in the inspected input handler. Its current profile configuration is `RotateAction: None` and `PressAction: None`. The current prompt requires a contextual precision-control role. The exact parameter/function mapping must be reconciled with the user's approved control design before assigning it; do not guess.
-- The current device/profile model has five physical sliders, while the request refers to six power-level bars. Determine whether the sixth is a display-only indicator or an additional software control. Do not invent a sixth physical fader.
+- The current device/profile model has five physical faders. The six-level requirement applies to each fader's discrete output levels (0–5), not to the number of physical controls.
 - The role-specific fader catalog and dynamic configuration must be checked against every profile/job/station combination before changing saved slider mappings.
 
 ## Visual and telemetry notes
