@@ -84,20 +84,23 @@ jobs:
           New-Item -ItemType Directory -Path "publish/profiles", "publish/assets/StarCitizen" -Force | Out-Null
           Copy-Item "$product/Profiles/*.json" "publish/profiles/" -Force
           Copy-Item "$product/settings.default.json" "publish/settings.json" -Force
-          $extract = Join-Path $env:RUNNER_TEMP "master-control-artwork"
-          Expand-Archive -LiteralPath "$product/assets/StarCitizen/Master-Control-Artwork-Source.zip" -DestinationPath $extract -Force
-          $artwork = Join-Path $extract "Master-Control-Artwork"
-          $pngs = @(Get-ChildItem -Path $artwork -Filter "*.png" -File -Recurse)
-          if ($pngs.Count -ne 30) { throw "Expected 30 artwork images; found $($pngs.Count)." }
-          Copy-Item (Join-Path $artwork "*") "publish/assets/StarCitizen/" -Recurse -Force
-          if (@(Get-ChildItem "publish/assets/StarCitizen" -Filter "*.png" -File -Recurse).Count -ne 30) { throw "Artwork staging did not produce 30 PNG files." }
+          $sourceAssets = "$product/assets/StarCitizen"
+          if (Test-Path "$sourceAssets/Master-Control-Artwork-Source.zip") {
+            Write-Warning "Legacy 30-image artwork archive is present in source but will not be staged or shipped."
+          }
+          $profileAssetFolders = @(Get-ChildItem -Path $sourceAssets -Directory)
+          foreach ($folder in $profileAssetFolders) {
+            Copy-Item -LiteralPath $folder.FullName -Destination "publish/assets/StarCitizen" -Recurse -Force
+          }
+          $stagedPngs = @(Get-ChildItem "publish/assets/StarCitizen" -Filter "*.png" -File -Recurse)
+          if ($stagedPngs.Count -ne 165) { throw "Expected 165 new profile artwork PNGs in staging; found $($stagedPngs.Count)." }
+          if (@(Get-ChildItem "publish/assets/StarCitizen" -Filter "*.zip" -File -Recurse).Count -ne 0) { throw "Legacy artwork archive must not be included in release assets." }
 
       - name: Generate actual artwork contact sheets
         run: |
           python -m pip install --disable-pip-version-check pillow
-          $artworkRoot = Join-Path (Join-Path $env:RUNNER_TEMP "master-control-artwork") "Master-Control-Artwork"
-          python ./product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py "$artworkRoot" ./artwork-contact-sheets
-          if (@(Get-ChildItem artwork-contact-sheets -Filter "*.png" -File).Count -ne 2) { throw "Expected two artwork contact sheets." }
+          python ./product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py ./product/master-control/Artwork/ARTWORK-MANIFEST.json ./publish/assets ./artwork-contact-sheets
+          if (@(Get-ChildItem artwork-contact-sheets -Filter "*.png" -File).Count -ne 11) { throw "Expected eleven profile artwork contact sheets." }
 
       - name: Generate all profile key and theme previews
         run: |
