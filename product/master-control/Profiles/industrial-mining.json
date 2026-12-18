@@ -176,7 +176,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:pause",
+      "ImagePath": "lucide:circle-stop",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -214,7 +214,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:hammer",
+      "ImagePath": "lucide:pickaxe",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -252,7 +252,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:zap",
+      "ImagePath": "lucide:cpu",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
@@ -271,7 +271,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:zap",
+      "ImagePath": "lucide:circuit-board",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#E6FF00"
     },
