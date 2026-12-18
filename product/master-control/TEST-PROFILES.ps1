@@ -1,5 +1,11 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$artworkManifest = Get-Content (Join-Path $root "Artwork/ARTWORK-MANIFEST.json") -Raw | ConvertFrom-Json
+if ($artworkManifest.profiles.Count -ne 11 -or $artworkManifest.summary.physicalKeyCount -ne 165 -or $artworkManifest.summary.legacyArtworkReuseApproved -ne 0) {
+    throw "The new artwork manifest must define 11 profiles, 165 new keys, and zero legacy reuse."
+}
+$artworkManifestById = @{}
+foreach ($artworkProfile in $artworkManifest.profiles) { $artworkManifestById[$artworkProfile.id] = $artworkProfile }
 $engineRoot = (Resolve-Path (Join-Path $root "../..")).Path
 $deckSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Actions/DeckActionType.cs") -Raw
 $audioSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Core/Audio/AudioSessionItem.cs") -Raw
@@ -15,13 +21,11 @@ $slidersViewSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/
 $keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Canvas/CanvasViewModel.KeyActions.cs") -Raw
 $smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
 $installerProfileSource = Get-Content (Join-Path $root "INSTALL-PROFILES.ps1") -Raw
-if (-not $installerProfileSource.Contains("MasterControlArtworkColorizer") -or
-    -not $installerProfileSource.Contains('Set-ProfileArtworkTheme $shipImages "star-citizen-cockpit" 0 168 255') -or
-    -not $installerProfileSource.Contains('Set-ProfileArtworkTheme $personalImages "personal-controls" 255 170 0') -or
-    -not $installerProfileSource.Contains('shadeFactors') -or
-    -not $installerProfileSource.Contains('Sort-Object Name') -or
-    -not $installerProfileSource.Contains("SHA256SUMS.txt") -or -not $installerProfileSource.Contains("Get-FileHash")) {
-    throw "The installed Ship Controls and Personal Controls artwork must be recolored to their approved neon themes."
+if ($installerProfileSource.Contains("MasterControlArtworkColorizer") -or
+    $installerProfileSource.Contains("Master-Control-Artwork-Source.zip") -or
+    -not $installerProfileSource.Contains("Assert-NewArtworkBundle") -or
+    -not $installerProfileSource.Contains("MIGRATE-PROFILE-ARTWORK.ps1")) {
+    throw "The profile installer must deploy authored manifest artwork without legacy recoloring and include safe artwork migration."
 }
 $sliderInspectorSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Views/Inspector/SliderInspectorView.axaml") -Raw
 $sliderViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/SliderItemViewModel.cs") -Raw
@@ -193,19 +197,13 @@ foreach ($item in $profiles) {
     if ($topLevelKeys -ne $pageKeys) { throw "$($item.Name) top-level keys and page 1 keys must match exactly." }
     foreach ($key in (@($p.Keys) + @($p.Pages[0].Keys))) {
         if ($item.Id -eq "windows-controls") {
-            if ([int]$key.Index -eq 14) {
-                if ($key.Action -ne "None" -or $key.CustomSubtitle -ne "RESERVED" -or $null -ne $key.ImagePath) {
-                    throw "Windows Controls key 14 must remain unassigned and reserved for future use."
-                }
-            } else {
-                if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
-                if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+            if ([int]$key.Index -eq 14 -and ($key.Action -ne "None" -or $key.CustomSubtitle -ne "RESERVED")) {
+                throw "Windows Controls physical key 15 must remain unassigned and reserved."
             }
-        } else {
-            $assetFolder = if ($item.Id -eq "star-citizen-cockpit") { "Ship_Controls" } else { "Personal_Controls" }
-            $assetName = if ($item.Id -eq "star-citizen-cockpit") { $shipArtwork[[int]$key.Index] } else { $personalArtwork[[int]$key.Index] }
-            $expectedAsset = "masterhub-asset:StarCitizen/$assetFolder/$assetName"
-            if ([string]$key.ImagePath -ne $expectedAsset) { throw "$($item.Name) key $($key.Index) must reference $expectedAsset." }
+        }
+        $expectedArtwork = $artworkManifestById[$item.Id].keys[[int]$key.Index].proposedAsset
+        if ([string]$key.ImagePath -ne $expectedArtwork) {
+            throw "$($item.Name) key $($key.Index + 1) must reference its manifest artwork $expectedArtwork."
         }
         foreach ($colorField in @("BackgroundColorHex", "TextColorHex", "SubtitleColorHex")) {
             if ([string]$key.$colorField -notmatch "^#[0-9A-Fa-f]{6}$") { throw "$($item.Name) key $($key.Index) has an invalid $colorField." }
@@ -366,13 +364,7 @@ foreach ($item in $profiles) {
         $expected = $expectedKeys[$i]
         $expectedAction = if ($expected.ContainsKey("Action")) { $expected.Action } else { "Hotkey" }
         $expectedParameter = if ($expected.ContainsKey("Parameter")) { $expected.Parameter } else { $expected.Hotkey }
-        $expectedImage = if ($item.Id -eq "windows-controls") {
-            if ($i -eq 14) { $null } else { "lucide:$($expected.Icon)" }
-        } elseif ($item.Id -eq "star-citizen-cockpit") {
-            "masterhub-asset:StarCitizen/Ship_Controls/$($shipArtwork[$i])"
-        } else {
-            "masterhub-asset:StarCitizen/Personal_Controls/$($personalArtwork[$i])"
-        }
+        $expectedImage = [string]$artworkManifestById[$item.Id].keys[$i].proposedAsset
         $expectedSubtitle = if ($item.Id -in @("star-citizen-cockpit", "personal-controls")) { "" } else { $expected.Label }
         if ($key.CustomSubtitle -ne $expectedSubtitle -or $key.Action -ne $expectedAction -or $key.ActionParameter -ne $expectedParameter -or $key.ImagePath -ne $expectedImage) {
             throw "$($item.Name) key $($i + 1) does not match its approved embedded/separate label, action, parameter, and artwork."
@@ -481,8 +473,11 @@ foreach ($id in $vehicleProfileIds) {
         if ($key.CustomSubtitle -in @("EXIT SEAT", "EXIT SUIT", "INTERACT") -and [int]$key.HotkeyHoldMs -lt 500) {
             throw "Vehicle profile $id key $($key.Index + 1) requires a 500 ms hold for $($key.CustomSubtitle)."
         }
-        # Production artwork is validated centrally against ARTWORK-MANIFEST.json by VALIDATE-ARTWORK.py.
-        # Do not require Lucide placeholders here; all 165 keys now require newly authored artwork.
+        $manifestKey = $artworkManifestById[$id].keys[[int]$key.Index]
+        if ($key.ImagePath -ne $manifestKey.proposedAsset -or $key.Action -ne $manifestKey.action -or
+            [string]$key.ActionParameter -ne [string]$manifestKey.actionParameter) {
+            throw "Vehicle profile $id key $($key.Index + 1) does not match its manifest artwork/action mapping."
+        }
         foreach ($field in @("BackgroundColorHex", "TextColorHex", "SubtitleColorHex")) {
             if ([string]$key.$field -notmatch "^#[0-9A-Fa-f]{6}$") { throw "Vehicle profile $id key $($key.Index) has invalid $field." }
         }
