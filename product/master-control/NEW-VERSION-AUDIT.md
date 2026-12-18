@@ -1,78 +1,89 @@
-# Master Control — Second-Pass Remediation Audit
+# Master Control — Fourth-Pass Engineering and Release Audit
 
+**Repository:** `tcortani/tcortani.`  
 **Branch:** `design/profile-visual-system`  
-**Pull request:** #6 (draft, open, unmerged)  
-**Audit status:** In progress  
-**Release status:** BLOCKED — production artwork files are not present.
+**Pull request:** #6 — draft, open, unmerged  
+**Implementation baseline inspected:** `90b0705967dfd93296a276aa56e0362e94b64e0e`  
+**Fourth-pass implementation commit at audit time:** `7327a1f3c2be171122115b3a97eaeb20ce27e683`  
+**Release status:** **BLOCKED** — 0/165 production artwork files exist; current full validation run has not completed.
 
-## Source of truth and verified scope
+## Verified repository state
 
-- 11 current profile definitions; 15 physical keys each; 5 physical faders; 3 knobs; one main dial.
-- 165 fresh artwork assets required; legacy artwork reuse approval remains zero.
-- Profile actions, action parameters, labels, and key positions were retained. The artwork work changed only image references.
-- Six power levels means values 0–5 with five transitions on each of the five physical faders.
+- All 11 shipped profile JSON files were fetched and inspected.
+- Every profile contains 15 top-level keys, one page, 15 page keys, five faders, and three knobs.
+- The profile and dial LED colors match the manifest accents across all 11 profiles.
+- The current artwork tree contains **0 production PNGs**. The 165 manifest entries are mappings only and are not counted as artwork.
+- The PR remains open, draft, and unmerged. No merge or local-machine installation was performed.
 
-## Second-pass corrections committed
+## Fourth-pass code changes
 
-| Area | Files changed | Result |
+| Area | Changes | Status |
 |---|---|---|
-| Profile artwork mapping | `product/master-control/Profiles/*.json` (all 11) | All 165 key positions now point to their manifest-defined `masterhub-asset:` tokens. Existing key actions and parameters were not edited. |
-| Build staging | `.github/workflows/master-control-build.yml` | Removed extraction/staging of the original 30-image ZIP. Stages profile asset directories, rejects wrong asset count and ZIP archives, and generates 11 profile contact sheets from actual assets. |
-| Installer | `product/master-control/INSTALL-PROFILES.ps1` | Removed the old ZIP/checksum/recolor path. Validates all 165 manifest references, 11 profile definitions, file presence, PNG format, 72×72 dimensions, no extra PNGs, and no ZIP archives. Copies authored artwork without recoloring. |
-| Clean-install/update tests | `product/master-control/TEST-INSTALL-PROFILES.ps1` | Replaced 30-image/recolor assertions with 165-asset checks and added migration/custom-image/settings preservation coverage. |
-| Installer smoke test | `product/master-control/TEST-INSTALLER-SMOKE.ps1` | Requires 165 assets and verifies all remain after uninstall alongside user profiles/settings. |
-| Contact sheets | `product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py` | Now reads the manifest and creates 11 profile previews from the 165 individual files. Contact sheets are not used as production assets. |
-| Upgrade migration | `product/master-control/MIGRATE-PROFILE-ARTWORK.ps1` | Migrates only image paths that exactly match the old shipped default recorded in the manifest; creates rollback copies; preserves custom image paths, labels, actions, settings, and other profile properties. |
-| Installer integration | `installer/MasterHub.iss` | Packages the migration script/manifest and runs migration after installation; existing user profiles are backed up before setup. |
-| Legacy archive | `product/master-control/assets/StarCitizen/Master-Control-Artwork-Source.zip` | Deleted from the development branch; it is not staged or shipped. |
-| Artwork gate | `product/master-control/VALIDATE-ARTWORK.py` | Hardened against path traversal, extra PNGs, missing files, duplicate mappings, and legacy ZIPs. |
-| Fader | `StarCitizenFaderPickupState.cs` and its unit tests | Six-level (0–5) detents with five transitions, OFF/pickup/hysteresis behavior; updated unit tests. |
+| Fader test | Corrected the full-travel test to establish pickup at the minimum active threshold (8%) after the OFF zone, then exercise all five transitions through levels 0–5. | IMPLEMENTED; CI verification pending |
+| CI trigger | Added the active development branch to push triggers. The PR base branch was already present in the pull-request base-branch filter; the earlier assertion that it was absent was incorrect. | IMPLEMENTED |
+| Artwork validator | Replaced PNG-header-only inspection with full Pillow decoding, exact PNG-format/dimension checks, and SHA-256 digest of decoded RGBA pixels to reject duplicate visual content. Added exact profile-directory count and case-insensitive PNG/ZIP discovery. | IMPLEMENTED; negative tests pending CI |
+| Artwork negative tests | Added temporary fixture-based tests for missing assets, duplicate mappings, duplicate decoded content, wrong dimensions, invalid PNG, path traversal, extra PNGs, legacy ZIP, invalid profile count, invalid key count, and legacy reuse. | IMPLEMENTED; pending CI |
+| Telemetry accumulator | Changed partial-section merges to retain prior non-null field values when a new frame omits those fields, while retaining section-specific expiration. Added a regression test for a partial vehicle-section update. | IMPLEMENTED; CI verification pending |
+| Profile tests | Added manifest checks for every profile's physical key position, action, action parameter, profile LED accent, and dial accent. | IMPLEMENTED; CI verification pending |
+| Migration | Added recovery handling for abandoned migration temp files, rollback restoration when the destination is unreadable, temporary JSON validation, and atomic replacement after backup. | IMPLEMENTED; Windows installer test pending |
+| Knob configuration | Added selectable rotation and press action controls, press-action parameter editing, and explicit status text. Knobs 1 and 2 identify as contextual role selectors; knob 3 remains **BIND REQUIRED** until a supported action is configured. | IMPLEMENTED; build and UI verification pending |
 
-## Artwork state — independently checked
+## Artwork status by profile
 
-- Manifest mappings: **165/165**.
-- Profile mappings: **15/15 for each of the 11 profiles**.
-- Actual production PNG files in the repository asset tree: **0/165**.
-- Therefore the artwork validator, installer, and release staging are intentionally fail-closed and cannot pass yet.
-- The former 30-image ZIP was removed. It is not being counted as artwork.
-- No generated contact sheet or placeholder is counted as a production key asset.
+| Profile | Required | Actual production files | Validation |
+|---|---:|---:|---|
+| cargo-logistics | 15 | 0 | BLOCKED — no source images |
+| ground-combat | 15 | 0 | BLOCKED — no source images |
+| ground-rover | 15 | 0 | BLOCKED — no source images |
+| industrial-mining | 15 | 0 | BLOCKED — no source images |
+| medical-ground | 15 | 0 | BLOCKED — no source images |
+| personal-controls | 15 | 0 | BLOCKED — no source images |
+| power-suit | 15 | 0 | BLOCKED — no source images |
+| racing-vehicle | 15 | 0 | BLOCKED — no source images |
+| speeder-bike | 15 | 0 | BLOCKED — no source images |
+| star-citizen-cockpit | 15 | 0 | BLOCKED — no source images |
+| windows-controls | 15 | 0 | BLOCKED — no source images |
+| **Total** | **165** | **0** | **BLOCKED** |
 
-## Control and telemetry status
+No generated contact sheet, manifest token, placeholder, or legacy image is counted as a production asset. Image generation was unavailable during the prior attempt; the available image output path does not directly create and commit 165 individually validated repository assets.
 
-| Requirement | Status | Evidence / limitation |
+## Verification evidence and remaining status
+
+### CI
+
+- Earlier run `50318619690` built the solution successfully but failed the test stage: 335/335 Avalonia tests passed; Core tests had 1 failure and 1,251 passes. The failure was `FullTravelProvidesExactlySixLevelsAndFiveTransitions`, which expected an output step immediately after an OFF-zone sample without first establishing an active pickup baseline.
+- The fader test was corrected.
+- Subsequent runs were cancelled as newer commits superseded them; cancelled runs are not counted as successful.
+- Run for commit `7327a1f3c2be171122115b3a97eaeb20ce27e683` was queued at the time of this audit. No conclusion is claimed.
+
+### Control and telemetry
+
+| Feature | Status | Verification |
 |---|---|---|
-| Main dial preview/confirm | IMPLEMENTED | Source has preview/confirm coordinator behavior; requires event-sequence tests and physical device validation. |
-| Knob 1 job selection | IMPLEMENTED | Source has preview/confirm behavior; physical device validation remains. |
-| Knob 2 crew-station selection | IMPLEMENTED | Source has preview/confirm behavior; station cannot be inferred from telemetry and remains a user selection. |
-| Knob 3 contextual precision role | NOT STARTED | No approved exact parameter mapping was found; do not invent one. |
-| Five physical faders / six levels | IMPLEMENTED | Six-level state machine and tests changed; CI test run and hardware/game validation pending. |
-| Vehicle/role-specific fader bindings | BLOCKED | Unverified game bindings remain unassigned and must display BIND REQUIRED. |
-| Telemetry freshness/partial updates | IMPLEMENTED | Accumulator tracks separate sections and expiry; automated and live reconnection/focus testing still required. |
-| Full application visual consistency | NOT STARTED | A source-level screen-by-screen visual audit remains. |
+| Main dial preview/confirm/restore | IMPLEMENTED | Source inspected; physical device testing not performed |
+| Knob 1 job selection | IMPLEMENTED | Contextual preview/confirm path exists; physical testing not performed |
+| Knob 2 crew-station selection | IMPLEMENTED | Contextual preview/confirm path exists; physical testing not performed |
+| Knob 3 precision-control role | BLOCKED | No specific approved Star Citizen precision binding was found in prior project decisions. Configurable rotation/press actions and BIND REQUIRED feedback are now exposed; no continuous analog capability is assumed. |
+| Five physical faders, levels 0–5 | IMPLEMENTED | State machine and tests updated; physical travel, reconnect, and game behavior remain unverified |
+| Telemetry partial updates | IMPLEMENTED | Non-null field merge and regression test added; CI/live telemetry verification pending |
+| Telemetry expiry/reconnect/focus | IMPLEMENTED | Existing section expiry and stream timeout code inspected; full live verification pending |
+| Visual system | IMPLEMENTED | Source/profile accent consistency inspected; production key artwork and full visual review remain blocked |
 
-## CI and release evidence
+### Installer and packages
 
-- Latest observed PR workflow run: **#296**, run ID `50318317688`, in progress at last inspection.
-- Build, tests, artwork gate, installation tests, packaging, and installer smoke test have not yet produced final results for this latest commit.
-- Do not interpret an in-progress run as a pass.
-- No physical MasterHUB device or live Star Citizen session was available for this repository audit.
-- No release package is being claimed as install-ready.
+- Migration now backs up before writing, validates the temporary JSON, and uses atomic replacement.
+- Interrupted-write recovery is implemented but has not yet passed the Windows integration test.
+- Fresh-install, upgrade, uninstall, and reinstall smoke tests have not been verified on this fourth-pass head.
+- The workflow stops at the artwork gate while the 165 files are absent; therefore installer and portable packages are not release outputs.
+- No exact release package location exists for this blocked run.
 
-## Remaining blockers / next work
+## Remaining mandatory release gates
 
-1. Produce the 165 individually designed 72×72 PNG assets in the exact manifest paths. This is the release-critical blocker.
-2. Run the 165-asset validator against real generated artwork; fix any invalid mappings or images.
-3. Complete Knob 3's contextual precision assignment only after the exact approved function and binding are established.
-4. Verify role-specific fader bindings in Star Citizen; retain BIND REQUIRED for anything not verified.
-5. Complete automated tests for dial/knob event sequences, telemetry expiry/reconnect/focus transitions, and package parity.
-6. Inspect and correct any CI failures from run #296 and subsequent runs.
-7. Perform screen-by-screen visual review and physical controller/game testing.
-8. Complete independent release audit and publish only after every release gate passes.
+1. Create and commit 165 individual, original, 72×72 PNG assets; validate pixel uniqueness and exact manifest mapping.
+2. Complete the artwork validator negative-test suite on CI.
+3. Complete full .NET tests, PowerShell profile tests, migration tests, installer smoke tests, package parity, and installer generation on the latest head.
+4. Verify knob action configuration and all dial/knob/fader behavior with the physical MasterHUB.
+5. Verify telemetry transitions against a live Star Citizen session, including vehicle changes and delayed/partial updates.
+6. Perform a fresh independent audit after all gates pass.
 
-## Safeguards
-
-- PR #6 remains draft and unmerged.
-- No physical key actions or assignments were intentionally changed.
-- No user computer was modified.
-- Legacy material is retained only in manifest provenance/history where applicable; the obsolete source ZIP was removed.
-- No hardware test, artwork completion, or release readiness is claimed without evidence.
+**No release-readiness claim is made.** PR #6 remains draft, open, and unmerged.
