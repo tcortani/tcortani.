@@ -60,7 +60,7 @@ public static class MasterControlArtworkColorizer
                         }
 
                         double normalized = (peak - 25) / 230.0;
-                        double intensity = 0.08 + 0.92 * Math.Pow(normalized, 0.72);
+                        double intensity = 0.18 + 0.82 * Math.Pow(normalized, 0.45);
                         pixels[offset] = (byte)Math.Max(0, Math.Min(255, Math.Round(blue * intensity)));
                         pixels[offset + 1] = (byte)Math.Max(0, Math.Min(255, Math.Round(green * intensity)));
                         pixels[offset + 2] = (byte)Math.Max(0, Math.Min(255, Math.Round(red * intensity)));
@@ -188,6 +188,48 @@ try {
     Copy-Item (Join-Path $artworkRoot "*") -Destination $assetDestination -Recurse -Force
 } finally {
     if (Test-Path $extractRoot) { Remove-Item -LiteralPath $extractRoot -Recurse -Force }
+}
+
+# Fail installation rather than silently shipping blank LCD keys if any profile artwork path is wrong.
+$assetRoot = Join-Path $dataRoot "assets"
+foreach ($profileName in @("star-citizen-cockpit.json", "personal-controls.json")) {
+    $profilePath = Join-Path $source $profileName
+    $profile = Get-Content -LiteralPath $profilePath -Raw | ConvertFrom-Json
+    if (@($profile.Keys).Count -ne 15) {
+        throw "$profileName must define exactly 15 physical key entries."
+    }
+    $resolvedArtworkCount = 0
+    foreach ($key in $profile.Keys) {
+        foreach ($propertyName in @("ImagePath", "ActiveImagePath")) {
+            $logicalPath = [string]$key.$propertyName
+            if ([string]::IsNullOrWhiteSpace($logicalPath) -or
+                -not $logicalPath.StartsWith("masterhub-asset:", [StringComparison]::OrdinalIgnoreCase)) {
+                continue
+            }
+            $relativePath = $logicalPath.Substring("masterhub-asset:".Length).Replace('/', [char]92)
+            $resolvedPath = [IO.Path]::GetFullPath((Join-Path $assetRoot $relativePath))
+            $assetPrefix = [IO.Path]::GetFullPath($assetRoot) + [IO.Path]::DirectorySeparatorChar
+            if (-not $resolvedPath.StartsWith($assetPrefix, [StringComparison]::OrdinalIgnoreCase)) {
+                throw "Unsafe artwork path in $profileName: $logicalPath"
+            }
+            if (-not (Test-Path -LiteralPath $resolvedPath -PathType Leaf)) {
+                throw "Missing LCD artwork referenced by $profileName key $($key.Index): $logicalPath"
+            }
+            $bitmap = [System.Drawing.Image]::FromFile($resolvedPath)
+            try {
+                if ($bitmap.Width -lt 16 -or $bitmap.Height -lt 16) {
+                    throw "LCD artwork is unexpectedly small: $logicalPath"
+                }
+            } finally {
+                $bitmap.Dispose()
+            }
+            $resolvedArtworkCount++
+        }
+    }
+    if ($resolvedArtworkCount -lt 15) {
+        throw "$profileName has only $resolvedArtworkCount resolvable key images; expected at least 15."
+    }
+    Write-Host "Verified $resolvedArtworkCount referenced LCD image(s) for $profileName."
 }
 Write-Host "Installed 30 checksum-verified Star Citizen key artwork images with profile-specific neon colors."
 
