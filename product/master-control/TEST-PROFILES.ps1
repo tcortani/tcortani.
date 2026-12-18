@@ -494,8 +494,19 @@ for ($i = 0; $i -lt 5; $i++) {
     }
 }
 $personalProfile = Get-Content (Join-Path $root "Profiles/personal-controls.json") -Raw | ConvertFrom-Json
-if (@($personalProfile.Sliders | Where-Object { $_.TargetType -ne "None" -or $_.DisplayTarget -ne "UNASSIGNED" }).Count -gt 0) {
-    throw "Personal Controls faders must remain unassigned until on-foot mappings are verified."
+$expectedPersonalFaders = @(
+    @{ Target = "Process"; Payload = "SC|OPTIC ZOOM|WheelUp|WheelDown"; Label = "OPTIC ZOOM" },
+    @{ Target = "Process"; Payload = "SC|WEAPON ZEROING|PageUp|PageDown"; Label = "ZEROING DISTANCE" },
+    @{ Target = "None"; Payload = ""; Label = "UNASSIGNED" },
+    @{ Target = "Process"; Payload = "SC|MOVEMENT SPEED|WheelUp|WheelDown"; Label = "MOVEMENT SPEED" },
+    @{ Target = "None"; Payload = ""; Label = "LOOK SENSITIVITY (UNBOUND)" }
+)
+for ($i = 0; $i -lt 5; $i++) {
+    $fader = $personalProfile.Sliders[$i]
+    $expected = $expectedPersonalFaders[$i]
+    if ($fader.TargetType -ne $expected.Target -or $fader.TargetProcessName -ne $expected.Payload -or $fader.DisplayTarget -ne $expected.Label) {
+        throw "Personal Controls fader $($i + 1) does not match its approved role and safe binding state."
+    }
 }
 if ($faderSource -notmatch "ScrollVerticalModified" -or
     $faderSource -notmatch "LeftAlt" -or $faderSource -notmatch "RightAlt" -or
