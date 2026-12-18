@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - v2/star-citizen-profile-expansion
+      - design/profile-visual-system
   pull_request:
     branches:
       - draft-2/integration-hardening
