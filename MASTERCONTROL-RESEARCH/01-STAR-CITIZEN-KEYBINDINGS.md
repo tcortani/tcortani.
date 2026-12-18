@@ -83,3 +83,13 @@ BuzZzKiller documents that Star Citizen does not natively support joystick-butto
 ### Binding validation rule
 
 Any key label in a MasterControl profile must be validated against the current game Keybindings screen or the user's exported XML. Default labels in community guides are starting points only. Never silently alter the user's XML. Build a conflict report and show the user the exact conflicting actions before proposing a fix.
+
+
+## Binding visualization tool: HotasHelper
+
+A RSI Community Hub author released HotasHelper.com to upload Star Citizen binding exports and see the bindings laid out on the actual supported device, with button-press highlighting for testing. The author reports support for more than 20 devices and a free/no-ad model. This is a valuable reference for a MasterControl XML binding inspector: show each device's button map, highlight a control when pressed, and flag missing/conflicting bindings. Because the tool asks users to upload XML, MasterControl should prefer local/offline parsing and never upload a user's keybind file without explicit consent. [S53]
+
+## Additional MFD and DIY videos
+
+- BuzZzKiller's Jan. 14, 2024 video walks through installing and testing custom bindings, joystick numbering, JoyToKey and throttle inversion. It is a practical tutorial, but its Alpha 3.22+ context is older than the current game; reuse the workflow concepts, not its exact mappings. [S55]
+- K1ngChAo5's Apr. 3, 2025 MFD binding walkthrough covers binding MFDs for common ships/ground vehicles. Validate current control names and UI because ship MFDs evolve. [S42]
