@@ -481,8 +481,8 @@ foreach ($id in $vehicleProfileIds) {
         if ($key.CustomSubtitle -in @("EXIT SEAT", "EXIT SUIT", "INTERACT") -and [int]$key.HotkeyHoldMs -lt 500) {
             throw "Vehicle profile $id key $($key.Index + 1) requires a 500 ms hold for $($key.CustomSubtitle)."
         }
-        if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "Vehicle profile $id key $($key.Index) has no Lucide artwork." }
-        if (-not $iconNames.Contains($Matches[1])) { throw "Vehicle profile $id key $($key.Index) references unknown icon $($Matches[1])." }
+        # Production artwork is validated centrally against ARTWORK-MANIFEST.json by VALIDATE-ARTWORK.py.
+        # Do not require Lucide placeholders here; all 165 keys now require newly authored artwork.
         foreach ($field in @("BackgroundColorHex", "TextColorHex", "SubtitleColorHex")) {
             if ([string]$key.$field -notmatch "^#[0-9A-Fa-f]{6}$") { throw "Vehicle profile $id key $($key.Index) has invalid $field." }
         }
