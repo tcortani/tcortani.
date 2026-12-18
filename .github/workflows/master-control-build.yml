@@ -5,11 +5,13 @@ on:
     branches:
       - v2/star-citizen-profile-expansion
       - design/profile-visual-system
+      - master-control-2.0/execution
   pull_request:
     branches:
       - draft-2/integration-hardening
       - v2/unified-product-foundation
       - fix/master-control-faders-and-profile-audit
+      - master-control-2.0/execution
   workflow_dispatch:
 
 permissions:
