@@ -370,8 +370,9 @@ foreach ($item in $profiles) {
         } else {
             "masterhub-asset:StarCitizen/Personal_Controls/$($personalArtwork[$i])"
         }
-        if ($key.CustomSubtitle -ne $expected.Label -or $key.Action -ne $expectedAction -or $key.ActionParameter -ne $expectedParameter -or $key.ImagePath -ne $expectedImage) {
-            throw "$($item.Name) key $($i + 1) does not match its approved label, action, parameter, and artwork."
+        $expectedSubtitle = if ($item.Id -in @("star-citizen-cockpit", "personal-controls")) { "" } else { $expected.Label }
+        if ($key.CustomSubtitle -ne $expectedSubtitle -or $key.Action -ne $expectedAction -or $key.ActionParameter -ne $expectedParameter -or $key.ImagePath -ne $expectedImage) {
+            throw "$($item.Name) key $($i + 1) does not match its approved embedded/separate label, action, parameter, and artwork."
         }
         if ($item.Id -ne "windows-controls" -and ($key.HotkeySendMode -ne "ForGames" -or $key.PressMode -ne "OnPress" -or $key.StateMode -ne "Static")) {
             throw "$($item.Name) key $($i + 1) must remain a static game-only press action."
