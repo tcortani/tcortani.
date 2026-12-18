@@ -171,6 +171,16 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
         Assert.Empty(keyboard.Events);
     }
 
+    [Theory]
+    [InlineData("+A")]
+    [InlineData("Ctrl++A")]
+    [InlineData("Ctrl+ +A")]
+    [InlineData("Ctrl+")]
+    public void Parser_RejectsMissingPlusDelimitedTokens(string text)
+    {
+        Assert.Null(HotkeyParser.Parse(text));
+    }
+
     private sealed class FakeKeyboard : IKeyboardSender
     {
         public List<string> Events { get; } = new();

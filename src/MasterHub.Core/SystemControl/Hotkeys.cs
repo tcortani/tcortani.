@@ -30,6 +30,21 @@ public static class HotkeyParser
     {
         if (string.IsNullOrWhiteSpace(text)) return null;
 
+        // A plus sign denotes a required token boundary. Do not silently collapse malformed
+        // expressions such as "+A", "Ctrl++A", or "Ctrl+ +A" into a different hotkey.
+        string trimmed = text.Trim();
+        if (trimmed.StartsWith('+') || trimmed.EndsWith('+')) return null;
+        for (int i = 0; i < trimmed.Length; i++)
+        {
+            if (trimmed[i] != '+') continue;
+            int next = i + 1;
+            while (next < trimmed.Length && char.IsWhiteSpace(trimmed[next])) next++;
+            if (next == trimmed.Length || trimmed[next] == '+') return null;
+            int previous = i - 1;
+            while (previous >= 0 && char.IsWhiteSpace(trimmed[previous])) previous--;
+            if (previous < 0 || trimmed[previous] == '+') return null;
+        }
+
         var modifiers = new List<byte>();
         byte main = 0;
 
