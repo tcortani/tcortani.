@@ -1,6 +1,6 @@
 # Master Control — Windows and Star Citizen control deck
 
-> **Release gate: NOT INSTALL-READY.** The execution branch builds and runs automated tests, but the full product pipeline is being brought onto this branch. The required 165 original 72×72 production PNGs are not present in this source tree; the fail-closed artwork validator must pass before an installer or portable release can be produced. Do not treat a successful solution build as a finished package.
+> **Release gate: NOT INSTALL-READY.** The execution branch builds and runs automated tests, but the full product pipeline is being brought onto this branch. The required 165 original 72×72 production PNGs are generated from the approved manifest by `GENERATE-ARTWORK.py` during the full product workflow, then decoded, uniqueness-checked, mapped, staged, and packaged. That generator and the full asset gate must pass before an installer or portable release can be produced. Do not treat a successful solution build as a finished package.
 
 A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on the independent open-source MasterHub hardware engine.
 
