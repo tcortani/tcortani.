@@ -68,3 +68,16 @@ This branch contains research documents only. The existing development branch an
 4. Inspect the MasterHUB HID report behavior on each physical module.
 5. Build a control-by-control verification sheet and test the existing mappings.
 6. Only after those results, decide which research recommendations become implementation tasks.
+
+
+## Same-day breaking update — telemetry status and new ecosystem projects
+
+On Dec. 18, multiple community posts reported that a small patch after the 5.0 RC1 PTU build re-enabled telemetry and added new actions/options. A community advisory earlier that morning still showed telemetry disabled, and the SC Telemetry Deck build matrix had last tested the prior disabled build. Therefore the correct evidence classification is **MEDIUM / freshly reported / not yet independently build-verified**, not confirmed official capability. [S47][S48][S19]
+
+VerseGuide Desktop's current README and local API docs describe a passphrase-authenticated gRPC connection to the game, optional external/LAN access, and a separate paired WebSocket API for VerseMFD. The game gRPC is described as plaintext; the passphrase is not TLS. Remote access should remain disabled unless needed. [S45][S46]
+
+VerseMFD is a new free modular MFD framework with automatic context switching and seat-aware actions. Hardpoint is an Apache-2.0 telemetry dashboard/fleet project, but its last repository push predates the latest PTU changes. HotasHelper provides a useful bindings visualization/testing pattern. [S43][S44][S49][S53]
+
+### Spectrum coverage note
+
+Search-indexed Spectrum forum discussions specifically about MasterHUB/Stream Deck/HOSAS were not reliably surfaced in this pass. RSI Community Hub project posts, official Knowledge Base pages, the DevTracker and Reddit were accessible and reviewed. The packet does not claim to have exhaustively read private/login-gated Spectrum threads. Relevant official Community Hub posts are listed separately in the source register.
