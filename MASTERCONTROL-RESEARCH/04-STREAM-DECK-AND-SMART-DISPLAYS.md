@@ -10,7 +10,7 @@ Respawn Icons announced Star Citizen Commander for Stream Deck + on Dec. 15, 202
 - Rotary controls for weapon/thruster/shield power and configuration navigation.
 - Notifications and warnings on the touch strip. [S4]
 
-A companion XENEON EDGE release describes a 20-key touchscreen layout with 21 pages and similar automatic context changes. [S13]
+A companion XENEON EDGE release describes a 20-key touchscreen layout with 21 pages and similar automatic context changes. [S12]
 
 These are vendor claims, not independent performance tests, but they are specific enough to serve as a feature benchmark.
 
