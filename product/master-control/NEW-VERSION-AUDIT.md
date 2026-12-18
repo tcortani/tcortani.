@@ -34,6 +34,13 @@ This document records source-verified findings. A requirement is not marked comp
 - The same test script explicitly requires all eight vehicle profiles to keep every slider unassigned. That conflicts with the requirement for profile-/vehicle-specific Star Citizen slider assignments. The existing role fader catalog and saved profile definitions must be reconciled before this assertion is replaced.
 - The test script separately hard-codes five Ship Controls fader mappings and five Personal Controls mappings. Those are physical Fader 5 configurations, not six physical inputs.
 
+## Approved fader intent and binding confidence
+
+- Ship Controls: five faders are intended for Engines, Shields, Weapons, Speed Limiter, and Acceleration Limiter. The first three have known/default game bindings; the last two require custom in-game bindings. The current profile and test encode all five, so the last two must be verified against the user's actual Star Citizen keybinds before claiming they work.
+- Personal Controls: the function proposal is Optic Zoom, Weapon Zeroing, Strafe Movement Intensity, On-Foot Movement Speed, and Look Sensitivity. The prior discussion did not establish verified bindings for all of these. The current profile binds faders 1, 2, and 4 to wheel/PageUp/PageDown events while 3 and 5 are unassigned. Those current bindings must be treated as unverified until tested in Star Citizen; do not present the labels as proof of working controls.
+- Vehicle-specific role fader labels are advisory. The catalog explicitly says unverified game bindings must remain `TargetType.None` and display `BIND REQUIRED`. Keep that safety behavior until each action has a confirmed binding.
+- Windows Controls currently assigns Master Output, Mic Input, Foreground App, Other App Audio, and Spotify Music. The user delegated Windows slider choices for practical desktop use; review these as a usability decision, not as a Star Citizen binding issue.
+
 ## Control behavior inspected
 
 ### Already present in source; still requires tests and device verification
