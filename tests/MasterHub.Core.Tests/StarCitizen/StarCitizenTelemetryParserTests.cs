@@ -62,6 +62,34 @@ public sealed class StarCitizenTelemetryParserTests
     }
 
     [Fact]
+    public void Accumulator_PreservesVehicleValuesWhenNextVehicleFrameOmitsThoseFields()
+    {
+        var accumulator = new StarCitizenTelemetryAccumulator();
+        var start = new DateTimeOffset(2026, 12, 17, 0, 0, 0, TimeSpan.Zero);
+
+        var initial = accumulator.Apply(StarCitizenTelemetryService.ParseFrame(CreateResponse()), start);
+        Assert.Equal(false, initial.GearDeployed);
+        Assert.Equal(true, initial.VtolDeployed);
+        Assert.Equal("NAV", initial.MasterMode);
+
+        var identityOnly = new List<byte>();
+        WriteFieldBytes(identityOnly, 1, System.Text.Encoding.UTF8.GetBytes("Aegis Gladius"));
+        var vehicleFrame = new List<byte>();
+        WriteFieldBytes(vehicleFrame, 2, identityOnly.ToArray());
+        var response = new List<byte>();
+        WriteFieldBytes(response, 3, vehicleFrame.ToArray());
+
+        var merged = accumulator.Apply(
+            StarCitizenTelemetryService.ParseFrame(response.ToArray()),
+            start.AddSeconds(1));
+
+        Assert.Equal("Aegis Gladius", merged.ShipName);
+        Assert.Equal(false, merged.GearDeployed);
+        Assert.Equal(true, merged.VtolDeployed);
+        Assert.Equal("NAV", merged.MasterMode);
+    }
+
+    [Fact]
     public void ParsePower_TreatsOmittedProto3BooleansAsOffWhenPowerSectionExists()
     {
         var power = new List<byte>();
