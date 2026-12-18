@@ -62,7 +62,8 @@ public static partial class ButtonImageRenderer
         string subtitleAlignment = "Center",
         string subtitleVerticalPosition = "Bottom",
         int subtitleOffsetX = 0,
-        int subtitleOffsetY = 0)
+        int subtitleOffsetY = 0,
+        string? telemetryOverlayIconPath = null)
     {
         const int Scale = 2;
         int renderW = ButtonWidth * Scale;
@@ -139,6 +140,27 @@ public static partial class ButtonImageRenderer
         {
             using var tintPaint = new SKPaint { Color = new SKColor(0x00, 0xFF, 0xCC, 0x55) };
             canvas.DrawRoundRect(frame.Shape, tintPaint);
+        }
+
+        // Live telemetry updates only the small state glyph; the authored key art remains intact.
+        if (!string.IsNullOrWhiteSpace(telemetryOverlayIconPath))
+        {
+            using SKBitmap? stateIcon = LoadKeyPicture(telemetryOverlayIconPath, false, renderW, renderH, "Contain", 100, 0, 0);
+            if (stateIcon != null)
+            {
+                SKColor accent = SKColor.TryParse(textColorHex, out var parsedAccent)
+                    ? parsedAccent
+                    : new SKColor(0x00, 0xA8, 0xFF);
+                float cx = renderW - 24f;
+                float cy = 24f;
+                using var badgeFill = new SKPaint { Color = new SKColor(0x02, 0x06, 0x0D, 0x235), IsAntialias = true };
+                using var badgeStroke = new SKPaint { Color = accent, Style = SKPaintStyle.Stroke, StrokeWidth = 2f, IsAntialias = true };
+                canvas.DrawCircle(cx, cy, 19f, badgeFill);
+                canvas.DrawCircle(cx, cy, 19f, badgeStroke);
+                var iconRect = new SKRect(cx - 13f, cy - 13f, cx + 13f, cy + 13f);
+                using var iconPaint = new SKPaint { IsAntialias = true, IsDither = true };
+                canvas.DrawBitmap(stateIcon, iconRect, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear), iconPaint);
+            }
         }
 
         // 4. Treść tekstowa z podziałem na wiersze tytułu i podtytułu
