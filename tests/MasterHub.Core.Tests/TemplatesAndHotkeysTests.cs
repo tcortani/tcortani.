@@ -144,6 +144,19 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     [InlineData("nonsense-key")]
     public void Parser_RejectsText_ThatIsNotAHotkey(string text) => Assert.Null(HotkeyParser.Parse(text));
 
+    [Theory]
+    [InlineData("Ctrl")]
+    [InlineData("Ctrl+")]
+    [InlineData("Shift+Alt")]
+    public void Parser_RejectsModifierOnlyCombinations(string text)
+    {
+        Assert.Null(HotkeyParser.Parse(text));
+
+        var keyboard = new FakeKeyboard();
+        Assert.False(new HotkeySender(keyboard, _ => { }).Send(text, HotkeySendMode.ForGames));
+        Assert.Empty(keyboard.Events);
+    }
+
     private sealed class FakeKeyboard : IKeyboardSender
     {
         public List<string> Events { get; } = new();

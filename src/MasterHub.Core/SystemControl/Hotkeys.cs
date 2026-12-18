@@ -64,7 +64,7 @@ public static class HotkeyParser
             }
         }
 
-        return main == 0 && modifiers.Count == 0 ? null : new HotkeyCombo(modifiers, main);
+        return main == 0 ? null : new HotkeyCombo(modifiers, main);
     }
 
     private static void Add(List<byte> list, byte vk)
