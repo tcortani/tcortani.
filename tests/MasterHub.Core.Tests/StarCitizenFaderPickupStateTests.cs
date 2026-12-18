@@ -79,6 +79,19 @@ public sealed class StarCitizenFaderPickupStateTests
     }
 
     [Fact]
+    public void FullTravelProvidesExactlySixLevelsAndFiveTransitions()
+    {
+        var state = new StarCitizenFaderPickupState();
+        Assert.Null(state.Observe(0));
+        Assert.Equal(1, state.Observe(20));
+        Assert.Equal(1, state.Observe(40));
+        Assert.Equal(1, state.Observe(60));
+        Assert.Equal(1, state.Observe(80));
+        Assert.Equal(1, state.Observe(100));
+        Assert.Null(state.Observe(100));
+    }
+
+    [Fact]
     public void ResetRequiresANewPickupBaseline()
     {
         var state = new StarCitizenFaderPickupState();
