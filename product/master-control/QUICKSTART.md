@@ -54,17 +54,15 @@ Personal Controls' INTERACT key is configured as a 500 ms hold. Confirm that hol
 
 ## 5. Understand and test the faders
 
-**Ship Controls** has five 10-detent keyboard faders:
+**Ship Controls** uses three of its five physical faders as 10-detent relative keyboard controls; the remaining two positions are unassigned:
 
 | Fader | Increase hotkey | Decrease hotkey |
 |---|---|---|
-| Engines | F6 | Alt+F6 |
-| Shields | F7 | Alt+F7 |
 | Weapons | F5 | Alt+F5 |
 | Speed limiter | Alt+F8 | Alt+F9 |
 | Acceleration limiter | Alt+F10 | Alt+F11 |
 
-These are not analog axes and do not read the game's current setting back into the slider. Moving a fader across detents sends the configured increase/decrease hotkey once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application.
+Engines and Shields remain on their dedicated LCD keys, not faders. These faders are not analog axes and do not read the game's current setting back. Moving across detents sends the configured increase/decrease hotkey once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application.
 
 **Windows Controls** faders are assigned to master output, microphone input, foreground-app volume, other-app audio, and Spotify volume. The Spotify fader only affects Spotify when it has an active audio session.
 
