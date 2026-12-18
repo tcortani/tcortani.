@@ -54,7 +54,7 @@ Personal Controls' INTERACT key is configured as a 500 ms hold. Confirm that hol
 
 ## 5. Understand and test the faders
 
-**Ship Controls** uses three of its five physical faders as 10-detent relative keyboard controls; the remaining two positions are unassigned:
+**Ship Controls** uses all five physical faders as 10-detent relative controls:
 
 | Fader | Increase hotkey | Decrease hotkey |
 |---|---|---|
@@ -62,11 +62,11 @@ Personal Controls' INTERACT key is configured as a 500 ms hold. Confirm that hol
 | Speed limiter | Alt+F8 | Alt+F9 |
 | Acceleration limiter | Alt+F10 | Alt+F11 |
 
-Engines and Shields remain on their dedicated LCD keys, not faders. These faders are not analog axes and do not read the game's current setting back. Moving across detents sends the configured increase/decrease hotkey once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application.
+Engines and Shields remain on their dedicated LCD keys, not faders. These faders are not analog axes and do not read the game's current setting back. Moving across detents sends the configured increase/decrease hotkey or modified mouse-wheel event once per detent crossed. The app sends these hotkeys only while Star Citizen is the foreground application.
 
 **Windows Controls** faders are assigned to master output, microphone input, foreground-app volume, other-app audio, and Spotify volume. The Spotify fader only affects Spotify when it has an active audio session.
 
-**Personal Controls** leaves Fader 3 blank as requested. The other proposed personal fader functions (optic zoom, zeroing distance, movement speed, look sensitivity) remain unassigned until their required in-game bindings and analog behavior are confirmed. Vehicle profiles also leave faders unassigned until there is a validated vehicle-specific use.
+**Personal Controls** leaves all five faders unassigned until their required in-game bindings and analog behavior are confirmed. Vehicle profiles also leave faders unassigned until there is a validated vehicle-specific use.
 
 Knob 1 previews/confirms the selected job and Knob 2 previews/confirms a crew station. Knob 3 and both rollers remain unassigned until a distinct, safe, verified function is available.
 
