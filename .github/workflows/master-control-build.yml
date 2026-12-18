@@ -14,6 +14,11 @@ on:
 permissions:
   contents: read
 
+# Keep only the newest validation run for this PR/branch; older full installer builds are superseded.
+concurrency:
+  group: master-control-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
 jobs:
   build-test-package:
     runs-on: windows-latest
