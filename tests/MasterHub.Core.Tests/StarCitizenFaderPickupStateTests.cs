@@ -71,7 +71,7 @@ public sealed class StarCitizenFaderPickupStateTests
     public void SixPositionTravelEmitsFiveTransitionsAcrossFullRange()
     {
         var state = new StarCitizenFaderPickupState();
-        Assert.Null(state.Observe(0));
+        Assert.Null(state.Observe(8));
         Assert.Equal(1, state.Observe(22));
         Assert.Equal(1, state.Observe(42));
         Assert.Equal(1, state.Observe(62));
