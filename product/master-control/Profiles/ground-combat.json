@@ -404,7 +404,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "MOBIGLAS",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -414,7 +414,7 @@
           "IsBold": true,
           "ImagePath": "lucide:scan-eye",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 1,
@@ -423,7 +423,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "STARMAP",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -433,7 +433,7 @@
           "IsBold": true,
           "ImagePath": "lucide:map",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 2,
@@ -442,7 +442,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "CURSOR",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -452,7 +452,7 @@
           "IsBold": true,
           "ImagePath": "lucide:mouse-pointer",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 3,
@@ -461,7 +461,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "CAMERA",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -471,7 +471,7 @@
           "IsBold": true,
           "ImagePath": "lucide:camera",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 4,
@@ -480,7 +480,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "DRIVE FWD",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -490,7 +490,7 @@
           "IsBold": true,
           "ImagePath": "lucide:arrow-up",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 5,
@@ -499,7 +499,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "REVERSE",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -509,7 +509,7 @@
           "IsBold": true,
           "ImagePath": "lucide:arrow-down",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 6,
@@ -518,7 +518,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "STEER LEFT",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -528,7 +528,7 @@
           "IsBold": true,
           "ImagePath": "lucide:arrow-left",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 7,
@@ -537,7 +537,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "STEER RIGHT",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -547,7 +547,7 @@
           "IsBold": true,
           "ImagePath": "lucide:arrow-right",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 8,
@@ -556,7 +556,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "BRAKE",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -564,9 +564,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:pause",
+          "ImagePath": "lucide:circle-stop",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 9,
@@ -575,7 +575,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "BOOST",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -585,7 +585,7 @@
           "IsBold": true,
           "ImagePath": "lucide:zap",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 10,
@@ -594,7 +594,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "HORN",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -604,7 +604,7 @@
           "IsBold": true,
           "ImagePath": "lucide:volume-2",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 11,
@@ -613,7 +613,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "FREELOOK",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -621,9 +621,9 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:scan-eye",
+          "ImagePath": "lucide:eye",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 12,
@@ -632,7 +632,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "EXIT SEAT",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 500,
           "PressMode": "OnPress",
@@ -642,7 +642,7 @@
           "IsBold": true,
           "ImagePath": "lucide:log-out",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 13,
@@ -651,7 +651,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "PORT LOCK",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -661,7 +661,7 @@
           "IsBold": true,
           "ImagePath": "lucide:lock",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         },
         {
           "Index": 14,
@@ -670,7 +670,7 @@
           "CustomTitle": "",
           "CustomSubtitle": "SYSTEMS READY",
           "BackgroundColorHex": "#050609",
-          "TextColorHex": "#FF315A",
+          "TextColorHex": "#FF1744",
           "HotkeySendMode": "ForGames",
           "HotkeyHoldMs": 50,
           "PressMode": "OnPress",
@@ -680,7 +680,7 @@
           "IsBold": true,
           "ImagePath": "lucide:power",
           "ImageFitMode": "Contain",
-          "SubtitleColorHex": "#FF315A"
+          "SubtitleColorHex": "#FF1744"
         }
       ]
     }
