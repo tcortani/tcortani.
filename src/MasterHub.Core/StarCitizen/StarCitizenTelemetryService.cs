@@ -115,8 +115,15 @@ internal sealed class StarCitizenTelemetryAccumulator
         _latest = StarCitizenTelemetrySnapshot.Unavailable(reason);
     }
 
-    private static bool IsFresh(DateTimeOffset? timestamp, DateTimeOffset now) =>
-        timestamp.HasValue && now - timestamp.Value <= SectionFreshness;
+    private static bool IsFresh(DateTimeOffset? timestamp, DateTimeOffset now)
+    {
+        if (!timestamp.HasValue) return false;
+
+        // DateTimeOffset.UtcNow can move backwards after a system-clock correction.
+        // A future-dated section must not be treated as fresh indefinitely.
+        TimeSpan age = now - timestamp.Value;
+        return age >= TimeSpan.Zero && age <= SectionFreshness;
+    }
 }
 
 /// <summary>
