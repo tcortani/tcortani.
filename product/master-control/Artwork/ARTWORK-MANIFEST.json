@@ -1,0 +1,1576 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Production artwork manifest generated from the 11 shipped profile JSON files. Profile key assignments are authoritative; do not change them during artwork production.",
+  "sourceBranch": "design/profile-visual-system",
+  "profiles": [
+    {
+      "id": "cargo-logistics",
+      "name": "Star Citizen - Cargo & Logistics",
+      "accent": "#B000FF",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "MOBIGLAS",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/01_MOBIGLAS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "STARMAP",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "lucide:map",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/02_STARMAP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "CURSOR",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "lucide:mouse-pointer",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/03_CURSOR.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "CAMERA",
+          "action": "Hotkey",
+          "actionParameter": "F4",
+          "currentImage": "lucide:camera",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/04_CAMERA.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "DRIVE FWD",
+          "action": "Hotkey",
+          "actionParameter": "W",
+          "currentImage": "lucide:arrow-up",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/05_DRIVE_FWD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "REVERSE",
+          "action": "Hotkey",
+          "actionParameter": "S",
+          "currentImage": "lucide:arrow-down",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/06_REVERSE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "STEER LEFT",
+          "action": "Hotkey",
+          "actionParameter": "A",
+          "currentImage": "lucide:arrow-left",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/07_STEER_LEFT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "STEER RIGHT",
+          "action": "Hotkey",
+          "actionParameter": "D",
+          "currentImage": "lucide:arrow-right",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/08_STEER_RIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "BRAKE",
+          "action": "Hotkey",
+          "actionParameter": "X",
+          "currentImage": "lucide:circle-stop",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/09_BRAKE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "BOOST",
+          "action": "Hotkey",
+          "actionParameter": "LeftShift",
+          "currentImage": "lucide:zap",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/10_BOOST.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "INTERACT",
+          "action": "Hotkey",
+          "actionParameter": "F",
+          "currentImage": "lucide:hand",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/11_INTERACT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "INVENTORY",
+          "action": "Hotkey",
+          "actionParameter": "I",
+          "currentImage": "lucide:package",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/12_INVENTORY.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "FREELOOK",
+          "action": "Hotkey",
+          "actionParameter": "Z",
+          "currentImage": "lucide:eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/13_FREELOOK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "PORT LOCK",
+          "action": "Hotkey",
+          "actionParameter": "RightAlt+K",
+          "currentImage": "lucide:lock",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/14_PORT_LOCK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "EXIT SEAT",
+          "action": "Hotkey",
+          "actionParameter": "Y",
+          "currentImage": "lucide:log-out",
+          "proposedAsset": "masterhub-asset:StarCitizen/cargo-logistics/15_EXIT_SEAT.png",
+          "artworkRequired": true
+        }
+      ]
+    },
+    {
+      "id": "ground-combat",
+      "name": "Star Citizen - Ground Combat",
+      "accent": "#FF1744",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "MOBIGLAS",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/01_MOBIGLAS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "STARMAP",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "lucide:map",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/02_STARMAP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "CURSOR",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "lucide:mouse-pointer",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/03_CURSOR.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "CAMERA",
+          "action": "Hotkey",
+          "actionParameter": "F4",
+          "currentImage": "lucide:camera",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/04_CAMERA.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "DRIVE FWD",
+          "action": "Hotkey",
+          "actionParameter": "W",
+          "currentImage": "lucide:arrow-up",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/05_DRIVE_FWD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "REVERSE",
+          "action": "Hotkey",
+          "actionParameter": "S",
+          "currentImage": "lucide:arrow-down",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/06_REVERSE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "STEER LEFT",
+          "action": "Hotkey",
+          "actionParameter": "A",
+          "currentImage": "lucide:arrow-left",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/07_STEER_LEFT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "STEER RIGHT",
+          "action": "Hotkey",
+          "actionParameter": "D",
+          "currentImage": "lucide:arrow-right",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/08_STEER_RIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "BRAKE",
+          "action": "Hotkey",
+          "actionParameter": "X",
+          "currentImage": "lucide:circle-stop",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/09_BRAKE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "BOOST",
+          "action": "Hotkey",
+          "actionParameter": "LeftShift",
+          "currentImage": "lucide:zap",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/10_BOOST.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "HORN",
+          "action": "Hotkey",
+          "actionParameter": "Space",
+          "currentImage": "lucide:volume-2",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/11_HORN.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "FREELOOK",
+          "action": "Hotkey",
+          "actionParameter": "Z",
+          "currentImage": "lucide:eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/12_FREELOOK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "EXIT SEAT",
+          "action": "Hotkey",
+          "actionParameter": "Y",
+          "currentImage": "lucide:log-out",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/13_EXIT_SEAT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "PORT LOCK",
+          "action": "Hotkey",
+          "actionParameter": "RightAlt+K",
+          "currentImage": "lucide:lock",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/14_PORT_LOCK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "SYSTEMS READY",
+          "action": "Hotkey",
+          "actionParameter": "RightAlt+R",
+          "currentImage": "lucide:power",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-combat/15_SYSTEMS_READY.png",
+          "artworkRequired": true
+        }
+      ]
+    },
+    {
+      "id": "ground-rover",
+      "name": "Star Citizen - Ground Rover",
+      "accent": "#7CFF00",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "MOBIGLAS",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/01_MOBIGLAS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "STARMAP",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "lucide:map",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/02_STARMAP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "CURSOR",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "lucide:mouse-pointer",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/03_CURSOR.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "CAMERA",
+          "action": "Hotkey",
+          "actionParameter": "F4",
+          "currentImage": "lucide:camera",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/04_CAMERA.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "DRIVE FWD",
+          "action": "Hotkey",
+          "actionParameter": "W",
+          "currentImage": "lucide:arrow-up",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/05_DRIVE_FWD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "REVERSE",
+          "action": "Hotkey",
+          "actionParameter": "S",
+          "currentImage": "lucide:arrow-down",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/06_REVERSE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "STEER LEFT",
+          "action": "Hotkey",
+          "actionParameter": "A",
+          "currentImage": "lucide:arrow-left",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/07_STEER_LEFT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "STEER RIGHT",
+          "action": "Hotkey",
+          "actionParameter": "D",
+          "currentImage": "lucide:arrow-right",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/08_STEER_RIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "BRAKE",
+          "action": "Hotkey",
+          "actionParameter": "X",
+          "currentImage": "lucide:circle-stop",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/09_BRAKE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "BOOST",
+          "action": "Hotkey",
+          "actionParameter": "LeftShift",
+          "currentImage": "lucide:zap",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/10_BOOST.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "HORN",
+          "action": "Hotkey",
+          "actionParameter": "Space",
+          "currentImage": "lucide:volume-2",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/11_HORN.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "FREELOOK",
+          "action": "Hotkey",
+          "actionParameter": "Z",
+          "currentImage": "lucide:eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/12_FREELOOK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "EXIT SEAT",
+          "action": "Hotkey",
+          "actionParameter": "Y",
+          "currentImage": "lucide:log-out",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/13_EXIT_SEAT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "PORT LOCK",
+          "action": "Hotkey",
+          "actionParameter": "RightAlt+K",
+          "currentImage": "lucide:lock",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/14_PORT_LOCK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "SYSTEMS READY",
+          "action": "Hotkey",
+          "actionParameter": "RightAlt+R",
+          "currentImage": "lucide:power",
+          "proposedAsset": "masterhub-asset:StarCitizen/ground-rover/15_SYSTEMS_READY.png",
+          "artworkRequired": true
+        }
+      ]
+    },
+    {
+      "id": "industrial-mining",
+      "name": "Star Citizen - Industrial & Mining",
+      "accent": "#E6FF00",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "MOBIGLAS",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/01_MOBIGLAS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "STARMAP",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "lucide:map",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/02_STARMAP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "CURSOR",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "lucide:mouse-pointer",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/03_CURSOR.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "CAMERA",
+          "action": "Hotkey",
+          "actionParameter": "F4",
+          "currentImage": "lucide:camera",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/04_CAMERA.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "DRIVE FWD",
+          "action": "Hotkey",
+          "actionParameter": "W",
+          "currentImage": "lucide:arrow-up",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/05_DRIVE_FWD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "REVERSE",
+          "action": "Hotkey",
+          "actionParameter": "S",
+          "currentImage": "lucide:arrow-down",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/06_REVERSE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "STEER LEFT",
+          "action": "Hotkey",
+          "actionParameter": "A",
+          "currentImage": "lucide:arrow-left",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/07_STEER_LEFT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "STEER RIGHT",
+          "action": "Hotkey",
+          "actionParameter": "D",
+          "currentImage": "lucide:arrow-right",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/08_STEER_RIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "BRAKE",
+          "action": "Hotkey",
+          "actionParameter": "X",
+          "currentImage": "lucide:circle-stop",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/09_BRAKE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "BOOST",
+          "action": "Hotkey",
+          "actionParameter": "LeftShift",
+          "currentImage": "lucide:zap",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/10_BOOST.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "MINING MODE",
+          "action": "Hotkey",
+          "actionParameter": "M",
+          "currentImage": "lucide:pickaxe",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/11_MINING_MODE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "GIMBAL",
+          "action": "Hotkey",
+          "actionParameter": "G",
+          "currentImage": "lucide:crosshair",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/12_GIMBAL.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "MODULE 1",
+          "action": "Hotkey",
+          "actionParameter": "LeftAlt+1",
+          "currentImage": "lucide:cpu",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/13_MODULE_1.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "MODULE 2",
+          "action": "Hotkey",
+          "actionParameter": "LeftAlt+2",
+          "currentImage": "lucide:circuit-board",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/14_MODULE_2.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "EXIT SEAT",
+          "action": "Hotkey",
+          "actionParameter": "Y",
+          "currentImage": "lucide:log-out",
+          "proposedAsset": "masterhub-asset:StarCitizen/industrial-mining/15_EXIT_SEAT.png",
+          "artworkRequired": true
+        }
+      ]
+    },
+    {
+      "id": "medical-ground",
+      "name": "Star Citizen - Medical Ground Vehicle",
+      "accent": "#00FF9D",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "MOBIGLAS",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/01_MOBIGLAS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "STARMAP",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "lucide:map",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/02_STARMAP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "CURSOR",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "lucide:mouse-pointer",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/03_CURSOR.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "CAMERA",
+          "action": "Hotkey",
+          "actionParameter": "F4",
+          "currentImage": "lucide:camera",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/04_CAMERA.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "DRIVE FWD",
+          "action": "Hotkey",
+          "actionParameter": "W",
+          "currentImage": "lucide:arrow-up",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/05_DRIVE_FWD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "REVERSE",
+          "action": "Hotkey",
+          "actionParameter": "S",
+          "currentImage": "lucide:arrow-down",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/06_REVERSE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "STEER LEFT",
+          "action": "Hotkey",
+          "actionParameter": "A",
+          "currentImage": "lucide:arrow-left",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/07_STEER_LEFT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "STEER RIGHT",
+          "action": "Hotkey",
+          "actionParameter": "D",
+          "currentImage": "lucide:arrow-right",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/08_STEER_RIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "BRAKE",
+          "action": "Hotkey",
+          "actionParameter": "X",
+          "currentImage": "lucide:circle-stop",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/09_BRAKE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "BOOST",
+          "action": "Hotkey",
+          "actionParameter": "LeftShift",
+          "currentImage": "lucide:zap",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/10_BOOST.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "INTERACT",
+          "action": "Hotkey",
+          "actionParameter": "F",
+          "currentImage": "lucide:hand",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/11_INTERACT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "INVENTORY",
+          "action": "Hotkey",
+          "actionParameter": "I",
+          "currentImage": "lucide:package",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/12_INVENTORY.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "VISOR WIPE",
+          "action": "Hotkey",
+          "actionParameter": "LeftAlt+X",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/13_VISOR_WIPE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "FLASHLIGHT",
+          "action": "Hotkey",
+          "actionParameter": "T",
+          "currentImage": "lucide:flashlight",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/14_FLASHLIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "EXIT SEAT",
+          "action": "Hotkey",
+          "actionParameter": "Y",
+          "currentImage": "lucide:log-out",
+          "proposedAsset": "masterhub-asset:StarCitizen/medical-ground/15_EXIT_SEAT.png",
+          "artworkRequired": true
+        }
+      ]
+    },
+    {
+      "id": "personal-controls",
+      "name": "Star Citizen - Personal Controls",
+      "accent": "#FFAA00",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "F",
+          "action": "Hotkey",
+          "actionParameter": "F",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/01_INTERACT.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/01_F.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 2,
+          "label": "I",
+          "action": "Hotkey",
+          "actionParameter": "I",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/02_INVENTORY.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/02_I.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 3,
+          "label": "F1",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/03_MOBIGLAS.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/03_F1.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 4,
+          "label": "F2",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/04_STARMAP.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/04_F2.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 5,
+          "label": "F11",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/05_COMMS.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/05_F11.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 6,
+          "label": "F12",
+          "action": "Hotkey",
+          "actionParameter": "F12",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/06_CHAT.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/06_F12.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 7,
+          "label": "3",
+          "action": "Hotkey",
+          "actionParameter": "3",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/07_SIDEARM.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/07_3.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 8,
+          "label": "1",
+          "action": "Hotkey",
+          "actionParameter": "1",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/08_PRIMARY.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/08_1.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 9,
+          "label": "2",
+          "action": "Hotkey",
+          "actionParameter": "2",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/09_SECONDARY.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/09_2.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 10,
+          "label": "4",
+          "action": "Hotkey",
+          "actionParameter": "4",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/10_GADGET.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/10_4.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 11,
+          "label": "G",
+          "action": "Hotkey",
+          "actionParameter": "G",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/11_GRENADE.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/11_G.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 12,
+          "label": "R",
+          "action": "Hotkey",
+          "actionParameter": "R",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/12_RELOAD.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/12_R.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 13,
+          "label": "T",
+          "action": "Hotkey",
+          "actionParameter": "T",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/13_FLASHLIGHT.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/13_T.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 14,
+          "label": "Space",
+          "action": "Hotkey",
+          "actionParameter": "Space",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/14_JUMP.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/14_SPACE.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 15,
+          "label": "Ctrl",
+          "action": "Hotkey",
+          "actionParameter": "Ctrl",
+          "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/15_PRONE.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/15_CTRL.png",
+          "artworkRequired": false
+        }
+      ]
+    },
+    {
+      "id": "power-suit",
+      "name": "Star Citizen - Power Suit",
+      "accent": "#695CFF",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "INTERACT",
+          "action": "Hotkey",
+          "actionParameter": "F",
+          "currentImage": "lucide:hand",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/01_INTERACT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "INVENTORY",
+          "action": "Hotkey",
+          "actionParameter": "I",
+          "currentImage": "lucide:backpack",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/02_INVENTORY.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "MOBIGLAS",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/03_MOBIGLAS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "STARMAP",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "lucide:map",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/04_STARMAP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "CONTACTS",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "lucide:users",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/05_CONTACTS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "CHAT",
+          "action": "Hotkey",
+          "actionParameter": "F12",
+          "currentImage": "lucide:messages-square",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/06_CHAT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "SIDEARM",
+          "action": "Hotkey",
+          "actionParameter": "1",
+          "currentImage": "lucide:crosshair",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/07_SIDEARM.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "PRIMARY",
+          "action": "Hotkey",
+          "actionParameter": "2",
+          "currentImage": "lucide:swords",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/08_PRIMARY.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "GADGET",
+          "action": "Hotkey",
+          "actionParameter": "4",
+          "currentImage": "lucide:package",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/09_GADGET.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "GRENADE",
+          "action": "Hotkey",
+          "actionParameter": "G",
+          "currentImage": "lucide:bomb",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/10_GRENADE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "RELOAD",
+          "action": "Hotkey",
+          "actionParameter": "R",
+          "currentImage": "lucide:refresh-cw",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/11_RELOAD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "SUIT LIGHT",
+          "action": "Hotkey",
+          "actionParameter": "T",
+          "currentImage": "lucide:flashlight",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/12_SUIT_LIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "JUMP",
+          "action": "Hotkey",
+          "actionParameter": "Space",
+          "currentImage": "lucide:move-up",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/13_JUMP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "BOOST",
+          "action": "Hotkey",
+          "actionParameter": "LeftShift",
+          "currentImage": "lucide:zap",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/14_BOOST.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "EXIT SUIT",
+          "action": "Hotkey",
+          "actionParameter": "Y",
+          "currentImage": "lucide:log-out",
+          "proposedAsset": "masterhub-asset:StarCitizen/power-suit/15_EXIT_SUIT.png",
+          "artworkRequired": true
+        }
+      ]
+    },
+    {
+      "id": "racing-vehicle",
+      "name": "Star Citizen - Racing",
+      "accent": "#FF4D00",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "MOBIGLAS",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/01_MOBIGLAS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "STARMAP",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "lucide:map",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/02_STARMAP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "CURSOR",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "lucide:mouse-pointer",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/03_CURSOR.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "CAMERA",
+          "action": "Hotkey",
+          "actionParameter": "F4",
+          "currentImage": "lucide:camera",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/04_CAMERA.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "DRIVE FWD",
+          "action": "Hotkey",
+          "actionParameter": "W",
+          "currentImage": "lucide:arrow-up",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/05_DRIVE_FWD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "REVERSE",
+          "action": "Hotkey",
+          "actionParameter": "S",
+          "currentImage": "lucide:arrow-down",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/06_REVERSE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "STEER LEFT",
+          "action": "Hotkey",
+          "actionParameter": "A",
+          "currentImage": "lucide:arrow-left",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/07_STEER_LEFT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "STEER RIGHT",
+          "action": "Hotkey",
+          "actionParameter": "D",
+          "currentImage": "lucide:arrow-right",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/08_STEER_RIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "BRAKE",
+          "action": "Hotkey",
+          "actionParameter": "X",
+          "currentImage": "lucide:circle-stop",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/09_BRAKE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "BOOST",
+          "action": "Hotkey",
+          "actionParameter": "LeftShift",
+          "currentImage": "lucide:zap",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/10_BOOST.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "AUTO BRAKE",
+          "action": "Hotkey",
+          "actionParameter": "C",
+          "currentImage": "lucide:gauge",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/11_AUTO_BRAKE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "HORN",
+          "action": "Hotkey",
+          "actionParameter": "Space",
+          "currentImage": "lucide:volume-2",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/12_HORN.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "FREELOOK",
+          "action": "Hotkey",
+          "actionParameter": "Z",
+          "currentImage": "lucide:eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/13_FREELOOK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "PORT LOCK",
+          "action": "Hotkey",
+          "actionParameter": "RightAlt+K",
+          "currentImage": "lucide:lock",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/14_PORT_LOCK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "EXIT SEAT",
+          "action": "Hotkey",
+          "actionParameter": "Y",
+          "currentImage": "lucide:log-out",
+          "proposedAsset": "masterhub-asset:StarCitizen/racing-vehicle/15_EXIT_SEAT.png",
+          "artworkRequired": true
+        }
+      ]
+    },
+    {
+      "id": "speeder-bike",
+      "name": "Star Citizen - Speeder Bike",
+      "accent": "#FF00D4",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "MOBIGLAS",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "lucide:scan-eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/01_MOBIGLAS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "STARMAP",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "lucide:map",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/02_STARMAP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "CURSOR",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "lucide:mouse-pointer",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/03_CURSOR.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "CAMERA",
+          "action": "Hotkey",
+          "actionParameter": "F4",
+          "currentImage": "lucide:camera",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/04_CAMERA.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "DRIVE FWD",
+          "action": "Hotkey",
+          "actionParameter": "W",
+          "currentImage": "lucide:arrow-up",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/05_DRIVE_FWD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "REVERSE",
+          "action": "Hotkey",
+          "actionParameter": "S",
+          "currentImage": "lucide:arrow-down",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/06_REVERSE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "STEER LEFT",
+          "action": "Hotkey",
+          "actionParameter": "A",
+          "currentImage": "lucide:arrow-left",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/07_STEER_LEFT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "STEER RIGHT",
+          "action": "Hotkey",
+          "actionParameter": "D",
+          "currentImage": "lucide:arrow-right",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/08_STEER_RIGHT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "BRAKE",
+          "action": "Hotkey",
+          "actionParameter": "X",
+          "currentImage": "lucide:circle-stop",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/09_BRAKE.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "BOOST",
+          "action": "Hotkey",
+          "actionParameter": "LeftShift",
+          "currentImage": "lucide:zap",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/10_BOOST.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "HORN",
+          "action": "Hotkey",
+          "actionParameter": "Space",
+          "currentImage": "lucide:volume-2",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/11_HORN.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "FREELOOK",
+          "action": "Hotkey",
+          "actionParameter": "Z",
+          "currentImage": "lucide:eye",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/12_FREELOOK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "EXIT SEAT",
+          "action": "Hotkey",
+          "actionParameter": "Y",
+          "currentImage": "lucide:log-out",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/13_EXIT_SEAT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "PORT LOCK",
+          "action": "Hotkey",
+          "actionParameter": "RightAlt+K",
+          "currentImage": "lucide:lock",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/14_PORT_LOCK.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "SYSTEMS READY",
+          "action": "Hotkey",
+          "actionParameter": "RightAlt+R",
+          "currentImage": "lucide:power",
+          "proposedAsset": "masterhub-asset:StarCitizen/speeder-bike/15_SYSTEMS_READY.png",
+          "artworkRequired": true
+        }
+      ]
+    },
+    {
+      "id": "star-citizen-cockpit",
+      "name": "Star Citizen - Ship Controls",
+      "accent": "#00A8FF",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "F1",
+          "action": "Hotkey",
+          "actionParameter": "F1",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/01_MOBIGLAS.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/01_F1.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 2,
+          "label": "F2",
+          "action": "Hotkey",
+          "actionParameter": "F2",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/02_STARMAP.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/02_F2.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 3,
+          "label": "F11",
+          "action": "Hotkey",
+          "actionParameter": "F11",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/03_COMMS.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/03_F11.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 4,
+          "label": "F4",
+          "action": "Hotkey",
+          "actionParameter": "F4",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/04_CAMERA.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/04_F4.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 5,
+          "label": "N",
+          "action": "Hotkey",
+          "actionParameter": "N",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/05_LANDING.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/05_N.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 6,
+          "label": "K",
+          "action": "Hotkey",
+          "actionParameter": "K",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/06_VTOL.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/06_K.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 7,
+          "label": "L",
+          "action": "Hotkey",
+          "actionParameter": "L",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/07_LIGHTS.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/07_L.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 8,
+          "label": "C",
+          "action": "Hotkey",
+          "actionParameter": "C",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/08_DECOUPLE.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/08_C.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 9,
+          "label": "B",
+          "action": "Hotkey",
+          "actionParameter": "B",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/09_NAV_MODE.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/09_B.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 10,
+          "label": "J",
+          "action": "Hotkey",
+          "actionParameter": "J",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/10_CHAFF.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/10_J.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 11,
+          "label": "H",
+          "action": "Hotkey",
+          "actionParameter": "H",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/11_DECOY.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/11_H.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 12,
+          "label": "G",
+          "action": "Hotkey",
+          "actionParameter": "G",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/12_GIMBAL.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/12_G.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 13,
+          "label": "U",
+          "action": "Hotkey",
+          "actionParameter": "U",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/13_POWER.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/13_U.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 14,
+          "label": "I",
+          "action": "Hotkey",
+          "actionParameter": "I",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/14_ENGINES.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/14_I.png",
+          "artworkRequired": false
+        },
+        {
+          "physicalKey": 15,
+          "label": "O",
+          "action": "Hotkey",
+          "actionParameter": "O",
+          "currentImage": "masterhub-asset:StarCitizen/Ship_Controls/15_SHIELDS.png",
+          "proposedAsset": "masterhub-asset:StarCitizen/star-citizen-cockpit/15_O.png",
+          "artworkRequired": false
+        }
+      ]
+    },
+    {
+      "id": "windows-controls",
+      "name": "Windows Controls",
+      "accent": "#FFFFFF",
+      "keys": [
+        {
+          "physicalKey": 1,
+          "label": "STAR CITIZEN",
+          "action": "OpenApplication",
+          "actionParameter": "rsi-launcher",
+          "currentImage": "lucide:gamepad-2",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/01_STAR_CITIZEN.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 2,
+          "label": "MASTER CONTROL",
+          "action": "FocusApplication",
+          "actionParameter": "MasterHub.Avalonia",
+          "currentImage": "lucide:app-window",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/02_MASTER_CONTROL.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 3,
+          "label": "RSI",
+          "action": "OpenWebsite",
+          "actionParameter": "https://robertsspaceindustries.com/",
+          "currentImage": "lucide:globe",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/03_RSI.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 4,
+          "label": "BROWSER",
+          "action": "Browser",
+          "actionParameter": "",
+          "currentImage": "lucide:compass",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/04_BROWSER.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 5,
+          "label": "FILES",
+          "action": "Hotkey",
+          "actionParameter": "Win+E",
+          "currentImage": "lucide:folder",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/05_FILES.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 6,
+          "label": "TASK MGR",
+          "action": "TaskManager",
+          "actionParameter": "",
+          "currentImage": "lucide:activity",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/06_TASK_MGR.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 7,
+          "label": "SCREENSHOT",
+          "action": "Screenshot",
+          "actionParameter": "",
+          "currentImage": "lucide:scan",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/07_SCREENSHOT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 8,
+          "label": "CLIPBOARD",
+          "action": "SystemClipboardHistory",
+          "actionParameter": "",
+          "currentImage": "lucide:clipboard",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/08_CLIPBOARD.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 9,
+          "label": "DESKTOP",
+          "action": "SystemShowDesktop",
+          "actionParameter": "",
+          "currentImage": "lucide:monitor",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/09_DESKTOP.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 10,
+          "label": "WINDOWS",
+          "action": "Hotkey",
+          "actionParameter": "Win+I",
+          "currentImage": "lucide:settings",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/10_WINDOWS.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 11,
+          "label": "SEARCH",
+          "action": "Hotkey",
+          "actionParameter": "Win+S",
+          "currentImage": "lucide:search",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/11_SEARCH.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 12,
+          "label": "GMAIL",
+          "action": "OpenWebsite",
+          "actionParameter": "https://mail.google.com",
+          "currentImage": "lucide:mail",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/12_GMAIL.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 13,
+          "label": "GITHUB",
+          "action": "OpenWebsite",
+          "actionParameter": "https://github.com",
+          "currentImage": "lucide:git-branch",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/13_GITHUB.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 14,
+          "label": "CHATGPT",
+          "action": "OpenWebsite",
+          "actionParameter": "https://chatgpt.com",
+          "currentImage": "lucide:message-circle",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/14_CHATGPT.png",
+          "artworkRequired": true
+        },
+        {
+          "physicalKey": 15,
+          "label": "RESERVED",
+          "action": "None",
+          "actionParameter": "",
+          "currentImage": "",
+          "proposedAsset": "masterhub-asset:StarCitizen/windows-controls/15_RESERVED.png",
+          "artworkRequired": true
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "profileCount": 11,
+    "physicalKeyCount": 165,
+    "artworkPositions": 165,
+    "existingCustomArtwork": 30,
+    "positionsCurrentlyUsingNonCustomImages": 135
+  }
+}
