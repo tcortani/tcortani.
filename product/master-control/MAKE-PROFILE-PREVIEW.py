@@ -45,7 +45,12 @@ def shade_color(accent: str, tier: int):
 def tint_source_art(source: Image.Image, accent: str, tier: int):
     # Mirror the installer colorizer so previews show the same single-hue result
     # users will see after installation, rather than the multicolor source art.
-    rgb = source.convert("RGB")
+    # The installer draws RGBA source art onto a 24-bit black bitmap before tinting.
+    # Composite identically here; convert("RGB") alone would discard alpha and can expose
+    # hidden RGB values in transparent PNG pixels, making previews diverge from installation.
+    rgba = source.convert("RGBA")
+    background = Image.new("RGBA", rgba.size, (0, 0, 0, 255))
+    rgb = Image.alpha_composite(background, rgba).convert("RGB")
     pixels = rgb.load()
     target = Image.new("RGB", rgb.size, (5, 6, 9))
     out = target.load()
