@@ -124,7 +124,7 @@ $rollerNames = @([regex]::Matches($rollerBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\
 $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 
 $shipArtwork = @("01_MOBIGLAS.png","02_STARMAP.png","03_COMMS.png","04_CAMERA.png","05_LANDING.png","06_VTOL.png","07_LIGHTS.png","08_DECOUPLE.png","09_NAV_MODE.png","10_CHAFF.png","11_DECOY.png","12_GIMBAL.png","13_POWER.png","14_ENGINES.png","15_SHIELDS.png")
-$personalArtwork = @("01_INTERACT.png","02_INVENTORY.png","03_MOBIGLAS.png","04_STARMAP.png","05_COMMS.png","06_CHAT.png","07_SIDEARM.png","08_PRIMARY.png","09_SECONDARY.png","10_GADGET.png","11_GRENADE.png","12_RELOAD.png","13_FLASHLIGHT.png","14_JUMP.png","15_PRONE.png")
+$personalArtwork = @("01_INTERACT.png","02_INVENTORY.png","03_MOBIGLAS.png","04_STARMAP.png","05_COMMS.png","06_CHAT.png","07_SIDEARM.png","08_PRIMARY.png","09_SECONDARY.png","02_INVENTORY.png","11_GRENADE.png","12_RELOAD.png","13_FLASHLIGHT.png","10_GADGET.png","15_PRONE.png")
 
 $profiles = @(
     @{ Path = Join-Path $root "Profiles/windows-controls.json"; Id = "windows-controls"; Name = "Windows Controls" },
@@ -196,8 +196,8 @@ foreach ($item in $profiles) {
         if ($p.Dial.PressAction -ne "None" -or $p.Dial.DisplayWidget -ne "Clock") { throw "Windows Controls must keep the dial neutral and show the clock." }
     }
     if ($item.Id -eq "personal-controls") {
-        if (@($p.Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls must have 15 assigned Star Citizen hotkeys." }
-        if (@($p.Pages[0].Keys | Where-Object { $_.Action -ne "Hotkey" -or [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -gt 0) { throw "Personal Controls page 1 must have 15 assigned Star Citizen hotkeys." }
+        if (@($p.Keys | Where-Object { $_.Action -eq "Hotkey" -and -not [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -ne 13) { throw "Personal Controls must retain 13 verified hotkeys while Equipment and Gadget 2 await the player\u0027s current bindings." }
+        if (@($p.Pages[0].Keys | Where-Object { $_.Action -eq "Hotkey" -and -not [string]::IsNullOrWhiteSpace($_.ActionParameter) }).Count -ne 13) { throw "Personal Controls page 1 must retain 13 verified hotkeys while Equipment and Gadget 2 await the player\u0027s current bindings." }
     }
     if ($item.Id -in @("star-citizen-cockpit", "personal-controls")) {
         if (@($p.Sliders | Where-Object {
@@ -279,11 +279,11 @@ foreach ($item in $profiles) {
             @{ Label = "SIDEARM"; Hotkey = "3"; Icon = "crosshair" },
             @{ Label = "PRIMARY"; Hotkey = "1"; Icon = "swords" },
             @{ Label = "SECONDARY"; Hotkey = "2"; Icon = "target" },
-            @{ Label = "GADGET"; Hotkey = "4"; Icon = "package" },
+            @{ Label = "EQUIPMENT"; Action = "None"; Parameter = ""; Icon = "backpack" },
             @{ Label = "GRENADE"; Hotkey = "G"; Icon = "bomb" },
             @{ Label = "RELOAD"; Hotkey = "R"; Icon = "refresh-cw" },
             @{ Label = "FLASHLIGHT"; Hotkey = "T"; Icon = "flashlight" },
-            @{ Label = "JUMP"; Hotkey = "Space"; Icon = "move-up" },
+            @{ Label = "GADGET 2"; Action = "None"; Parameter = ""; Icon = "package" },
             @{ Label = "PRONE"; Hotkey = "Ctrl"; Icon = "person-standing" }
         )
     }
