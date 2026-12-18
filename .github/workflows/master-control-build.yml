@@ -66,6 +66,10 @@ jobs:
 
       - name: Validate product profiles and source integration
         run: ./product/master-control/TEST-PROFILES.ps1
+
+      - name: Test artwork validator failure conditions
+        run: python -m unittest product/master-control/TEST-VALIDATE-ARTWORK.py -v
+
       - name: Enforce complete new-generation artwork manifest and assets
         run: python ./product/master-control/VALIDATE-ARTWORK.py --manifest ./product/master-control/Artwork/ARTWORK-MANIFEST.json --profiles-dir ./product/master-control/Profiles --assets-root ./product/master-control/assets
 
