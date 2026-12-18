@@ -38,3 +38,53 @@
 ## Decision test
 
 A proposed feature should be accepted only if it improves gameplay utility, reliability, or ergonomics enough to justify its maintenance burden. Record the actual game build and evidence.
+
+## Final gap analysis against the current repository
+
+| Category | Current MasterControl state | Community/game evidence | Gap | Recommended action |
+|---|---|---|---|---|
+| Keybinding source of truth | Profiles contain hardcoded hotkeys | RSI supports per-device XML export/import and conflict reporting | Profile defaults can diverge from user bindings | Add read-only XML import/audit and conflict report; never overwrite silently. |
+| Ship key coverage | 15-key base page covers navigation, landing, VTOL, lights, decoupled, NAV, countermeasures, gimbal, power toggles | Players frequently prioritize targeting, missile mode, scanning/ping, boost, brake, cruise and flight-ready | Important actions are buried or absent | Fill Combat/Navigation context pages before changing the stable base map. |
+| Telemetry compatibility | Read-only gRPC client and parser are present | Latest tested 5.0 PTU builds did not start the endpoint; LIVE 4.10.3 marked active | Current product messaging risks implying telemetry is always available | Add explicit build/service availability state and a diagnostic reason. |
+| Telemetry semantics | Partial-section merge, 3-second expiry, parser tests | Missing/default/optional values and sentinel values are common; some fields unreliable | Some UI may overstate confidence if it treats fields as always present | Preserve presence, optionality, schema version, timestamps and stale status per section. |
+| Game actions | Current MasterControl uses keyboard fallback; telemetry is read-only | Trigger RPC existed on earlier 5.0 PTU builds but is unavailable on latest tested PTU builds | No dependable native action endpoint yet | Keep keyboard path. Build a feature probe/allowlist only when service is present and validated. |
+| Faders | Five relative detent controls; 0–5 discrete levels; OFF zone/pickup | Power pools have discrete allocation; telemetry does not expose numeric allocations | Cannot sync exact in-game values; repeat can overshoot | Keep relative, suppress repeat, show “relative/un-synced,” validate all increase/decrease bindings. |
+| Dynamic key states | Gear/VTOL/master-mode/power state parser | Telemetry can expose lights, warning annunciators, weapon readiness, countermeasure counts and flight instruments on supported builds | More useful state fields could be added, but build support differs | Expand only when each field is present and live-tested. |
+| Crew/job selection | Manual preview/confirm selectors | Crew role and seat name available; operator mode PTU-only and incomplete | Automatic station inference unreliable | Keep manual-first, telemetry-assisted; do not equate generic CREW with Engineer. |
+| Hardware driver | Existing custom device service | CoolTEK only provides partial HID/serial/software-mode primitives | Full input/output protocol remains a risk | Audit CoolTEK as a reference, then document/implement HID reports with hardware tests. |
+| Knobs/rollers | Two selectors; knob 3 and rollers unassigned | Community cockpit practice favors tactile controls, but no compelling proven MasterHUB roller mapping found | Filling unused controls would add complexity | Keep them unassigned until a tested use case exists. |
+| Visual feedback | Profile-driven icon system and state rendering | Stream Deck SDK demonstrates runtime key-image updates and dial feedback | MasterHUB behavior and image persistence still need physical verification | Keep single authoritative render state; add reconnect/profile-switch regression tests. |
+
+## Prioritized implementation decisions
+
+### Essential corrections (P0)
+1. Telemetry capability negotiation and explicit unavailable status by game build.
+2. Preserve read-only telemetry as a separate subsystem from input dispatch.
+3. XML binding inventory/conflict audit; validate every profile key against current game bindings.
+4. Maintain unknown/stale/present distinctions; do not convert absent to zero or false.
+5. Verify fader single-step/repeat behavior and keep OFF/pickup semantics.
+
+### High-value improvements (P1)
+1. Add Combat and Navigation key pages for target pins/lock, missile operator/type, ping/scanning, boost/brake/cruise.
+2. Add dynamic key feedback for lights, warning annunciators, weapon readiness and countermeasure counts when supported.
+3. Improve role detection using locomotion, crew role and seat name when fresh, while retaining manual override.
+4. Use CoolTEK as a low-level device reference, not as a drop-in dependency.
+5. Add diagnostics that distinguish endpoint disabled, endpoint not registered, no character spawned, stale stream, schema mismatch, and unsupported build.
+
+### Optional advanced capabilities (P2)
+1. Telemetry-driven warnings/alerts and a compact ship status diagram.
+2. Optional VoiceAttack or Touch Portal bridge via a local, permission-limited adapter.
+3. HOSAS/HOTAS binding template import/export and device-order diagnostics.
+4. Multi-key shield visualization only after face order is verified.
+
+### Deliberately avoid
+- Making the application unusable when telemetry is disabled by the game.
+- Treating a 5.0 PTU action API as guaranteed or stable.
+- Exposing the unauthenticated plaintext gRPC endpoint to the LAN.
+- Claiming exact power allocation values from on/off telemetry.
+- Assigning both rollers or knob 3 merely to use every control.
+- Mandatory purchases, premium tablet apps, or virtual joystick middleware for the MasterHUB-only setup.
+- Reusing proprietary Stream Deck/Commander artwork or code without rights.
+
+### Cost-aware implementation
+Everything in P0 can be researched and prototyped with the existing MasterHUB, existing PC, user-exported XML, and local captures. No additional controller, screen, or subscription is required.
