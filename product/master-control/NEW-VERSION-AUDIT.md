@@ -27,6 +27,12 @@ This document records source-verified findings. A requirement is not marked comp
 | REWORK | `product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py` | Contact-sheet tool exists for the old source artwork structure. | Make previews derive from the new manifest and all 11 profile directories. |
 | REWORK | `product/master-control/Artwork/ARTWORK-MANIFEST.json` | Correctly requires 165 new assets, but the profile JSONs and packaging still point to the old asset source / old package convention. | Make manifest paths, profile image references, asset directory, and package layout agree. |
 
+## Additional confirmed test-suite carryovers
+
+- `product/master-control/TEST-PROFILES.ps1` explicitly requires all eight vehicle profiles to use Lucide image references. That assertion conflicts with the new 165-asset artwork requirement and would reject the intended production artwork.
+- The same test script explicitly requires all eight vehicle profiles to keep every slider unassigned. That conflicts with the requirement for profile-/vehicle-specific Star Citizen slider assignments. The existing role fader catalog and saved profile definitions must be reconciled before this assertion is replaced.
+- The test script separately hard-codes five Ship Controls fader mappings and five Personal Controls mappings. Those are physical Fader 5 configurations, not six physical inputs.
+
 ## Control behavior inspected
 
 ### Already present in source; still requires tests and device verification
@@ -44,7 +50,7 @@ These are source observations, not proof of physical hardware operation.
 
 ### Confirmed gap / unresolved requirement
 
-- Knob 3 is explicitly left to generic configured behavior and has no Star Citizen contextual precision assignment in the inspected input handler. The current prompt requires a contextual precision-control role. The exact parameter/function mapping must be reconciled with the user's approved control design before assigning it; do not guess.
+- Knob 3 is explicitly left to generic configured behavior and has no Star Citizen contextual precision assignment in the inspected input handler. Its current profile configuration is `RotateAction: None` and `PressAction: None`. The current prompt requires a contextual precision-control role. The exact parameter/function mapping must be reconciled with the user's approved control design before assigning it; do not guess.
 - The current device/profile model has five physical sliders, while the request refers to six power-level bars. Determine whether the sixth is a display-only indicator or an additional software control. Do not invent a sixth physical fader.
 - The role-specific fader catalog and dynamic configuration must be checked against every profile/job/station combination before changing saved slider mappings.
 
