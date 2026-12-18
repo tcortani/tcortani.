@@ -235,6 +235,7 @@ public sealed class StarCitizenTelemetryService : IStarCitizenTelemetryService
         }
     }
 
+    // The idle window is restarted after every successful partial read, so slow frame fragmentation is tolerated.
     internal static async Task<bool> ReadExactAsync(Stream stream, byte[] buffer, CancellationToken ct, TimeSpan? idleTimeout = null)
     {
         TimeSpan timeout = idleTimeout ?? StreamIdleTimeout;
