@@ -118,9 +118,6 @@ $deckNames = @([regex]::Matches($deckBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?
 $rollerNames = @([regex]::Matches($rollerBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 $audioNames = @([regex]::Matches($audioBody, '(?m)^\s*([A-Za-z][A-Za-z0-9_]*)\s*(?:=\s*\d+)?\s*,?') | ForEach-Object { $_.Groups[1].Value })
 
-$shipArtwork = @("01_MOBIGLAS.png","02_STARMAP.png","03_COMMS.png","04_CAMERA.png","05_LANDING.png","06_VTOL.png","07_LIGHTS.png","08_DECOUPLE.png","09_NAV_MODE.png","10_CHAFF.png","11_DECOY.png","12_GIMBAL.png","13_POWER.png","14_ENGINES.png","15_SHIELDS.png")
-$personalArtwork = @("01_INTERACT.png","02_INVENTORY.png","03_MOBIGLAS.png","04_STARMAP.png","05_COMMS.png","06_CHAT.png","07_SIDEARM.png","08_PRIMARY.png","09_SECONDARY.png","10_GADGET.png","11_GRENADE.png","12_RELOAD.png","13_FLASHLIGHT.png","14_JUMP.png","15_PRONE.png")
-
 # Enforce the physical Cooler Master MasterHUB layout for every shipped profile.
 $allProfileFiles = @(Get-ChildItem (Join-Path $root "Profiles") -File -Filter "*.json")
 if ($allProfileFiles.Count -ne 11) { throw "Expected 11 shipped profiles, found $($allProfileFiles.Count)." }
@@ -138,22 +135,22 @@ foreach ($profileFile in $allProfileFiles) {
     if ($top -ne $page) { throw "$($profileFile.Name) top-level keys and page 1 keys must match exactly." }
 }
 
-# Validate readable labels, real bundled Lucide icons, and supported actions for every vehicle/specialist profile.
+# Validate readable labels, supported actions, and manifest artwork mappings for every profile.
 foreach ($profileFile in $allProfileFiles) {
     $profileData = Get-Content $profileFile.FullName -Raw | ConvertFrom-Json
-    if ($profileData.Id -in @("windows-controls", "star-citizen-cockpit", "personal-controls")) { continue }
+    $profileSpec = $artworkManifestById[$profileData.Id]
+    if ($null -eq $profileSpec) { throw "$($profileFile.Name) is missing from the artwork manifest." }
     foreach ($key in $profileData.Keys) {
-        if ([string]::IsNullOrWhiteSpace([string]$key.CustomSubtitle)) {
-            throw "$($profileFile.Name) key $($key.Index) is missing its readable word label."
-        }
-        if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") {
-            throw "$($profileFile.Name) key $($key.Index) is missing a bundled Lucide icon."
-        }
-        if (-not $iconNames.Contains($Matches[1])) {
-            throw "$($profileFile.Name) key $($key.Index) references unknown Lucide icon $($Matches[1])."
+        $manifestKey = $profileSpec.keys[[int]$key.Index]
+        if ([string]$key.ImagePath -ne [string]$manifestKey.proposedAsset) {
+            throw "$($profileFile.Name) key $($key.Index + 1) does not use its manifest artwork token."
         }
         if ($key.Action -notin $deckNames) {
             throw "$($profileFile.Name) key $($key.Index) references unsupported action $($key.Action)."
+        }
+        if ($profileData.Id -notin @("star-citizen-cockpit", "personal-controls") -and
+            [string]::IsNullOrWhiteSpace([string]$key.CustomSubtitle)) {
+            throw "$($profileFile.Name) key $($key.Index) is missing its readable word label."
         }
     }
 }
