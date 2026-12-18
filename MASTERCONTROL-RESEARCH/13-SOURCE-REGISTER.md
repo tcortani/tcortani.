@@ -33,3 +33,41 @@ Accessed: 2026-12-18. Confidence is per finding, not an endorsement of every sta
 - Search-index snippets and vendor pages can be incomplete; verify product claims independently before implementation.
 - Community code may be GPL or another license; do not copy code into MasterControl without license review.
 - Current game version and exact LIVE/PTU build must be recorded in every implementation test.
+
+## Additional sources from the final research pass
+
+| ID | Source | Date / status | Evidence level | Relevant finding |
+|---|---|---|---|---|
+| S17 | RSI PTU FAQ: https://support.robertsspaceindustries.com/hc/en-us/articles/115013195927-Public-Test-Universe-PTU-FAQ | Updated Dec. 9, 2026 | HIGH | Official channel status: PTU 5.0, LIVE 4.10.3 at that time. |
+| S18 | GameGlass Star Citizen data reference: https://gameglass.gg/games/star-citizen/data | Live reference, accessed Dec. 18, 2026 | HIGH for published catalogue; runtime still needs validation | 152 telemetry fields/eight sections, 25 game-log tags; LIVE active/PTU disabled indicator; field paths and optionality. |
+| S19 | Sokren SC Telemetry Deck API docs and README: https://github.com/Sokren/sc-telemetry-deck and https://github.com/Sokren/sc-telemetry-deck/blob/main/docs/api/game-telemetry-api.md | Updated through Dec. 12, 2026 | MEDIUM-HIGH | Observed build matrix, gRPC protocol, action RPCs, status codes, missing/optional fields, staleness and current PTU service failure. Unofficial reverse-engineered interface. |
+| S20 | CoolTEK SDK: https://github.com/projectzero7/cooltek-sdk | Last pushed July 23, 2026; repo metadata updated Dec. 6, 2026 | HIGH for inspected source; partial feature status | MIT/Apache SDK identifies MasterHUB modules and implements HID connection, serial and software mode only. |
+| S21 | Reddit — My Star Citizen setup with a DIY button box: https://www.reddit.com/r/starcitizen/comments/1if8x36 | Feb. 1, 2025 | MEDIUM | Virpil HOSAS, 3D-printed guards, Inkscape artwork, aluminium-composite face, Leo Bodnar interfaces. |
+| S22 | Reddit — I built a cheap button box: https://www.reddit.com/r/starcitizen/comments/1mfxi51 | Aug. 2, 2025 | MEDIUM | Wooden enclosure, arcade USB encoders, laser-cut face; binding validation failure discovered after build. |
+| S23 | YouTube — Building a DRAKE Startup Panel for Star Citizen: https://www.youtube.com/watch?v=uFDso9GMOOQ | May 7, 2024 | MEDIUM | Pro Micro, Arduino Joystick Library, 3D-printed panel, STL/sketch, in-game setup. |
+| S24 | YouTube — Customize Your Space Sim Experience: DIY Button Box Part 2: https://www.youtube.com/watch?v=EA3Jp_nVHqw | May 13, 2023 | MEDIUM | Pro Micro/Arduino HID button box. |
+| S25 | Star Citizen Wiki — Guide:Controls/keybind: https://starcitizen.tools/Guide:Controls/keybind | Last edited Dec. 23, 2023 | MEDIUM for checklist, LOW for current defaults | Broad on-foot, ship, mining, salvage, scan and ground-vehicle binding list; stale date must be disclosed. |
+| S26 | Reddit — What's even worth binding?: https://www.reddit.com/r/starcitizen/comments/1snisl1 | Apr. 16, 2026 | LOW-MEDIUM | Player checklist for combat, mining, salvage, landing, VTOL, flight-ready. Individual advice, not consensus. |
+| S27 | GremlinEx — Use Cases and Solutions: https://muchimi.github.io/JoystickGremlinEx/use_cases_and_solutions/ | Current docs, accessed Dec. 18, 2026 | MEDIUM | Power allocation page with F5/F6/F7 and Alt+F5/F6/F7, reset F8; component allocations beyond three groups require MFD in the cited build. |
+| S28 | Reddit — BuzZzKiller recommended bindings: https://www.reddit.com/r/starcitizen/comments/1e0h4g9/buzzzkillers_recommended_bindings_for_star/ | July 11, 2024 | MEDIUM | Device-specific HOSAS/HOTAS XML and JoyToKey keyboard modifier workaround. |
+| S29 | Reddit — PvP and HOTAS: https://www.reddit.com/r/starcitizen/comments/1q677df/pvp_and_hotas/ | Jan. 7, 2026 | LOW-MEDIUM | Recent firsthand axis assignment examples and HOSAS/pedals preferences. |
+| S30 | Reddit — HOTAS or HOSAS: https://www.reddit.com/r/starcitizen/comments/1snxcfi/hotas_or_hosas/ | Apr. 17, 2026 | LOW-MEDIUM | Community debate on six-axis coverage and pedals; not a controlled comparison. |
+| S31 | RSI Community Hub — Star Citizen Simpit Cockpit Setup Showcase: https://robertsspaceindustries.com/community-hub/post/star-citizen-simpit-cockpit-setup-showcase-e4azmd60g59mx | Approx. 2022 | MEDIUM | Hand-built MDF/styrene simpit, three displays, Thrustmaster MFD Cougar, modular USB HID panels, Virpil HOSAS and pedals. |
+| S32 | RSI Community Hub — Star Citizen Simulation Cockpit 3.0: https://robertsspaceindustries.com/community-hub/post/star-citizen-simulation-cockpit-3-0-pt9jb2hfkdqfz | Approx. 2022 | MEDIUM | Plywood cockpit, 3D-printed power panel, laser engraving, trackball, reused PSU for lighting, convertible HOSAS/HOTAS. |
+| S33 | RSI Community Hub — Star Trek LCARs inspired Controls for SC: https://robertsspaceindustries.com/community-hub/post/star-trek-lca-rs-inspired-controls-for-sc-1US5FOaBE2hcj | Approx. 2022 | MEDIUM | Two Lenovo M10 tablets, printed stands, MATRIC touch interface and joystick/axis controls. |
+| S34 | Elgato Stream Deck SDK — Keys and Dials: https://docs.elgato.com/streamdeck/sdk/guides/keys/ and https://docs.elgato.com/streamdeck/sdk/guides/dials/ | SDK 3.0.6, accessed Dec. 18, 2026 | HIGH | Runtime key images/states and dial/touch-strip event/layout model; hardware-specific, not MasterHUB-compatible by implication. |
+| S35 | Touch Portal Plugin API: https://touchportal.com/api/ | API v13.0, accessed Dec. 18, 2026 | HIGH | Static/dynamic plugins, action/state/event exchange, local socket; community SDKs rather than official SDK. |
+| S36 | GameGlass Help — Game Telemetry and Hardware Monitoring: https://support.gameglass.gg/en/articles/11034560-game-telemetry-and-hardware-monitoring | Updated within week, accessed Dec. 18, 2026 | HIGH for product behavior | Star Citizen telemetry plugin is free; data variables populate Forge labels/gauges when plugin enabled. |
+| S37 | GameGlass pricing: https://gameglass.gg/pricing | Current page, accessed Dec. 18, 2026 | HIGH for displayed plan structure | Pro features include unlimited devices/panels and advanced creation; pricing can change. |
+| S38 | RSI Community Hub — SC Telemetry (Beta): https://robertsspaceindustries.com/community-hub/post/sc-telemetry-beta-live-data-as-overlay-YEGOoAdSoqn6q | Approx. Dec. 2026 | MEDIUM | Third-party app description of local-only telemetry, overlay, optional limited actions; not CIG-authored API documentation. |
+| S39 | Reddit — How to allocate power segments for engineering: https://www.reddit.com/r/starcitizen/comments/1un88ku/how_to_properly_allocate_power_segments_for/ | July 4, 2026 | LOW-MEDIUM | Community discussion of ship-specific power-segment strategy; values are ship/component dependent. |
+| S40 | ExpCarry — Star Citizen Engineering & Resource Network Guide: https://expcarry.com/star-citizen-engineering-resource-network-guide | Updated Oct. 15, 2026 | MEDIUM | Engineering/resource-network explanation; third-party guide, validate against current in-game behavior. |
+| S41 | Star Docs — Configure MFDs: https://docs.sc/topics/ships/configure-mfds/ | Last updated Alpha 4.1 | MEDIUM | MFDs are configurable, seat/ship-dependent, and require in-game interaction. |
+| S42 | YouTube — Keybinding MFDs for Star Citizen: https://www.youtube.com/watch?v=GwpeNiSiZ-o | Apr. 3, 2025 | MEDIUM | Walkthrough of MFD keybinding approach. |
+
+### Corrections to earlier source notes
+
+- S2/S18 field counts describe the published schema catalogue, not live availability across all game builds.
+- S3/S19 action RPCs are build-specific and were not available in the latest tested PTU build matrix.
+- The RSI Community Hub SC Telemetry post is a community-authored tool announcement, not an official CIG API specification.
+- S25's keybind guide was last edited in 2023; use it as a checklist, not a current authoritative binding file.
