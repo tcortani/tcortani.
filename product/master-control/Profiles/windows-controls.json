@@ -641,7 +641,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:code",
+          "ImagePath": "lucide:github",
           "ImageFitMode": "Contain"
         },
         {
@@ -660,7 +660,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:message-circle",
+          "ImagePath": "lucide:bot",
           "ImageFitMode": "Contain"
         },
         {
@@ -679,7 +679,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:circle",
+          "ImagePath": null,
           "ImageFitMode": "Contain"
         }
       ],
