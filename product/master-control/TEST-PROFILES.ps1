@@ -152,6 +152,20 @@ foreach ($profileFile in $allProfileFiles) {
     }
 }
 
+# Artwork-backed Ship and Personal keys render their labels inside the image.
+# Do not add a second subtitle overlay: it duplicates the embedded artwork.
+foreach ($profileId in @("star-citizen-cockpit", "personal-controls")) {
+    $profileFile = Join-Path $root ("Profiles/" + $profileId + ".json")
+    $profileData = Get-Content $profileFile -Raw | ConvertFrom-Json
+    $artworkKeys = @($profileData.Keys | Where-Object { [string]$_.ImagePath -like "masterhub-asset:StarCitizen/*" })
+    if ($artworkKeys.Count -ne 15) { throw "$profileId must retain all 15 packaged artwork references." }
+    foreach ($key in $artworkKeys) {
+        if (-not [string]::IsNullOrWhiteSpace([string]$key.CustomSubtitle)) {
+            throw "$profileId key $($key.Index) duplicates the label already embedded in its artwork."
+        }
+    }
+}
+
 $profiles = @(
     @{ Path = Join-Path $root "Profiles/windows-controls.json"; Id = "windows-controls"; Name = "Windows Controls" },
     @{ Path = Join-Path $root "Profiles/star-citizen-cockpit.json"; Id = "star-citizen-cockpit"; Name = "Star Citizen - Ship Controls"; Other = "personal-controls" },
