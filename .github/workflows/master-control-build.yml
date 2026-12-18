@@ -61,6 +61,9 @@ jobs:
       - name: Run tests
         run: ./.github/scripts/run-tests.ps1
 
+      - name: Install artwork validation dependency
+        run: python -m pip install --disable-pip-version-check pillow
+
       - name: Validate product profiles and source integration
         run: ./product/master-control/TEST-PROFILES.ps1
       - name: Enforce complete new-generation artwork manifest and assets
@@ -102,7 +105,6 @@ jobs:
 
       - name: Generate actual artwork contact sheets
         run: |
-          python -m pip install --disable-pip-version-check pillow
           python ./product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py ./product/master-control/Artwork/ARTWORK-MANIFEST.json ./publish/assets ./artwork-contact-sheets
           if (@(Get-ChildItem artwork-contact-sheets -Filter "*.png" -File).Count -ne 11) { throw "Expected eleven profile artwork contact sheets." }
 
