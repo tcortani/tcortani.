@@ -54,9 +54,16 @@ public static class HotkeyParser
             switch (p)
             {
                 case "ctrl" or "control": Add(modifiers, VkControl); break;
+                case "leftctrl" or "leftcontrol": Add(modifiers, 0xA2); break;
+                case "rightctrl" or "rightcontrol": Add(modifiers, 0xA3); break;
                 case "shift": Add(modifiers, VkShift); break;
+                case "leftshift": Add(modifiers, 0xA0); break;
+                case "rightshift": Add(modifiers, 0xA1); break;
                 case "alt": Add(modifiers, VkMenu); break;
-                case "win" or "windows" or "meta": Add(modifiers, VkLWin); break;
+                case "leftalt": Add(modifiers, 0xA4); break;
+                case "rightalt": Add(modifiers, 0xA5); break;
+                case "win" or "windows" or "meta" or "leftwin" or "leftwindows": Add(modifiers, VkLWin); break;
+                case "rightwin" or "rightwindows": Add(modifiers, 0x5C); break;
                 case "space": if (!TrySetMain(ref main, 0x20)) return null; break;
                 case "enter" or "return": if (!TrySetMain(ref main, 0x0D)) return null; break;
                 case "tab": if (!TrySetMain(ref main, 0x09)) return null; break;

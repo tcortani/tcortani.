@@ -131,6 +131,10 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
     [InlineData("Win+D", 1, 'D')]
     [InlineData("Tab", 0, 0x09)]
     [InlineData("7", 0, '7')]
+    [InlineData("LeftShift", 1, 0xA0)]
+    [InlineData("RightAlt+K", 1, 'K')]
+    [InlineData("LeftAlt+1", 1, '1')]
+    [InlineData("RightControl+R", 1, 'R')]
     public void Parser_ReadsModifiersAndTheMainKey(string text, int modifiers, int main)
     {
         var combo = HotkeyParser.Parse(text)!;
@@ -236,6 +240,18 @@ public sealed class TemplatesAndHotkeysTests : IDisposable
         var normal = new FakeKeyboard();
         new HotkeySender(normal, _ => { }).Send("A", HotkeySendMode.Normal);
         Assert.All(normal.Events, e => Assert.EndsWith(":vk", e));
+    }
+
+    [Fact]
+    public void LeftAndRightModifiers_UseTheirDistinctVirtualKeysInBothModes()
+    {
+        foreach (var mode in new[] { HotkeySendMode.Normal, HotkeySendMode.ForGames })
+        {
+            var keyboard = new FakeKeyboard();
+            Assert.True(new HotkeySender(keyboard, _ => { }).Send("RightAlt+K", mode));
+            Assert.Contains("down:A5:" + (mode == HotkeySendMode.ForGames ? "scan:ext" : "vk:ext"), keyboard.Events);
+            Assert.Contains("up:A5:" + (mode == HotkeySendMode.ForGames ? "scan:ext" : "vk:ext"), keyboard.Events);
+        }
     }
 
     [Fact]
