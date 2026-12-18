@@ -2,15 +2,16 @@ namespace MasterHub.Core.StarCitizen;
 
 /// <summary>
 /// Converts absolute Creator Kit slider samples into safe relative Star Citizen detents.
-/// The bottom OFF zone disengages output; a wider engage threshold provides hysteresis.
-/// The first sample after startup, profile changes, or game refocus is pickup-only.
+/// Star Citizen's six-position power bars are represented as six physical positions (five
+/// transitions). The bottom OFF zone disengages output; a wider engage threshold provides
+/// hysteresis. The first sample after startup, profile changes, or game refocus is pickup-only.
 /// </summary>
 public sealed class StarCitizenFaderPickupState
 {
     public const int DisengageThreshold = 5;
     public const int EngageThreshold = 8;
-    private const int DetentPercent = 10;
-    private const int DetentHysteresisPercent = 2;
+    public const int DetentCount = 6;
+    private const double DetentHysteresisPercent = 2.0;
 
     private bool _engaged;
     private int? _lastDetent;
@@ -42,16 +43,17 @@ public sealed class StarCitizenFaderPickupState
             return null;
         }
 
-        // Add a 2% dead band around each detent boundary. A small sensor fluctuation
-        // cannot repeatedly emit increase/decrease inputs while the fader rests on an edge.
+        // Six stable positions across the fader travel. A 2% dead band around each
+        // transition prevents small sensor fluctuations from repeating key presses.
         int detent = _lastDetent.Value;
-        while (detent < 10 &&
-               value >= detent * DetentPercent + (DetentPercent / 2) + DetentHysteresisPercent)
+        double interval = 100.0 / (DetentCount - 1);
+        while (detent < DetentCount - 1 &&
+               value >= ((detent + 0.5) * interval) + DetentHysteresisPercent)
         {
             detent++;
         }
         while (detent > 0 &&
-               value <= detent * DetentPercent - (DetentPercent / 2) - DetentHysteresisPercent)
+               value <= ((detent - 0.5) * interval) - DetentHysteresisPercent)
         {
             detent--;
         }
@@ -68,5 +70,5 @@ public sealed class StarCitizenFaderPickupState
     }
 
     private static int ToDetent(int percent) =>
-        Math.Clamp((int)Math.Round(percent / (double)DetentPercent), 0, 10);
+        Math.Clamp((int)Math.Round(percent / 100.0 * (DetentCount - 1)), 0, DetentCount - 1);
 }

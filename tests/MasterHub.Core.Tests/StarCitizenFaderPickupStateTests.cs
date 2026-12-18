@@ -19,7 +19,7 @@ public sealed class StarCitizenFaderPickupStateTests
     {
         var state = new StarCitizenFaderPickupState();
         Assert.Null(state.Observe(60));
-        Assert.Equal(1, state.Observe(70));
+        Assert.Equal(1, state.Observe(80));
         Assert.Null(state.Observe(5));
         Assert.False(state.IsEngaged);
         Assert.Null(state.Observe(0));
@@ -30,7 +30,7 @@ public sealed class StarCitizenFaderPickupStateTests
     public void ReengagementUsesPickupAndHysteresis()
     {
         var state = new StarCitizenFaderPickupState();
-        Assert.Null(state.Observe(50));
+        Assert.Null(state.Observe(40));
         Assert.Equal(1, state.Observe(60));
         Assert.Null(state.Observe(5));
         Assert.Null(state.Observe(7));
@@ -38,35 +38,46 @@ public sealed class StarCitizenFaderPickupStateTests
         Assert.Null(state.Observe(8));
         Assert.True(state.IsEngaged);
         Assert.Null(state.Observe(8));
-        Assert.Equal(1, state.Observe(18));
+        Assert.Equal(1, state.Observe(35));
     }
 
     [Fact]
     public void SmallJitterWithinSameDetentDoesNotEmitInput()
     {
         var state = new StarCitizenFaderPickupState();
-        Assert.Null(state.Observe(50));
-        Assert.Null(state.Observe(51));
-        Assert.Null(state.Observe(53));
-        Assert.Null(state.Observe(54));
-        Assert.Equal(1, state.Observe(60));
+        Assert.Null(state.Observe(40));
+        Assert.Null(state.Observe(41));
+        Assert.Null(state.Observe(43));
+        Assert.Null(state.Observe(45));
+        Assert.Equal(1, state.Observe(52));
     }
 
     [Fact]
     public void DetentBoundaryHysteresisPreventsChatter()
     {
         var state = new StarCitizenFaderPickupState();
+        Assert.Null(state.Observe(40));
         Assert.Null(state.Observe(50));
+        Assert.Null(state.Observe(51));
+        Assert.Equal(1, state.Observe(52));
+        Assert.Null(state.Observe(49));
+        Assert.Equal(-1, state.Observe(48));
+        Assert.Null(state.Observe(50));
+        Assert.Null(state.Observe(51));
+        Assert.Equal(1, state.Observe(52));
+    }
 
-        Assert.Null(state.Observe(55));
-        Assert.Null(state.Observe(56));
-        Assert.Equal(1, state.Observe(57));
-        Assert.Null(state.Observe(55));
-        Assert.Null(state.Observe(54));
-        Assert.Equal(-1, state.Observe(53));
-        Assert.Null(state.Observe(55));
-        Assert.Null(state.Observe(56));
-        Assert.Equal(1, state.Observe(57));
+    [Fact]
+    public void SixPositionTravelEmitsFiveTransitionsAcrossFullRange()
+    {
+        var state = new StarCitizenFaderPickupState();
+        Assert.Null(state.Observe(0));
+        Assert.Equal(1, state.Observe(22));
+        Assert.Equal(1, state.Observe(42));
+        Assert.Equal(1, state.Observe(62));
+        Assert.Equal(1, state.Observe(82));
+        Assert.Equal(1, state.Observe(100));
+        Assert.Null(state.Observe(100));
     }
 
     [Fact]
@@ -74,8 +85,8 @@ public sealed class StarCitizenFaderPickupStateTests
     {
         var state = new StarCitizenFaderPickupState();
         Assert.Null(state.Observe(20));
-        Assert.Equal(4, state.Observe(60));
-        Assert.Equal(-2, state.Observe(40));
+        Assert.Equal(2, state.Observe(60));
+        Assert.Equal(-1, state.Observe(40));
     }
 
     [Fact]
@@ -83,10 +94,10 @@ public sealed class StarCitizenFaderPickupStateTests
     {
         var state = new StarCitizenFaderPickupState();
         Assert.Null(state.Observe(40));
-        Assert.Equal(1, state.Observe(50));
+        Assert.Equal(1, state.Observe(60));
         state.Reset();
         Assert.False(state.IsEngaged);
-        Assert.Null(state.Observe(90));
+        Assert.Null(state.Observe(80));
         Assert.Equal(1, state.Observe(100));
     }
 }
