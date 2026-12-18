@@ -72,6 +72,9 @@ jobs:
       - name: Test artwork validator failure conditions
         run: python ./product/master-control/TEST-VALIDATE-ARTWORK.py
 
+      - name: Generate original neon profile artwork
+        run: python ./product/master-control/GENERATE-ARTWORK.py --manifest ./product/master-control/Artwork/ARTWORK-MANIFEST.json --output-dir ./product/master-control/assets
+
       - name: Enforce complete new-generation artwork manifest and assets
         run: python ./product/master-control/VALIDATE-ARTWORK.py --manifest ./product/master-control/Artwork/ARTWORK-MANIFEST.json --profiles-dir ./product/master-control/Profiles --assets-root ./product/master-control/assets
 
