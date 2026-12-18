@@ -36,3 +36,35 @@ The Commander product targets Stream Deck hardware/software and Corsair XENEON E
 - How are device firmware and module identities discovered?
 
 These must be answered from the actual MasterHUB SDK/software or source; do not infer API compatibility from other Stream Deck products.
+
+## SDK and ecosystem research
+
+### Stream Deck SDK: useful interaction reference, not a MasterHUB driver
+
+Elgato's current SDK supports runtime key-image changes, action states, and dial/touch-strip layouts. It documents two supported key states for ordinary toggle patterns; dynamic state images are updated by the plugin. Stream Deck + dials receive rotation/touch events and can render runtime values and indicators on the touch strip. [S34]
+
+This validates the design pattern of state-aware icons and a rotary preview surface. It does not imply MasterHUB exposes the same APIs or has the same display dimensions/refresh rate.
+
+### Touch Portal
+
+Touch Portal's plugin API supports both static fire-and-forget actions and dynamic plugins that exchange actions, states, and events over a local socket. It does not provide an official SDK; community-maintained language SDKs exist. It is useful as an optional bridge or comparison point, but not necessary inside MasterControl. [S35]
+
+### GameGlass
+
+GameGlass supports Star Citizen telemetry variables in Forge labels and gauges. Its own support documentation says the Star Citizen plugin is free, while some broader multi-device and advanced panel features require Pro. Its current pricing page lists monthly, annual, and lifetime plans; recheck before quoting prices in product decisions. [S36][S37]
+
+### SC Telemetry Deck
+
+The SC Telemetry Deck project is a particularly relevant open-source reference: Stream Deck plugin plus standalone web app, local gRPC telemetry, local REST bridge, logs, external tokens, plugin processes, and a VoiceAttack example. The repository is MPL-2.0; example folders may carry separate MIT notices. Review the exact file license before copying any code. [S19]
+
+### Commercial benchmark
+
+Star Citizen Commander advertises 140 actions, 319 icons, automatic pages, live telemetry, ship holograms, and rotary controls for Stream Deck +/XL. This is a vendor feature claim and a useful competitive benchmark, not independent verification or proof of MasterHUB compatibility. [S4]
+
+### Practical MasterControl design patterns
+
+- Make key imagery a render of the current action/state, not a mutable one-time assignment that can be lost on profile reload.
+- Keep the desired state in the profile model; derive the displayed state from profile + telemetry + availability.
+- Use explicit action-state transitions (unknown, unavailable, inactive, active, pending, error).
+- Do not rely on two-state toggles alone for multi-step game values.
+- On the dial, preview the pending selection, show the exact target, and confirm by click; return to the prior telemetry view only after confirmation/cancel timeout.
