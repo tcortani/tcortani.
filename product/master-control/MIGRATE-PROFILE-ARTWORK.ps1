@@ -8,7 +8,7 @@ if (-not (Test-Path -LiteralPath $ManifestPath)) { throw "Artwork migration mani
 $manifest = Get-Content -LiteralPath $ManifestPath -Raw | ConvertFrom-Json
 if ($manifest.profiles.Count -ne 11) { throw "Artwork migration requires the 11-profile manifest." }
 $profileRoot = Join-Path $DataRoot "profiles"
-if (-not (Test-Path -LiteralPath $profileRoot)) { Write-Host "No installed profiles to migrate."; exit 0 }
+if (-not (Test-Path -LiteralPath $profileRoot)) { Write-Host "No installed profiles to migrate."; return }
 
 $migratedProfiles = 0
 $migratedKeys = 0
