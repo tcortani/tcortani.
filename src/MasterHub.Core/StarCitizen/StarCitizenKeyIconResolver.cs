@@ -27,6 +27,16 @@ public static class StarCitizenKeyIconResolver
     /// Returns the stable display label for the five supported telemetry-driven ship controls.
     /// This label is used only while telemetry artwork replaces the normal labeled artwork.
     /// </summary>
+    /// <summary>
+    /// Selects the subtitle for a key while preserving the no-duplicate-label rule:
+    /// normal artwork keeps its embedded label; only a telemetry image may receive a fallback.
+    /// </summary>
+    public static string? ResolveTelemetryOverrideLabel(bool telemetryImageActive, string? configuredSubtitle, string? actionParameter)
+    {
+        if (!string.IsNullOrWhiteSpace(configuredSubtitle)) return configuredSubtitle;
+        return telemetryImageActive ? ResolveControlLabel(actionParameter) : null;
+    }
+
     public static string? ResolveControlLabel(string? actionParameter) => actionParameter?.Trim().ToUpperInvariant() switch
     {
         "N" => "LANDING",
