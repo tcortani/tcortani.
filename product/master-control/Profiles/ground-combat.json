@@ -176,7 +176,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:pause",
+      "ImagePath": "lucide:circle-stop",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF1744"
     },
@@ -233,7 +233,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:scan-eye",
+      "ImagePath": "lucide:eye",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FF1744"
     },
