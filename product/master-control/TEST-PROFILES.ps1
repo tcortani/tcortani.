@@ -140,10 +140,21 @@ foreach ($profileFile in $allProfileFiles) {
     $profileData = Get-Content $profileFile.FullName -Raw | ConvertFrom-Json
     $profileSpec = $artworkManifestById[$profileData.Id]
     if ($null -eq $profileSpec) { throw "$($profileFile.Name) is missing from the artwork manifest." }
+    if ([string]$profileData.LedColorHex -ne [string]$profileSpec.accent -or
+        [string]$profileData.Dial.ColorHex -ne [string]$profileSpec.accent) {
+        throw "$($profileFile.Name) profile and dial accents must match manifest color $($profileSpec.accent)."
+    }
     foreach ($key in $profileData.Keys) {
         $manifestKey = $profileSpec.keys[[int]$key.Index]
+        if ([int]$manifestKey.physicalKey -ne ([int]$key.Index + 1)) {
+            throw "$($profileFile.Name) key $($key.Index + 1) does not match the manifest physical position."
+        }
         if ([string]$key.ImagePath -ne [string]$manifestKey.proposedAsset) {
             throw "$($profileFile.Name) key $($key.Index + 1) does not use its manifest artwork token."
+        }
+        if ([string]$key.Action -ne [string]$manifestKey.action -or
+            [string]$key.ActionParameter -ne [string]$manifestKey.actionParameter) {
+            throw "$($profileFile.Name) key $($key.Index + 1) action or action parameter differs from the manifest."
         }
         if ($key.Action -notin $deckNames) {
             throw "$($profileFile.Name) key $($key.Index) references unsupported action $($key.Action)."
