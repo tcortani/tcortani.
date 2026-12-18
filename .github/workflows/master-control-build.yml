@@ -103,7 +103,6 @@ jobs:
       - name: Create portable package
         run: |
           Compress-Archive -Path publish\* -DestinationPath Master-Control-Portable-2.0.0-dev.zip -CompressionLevel Optimal
-            D:\a\master-control-src\artwork-contact-sheets\*.png
           if (-not (Test-Path "installer-out/Master-Control-Setup-2.0.0-dev.exe")) { throw "Installer output missing." }
 
       - name: Upload tested packages
@@ -113,6 +112,7 @@ jobs:
           path: |
             D:\a\master-control-src\installer-out\Master-Control-Setup-2.0.0-dev.exe
             D:\a\master-control-src\Master-Control-Portable-2.0.0-dev.zip
+            D:\a\master-control-src\artwork-contact-sheets\*.png
           if-no-files-found: error
           retention-days: 90
 
