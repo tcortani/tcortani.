@@ -104,6 +104,7 @@ public sealed class StarCitizenTelemetryParserTests
         Assert.Null(expired.GearDeployed);
         Assert.Null(expired.VtolDeployed);
         Assert.Null(expired.MasterMode);
+        Assert.Equal(StarCitizenTelemetryStatus.Connected, expired.Status);
     }
 
     [Fact]
