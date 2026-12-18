@@ -42,29 +42,43 @@ public static class HotkeyParser
                 case "shift": Add(modifiers, VkShift); break;
                 case "alt": Add(modifiers, VkMenu); break;
                 case "win" or "windows" or "meta": Add(modifiers, VkLWin); break;
-                case "space": main = 0x20; break;
-                case "enter" or "return": main = 0x0D; break;
-                case "tab": main = 0x09; break;
-                case "esc" or "escape": main = 0x1B; break;
-                case "del" or "delete": main = 0x2E; break;
-                case "backspace": main = 0x08; break;
-                case "home": main = 0x24; break;
-                case "end": main = 0x23; break;
-                case "pageup": main = 0x21; break;
-                case "pagedown": main = 0x22; break;
-                case "up": main = 0x26; break;
-                case "down": main = 0x28; break;
-                case "left": main = 0x25; break;
-                case "right": main = 0x27; break;
-                case "insert": main = 0x2D; break;
+                case "space": if (!TrySetMain(ref main, 0x20)) return null; break;
+                case "enter" or "return": if (!TrySetMain(ref main, 0x0D)) return null; break;
+                case "tab": if (!TrySetMain(ref main, 0x09)) return null; break;
+                case "esc" or "escape": if (!TrySetMain(ref main, 0x1B)) return null; break;
+                case "del" or "delete": if (!TrySetMain(ref main, 0x2E)) return null; break;
+                case "backspace": if (!TrySetMain(ref main, 0x08)) return null; break;
+                case "home": if (!TrySetMain(ref main, 0x24)) return null; break;
+                case "end": if (!TrySetMain(ref main, 0x23)) return null; break;
+                case "pageup": if (!TrySetMain(ref main, 0x21)) return null; break;
+                case "pagedown": if (!TrySetMain(ref main, 0x22)) return null; break;
+                case "up": if (!TrySetMain(ref main, 0x26)) return null; break;
+                case "down": if (!TrySetMain(ref main, 0x28)) return null; break;
+                case "left": if (!TrySetMain(ref main, 0x25)) return null; break;
+                case "right": if (!TrySetMain(ref main, 0x27)) return null; break;
+                case "insert": if (!TrySetMain(ref main, 0x2D)) return null; break;
                 default:
-                    if (p.Length >= 2 && p[0] == 'f' && int.TryParse(p[1..], out int f) && f is >= 1 and <= 24) main = (byte)(0x6F + f);
-                    else if (p.Length == 1 && char.IsAsciiLetterOrDigit(p[0])) main = (byte)char.ToUpperInvariant(p[0]);
+                    if (p.Length >= 2 && p[0] == 'f' && int.TryParse(p[1..], out int f) && f is >= 1 and <= 24)
+                    {
+                        if (!TrySetMain(ref main, (byte)(0x6F + f))) return null;
+                    }
+                    else if (p.Length == 1 && char.IsAsciiLetterOrDigit(p[0]))
+                    {
+                        if (!TrySetMain(ref main, (byte)char.ToUpperInvariant(p[0]))) return null;
+                    }
+                    else return null;
                     break;
             }
         }
 
         return main == 0 ? null : new HotkeyCombo(modifiers, main);
+    }
+
+    private static bool TrySetMain(ref byte main, byte key)
+    {
+        if (main != 0) return false;
+        main = key;
+        return true;
     }
 
     private static void Add(List<byte> list, byte vk)
