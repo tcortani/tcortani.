@@ -1,11 +1,13 @@
 # Master Control — Windows and Star Citizen control deck
 
+> **Release gate: NOT INSTALL-READY.** The execution branch builds and runs automated tests, but the full product pipeline is being brought onto this branch. The required 165 original 72×72 production PNGs are not present in this source tree; the fail-closed artwork validator must pass before an installer or portable release can be produced. Do not treat a successful solution build as a finished package.
+
 A Windows x64 application for the Cooler Master MasterHUB Creator Kit, based on the independent open-source MasterHub hardware engine.
 
 ## Included
 - Self-contained Windows x64 installer and portable build.
 - Eleven bundled profiles: **Windows Controls** plus ten Star Citizen profiles covering cockpit, on-foot, ground vehicles, mining, logistics, combat, racing, medical vehicles, and powered suits.
-- Fifteen LCD keys per profile, with readable text labels and icons. Ship Controls and Personal Controls also include the 30-image custom PNG artwork set; vehicle and specialist profiles use the bundled Lucide icon library.
+- Fifteen LCD keys per profile are configured in JSON. **Production artwork is incomplete:** the current manifest requires 165 unique 72×72 PNGs, and those assets are not present in this branch. Lucide icon previews and legacy artwork do not satisfy the production artwork gate.
 - Star Citizen foreground detection and live vehicle identity drive profile selection. The main dial previews/selects the active vehicle profile and cycles six Command Bridge views; Knob 1 previews/confirms the job and Knob 2 previews/confirms a crew station. Knob 3 remains unassigned until a safe, verified function is defined.
 - All five Ship Controls faders are assigned as 10-detent relative controls: Engines (F6 / Left Alt+F6), Shields (F7 / Left Alt+F7), Weapons (F5 / Left Alt+F5), Speed Limiter (Left Alt+mouse wheel), and Acceleration Limiter (Right Alt+mouse wheel). They send stepped inputs only while Star Citizen is foreground; they are **not analog axes**.
 - Knob 1 previews/confirms the job; Knob 2 previews/confirms a crew station. Knob 3 and both rollers remain unassigned.
@@ -19,7 +21,7 @@ Start with [QUICKSTART.md](QUICKSTART.md). To get the latest tested Windows pack
 3. In **Artifacts**, download **Master-Control-Windows-x64**.
 4. Extract the downloaded ZIP, then run `Master-Control-Setup-2.0.0-dev.exe`.
 
-The workflow artifact contains the installer and portable package. Both include the application, profiles, default settings, and artwork. GitHub Actions artifacts are retained for **90 days**; use the newest successful run rather than an older download.
+Only download an artifact from a successful run that completed the full artwork, packaging, and installer smoke-test stages. A green solution-build/automated-test CI run alone does not produce a validated release. GitHub Actions artifacts are retained for **90 days**; use the newest successful full product run rather than an older download.
 
 ## First-run checklist
 
@@ -35,7 +37,7 @@ See [QUICKSTART.md](QUICKSTART.md) for the detailed sequence, [CUSTOMIZING-PROFI
 
 ## Build and validation
 
-- Automated: [Windows build and installer workflow](https://github.com/tcortani/tcortani./actions/workflows/master-control-build.yml).
+- Automated: [Windows build and installer workflow](https://github.com/tcortani/tcortani./actions/workflows/master-control-build.yml) and the branch CI workflow. The full product workflow is now configured for `master-control-2.0/execution`.
 - Local build/test: run `dotnet build MasterHub.slnx --nologo -c Release` and `./.github/scripts/run-tests.ps1` from the repository root on Windows.
 - Profile validation: run `TEST-PROFILES.ps1`.
 
