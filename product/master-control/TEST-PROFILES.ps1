@@ -233,11 +233,11 @@ foreach ($item in $profiles) {
     }
     if ($item.Id -eq "star-citizen-cockpit") {
         $expectedFaders = @(
-            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
-            @{ Type = "None"; Target = ""; Label = "UNASSIGNED" },
-            @{ Type = "Process"; Target = "SC|WEAPONS|F5|Alt+F5"; Label = "WEAPONS" },
-            @{ Type = "Process"; Target = "SC|SPEED LIMITER|Alt+F8|Alt+F9"; Label = "SPEED LIMITER" },
-            @{ Type = "Process"; Target = "SC|ACCELERATION LIMITER|Alt+F10|Alt+F11"; Label = "ACCELERATION LIMITER" }
+            @{ Type = "Process"; Target = "SC|ENGINES|F6|LeftAlt+F6"; Label = "ENGINES" },
+            @{ Type = "Process"; Target = "SC|SHIELDS|F7|LeftAlt+F7"; Label = "SHIELDS" },
+            @{ Type = "Process"; Target = "SC|WEAPONS|F5|LeftAlt+F5"; Label = "WEAPONS" },
+            @{ Type = "Process"; Target = "SC|SPEED LIMITER|LeftAlt+WheelUp|LeftAlt+WheelDown"; Label = "SPEED LIMITER" },
+            @{ Type = "Process"; Target = "SC|ACCELERATION LIMITER|RightAlt+WheelUp|RightAlt+WheelDown"; Label = "ACCELERATION LIMITER" }
         )
         for ($i = 0; $i -lt 5; $i++) {
             $expected = $expectedFaders[$i]
