@@ -13,6 +13,8 @@
                 <StackPanel Grid.Column="1" VerticalAlignment="Center">
                     <TextBlock Text="{Binding Name}" Classes="h3" />
                     <TextBlock Text="{Binding LastDirectionDisplay}" Classes="dim" FontSize="10.5" />
+                    <TextBlock Text="{Binding BindingStatusDisplay}" Classes="dim" FontSize="10.5"
+                               Foreground="{StaticResource AccentSecondaryBrush}" />
                 </StackPanel>
                 <Button Grid.Column="2" Classes="iconBtn" Command="{Binding ClearActionCommand}"
                         IsVisible="{Binding HasAction}"
@@ -37,6 +39,8 @@
         <!-- Przypisana akcja obrotu i naciśnięcia -->
         <StackPanel Spacing="6">
             <TextBlock Text="{loc:Loc Knob_RotateAction}" Classes="caption" />
+            <ComboBox ItemsSource="{x:Static vm:KnobItemViewModel.AllRotateActions}"
+                      SelectedItem="{Binding RotateAction, Mode=TwoWay}" />
             <Border Classes="statusBadgeCard" Padding="12,8">
                 <TextBlock Text="{Binding RotateActionDisplayName}" FontWeight="SemiBold" FontSize="11.5"
                            Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" />
@@ -47,6 +51,10 @@
                 <TextBlock Text="{loc:Loc Modes_Hint}" Classes="dim" FontSize="10.5" TextWrapping="Wrap" />
             </StackPanel>
             <TextBlock Text="{loc:Loc Knob_PressAction}" Classes="caption" Margin="0,4,0,0" />
+            <ComboBox ItemsSource="{x:Static vm:KnobItemViewModel.AllPressActions}"
+                      SelectedItem="{Binding PressAction, Mode=TwoWay}" />
+            <TextBox Text="{Binding PressActionParameter, Mode=TwoWay}"
+                     Watermark="Optional action parameter" />
             <Border Classes="statusBadgeCard" Padding="12,8">
                 <TextBlock Text="{Binding PressActionDisplayName}" FontWeight="SemiBold" FontSize="11.5"
                            Foreground="{StaticResource TextPrimaryBrush}" TextWrapping="Wrap" />
