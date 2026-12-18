@@ -72,11 +72,13 @@ The Ship Controls profile assigns all five physical faders as 10-detent relative
 
 | Fader | Increase | Decrease |
 |---|---|---|
-| Weapons | F5 | Alt+F5 |
-| Speed limiter | Alt+F8 | Alt+F9 |
-| Acceleration limiter | Alt+F10 | Alt+F11 |
+| Engines | F6 | Left Alt+F6 |
+| Shields | F7 | Left Alt+F7 |
+| Weapons | F5 | Left Alt+F5 |
+| Speed limiter | Left Alt+Wheel Up | Left Alt+Wheel Down |
+| Acceleration limiter | Right Alt+Wheel Up | Right Alt+Wheel Down |
 
-Engines and Shields remain on their dedicated LCD keys. Personal Controls retains the approved on-foot layout: Fader 1 Optic Zoom (wheel), Fader 2 Weapon Zeroing (Page Up/Down), Fader 3 unassigned, Fader 4 Movement Speed (wheel), and Fader 5 Look Sensitivity marked unbound. These candidate on-foot functions still require confirmation against the user's installed game bindings. Test assigned faders with a small movement in a safe situation.
+Engines and Shields are now fader assignments; their dedicated LCD keys remain separate on/off controls. Personal Controls retains the approved on-foot layout: Fader 1 Optic Zoom (wheel), Fader 2 Weapon Zeroing (Page Up/Down), Fader 3 unassigned, Fader 4 Movement Speed (wheel), and Fader 5 Look Sensitivity marked unbound. These candidate on-foot functions still require confirmation against the user's installed game bindings. Test assigned faders with a small movement in a safe situation.
 
 ## Knobs and rollers
 
