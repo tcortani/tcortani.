@@ -210,7 +210,7 @@ foreach ($profileName in @("star-citizen-cockpit.json", "personal-controls.json"
             $resolvedPath = [IO.Path]::GetFullPath((Join-Path $assetRoot $relativePath))
             $assetPrefix = [IO.Path]::GetFullPath($assetRoot) + [IO.Path]::DirectorySeparatorChar
             if (-not $resolvedPath.StartsWith($assetPrefix, [StringComparison]::OrdinalIgnoreCase)) {
-                throw "Unsafe artwork path in $profileName: $logicalPath"
+                throw "Unsafe artwork path in ${profileName}: $logicalPath"
             }
             if (-not (Test-Path -LiteralPath $resolvedPath -PathType Leaf)) {
                 throw "Missing LCD artwork referenced by $profileName key $($key.Index): $logicalPath"
