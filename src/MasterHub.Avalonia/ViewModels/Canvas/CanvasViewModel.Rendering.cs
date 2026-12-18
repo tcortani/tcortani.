@@ -26,6 +26,7 @@ using MasterHub.Core.Monitoring;
 using MasterHub.Core.Profiles;
 using MasterHub.Core.Razer;
 using MasterHub.Core.Rendering;
+using MasterHub.Core.StarCitizen;
 using MasterHub.Core.SystemControl;
 using MasterHub.Core.Wooting;
 using MasterHub.Core.Localization;
@@ -137,6 +138,12 @@ public partial class CanvasViewModel
             string? effectiveSubtitle = isStateActive
                 ? (!string.IsNullOrEmpty(activeSubtitle) ? activeSubtitle : baseSubtitle)
                 : baseSubtitle;
+
+            // Artwork-backed Ship Controls intentionally have no static subtitle. When live telemetry
+            // replaces that artwork with a state icon, restore only the matching control label so the
+            // physical key remains identifiable. Never overlay labels on the normal embedded artwork.
+            if (!string.IsNullOrWhiteSpace(key.TelemetryImagePath) && string.IsNullOrWhiteSpace(effectiveSubtitle))
+                effectiveSubtitle = StarCitizenKeyIconResolver.ResolveControlLabel(key.ActionParameter);
 
             byte[] RenderCustom() => ButtonImageRenderer.RenderCustomKeyJpeg(
                     key.AssignedAction,
