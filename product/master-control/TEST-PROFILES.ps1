@@ -156,8 +156,14 @@ foreach ($item in $profiles) {
     if ($topLevelKeys -ne $pageKeys) { throw "$($item.Name) top-level keys and page 1 keys must match exactly." }
     foreach ($key in (@($p.Keys) + @($p.Pages[0].Keys))) {
         if ($item.Id -eq "windows-controls") {
-            if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
-            if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+            if ([int]$key.Index -eq 14) {
+                if ($key.Action -ne "None" -or $key.CustomSubtitle -ne "RESERVED" -or $null -ne $key.ImagePath) {
+                    throw "Windows Controls key 14 must remain unassigned and reserved for future use."
+                }
+            } else {
+                if ([string]$key.ImagePath -notmatch "^lucide:([a-z0-9-]+)$") { throw "$($item.Name) key $($key.Index) is missing its bundled icon image." }
+                if (-not $iconNames.Contains($Matches[1])) { throw "$($item.Name) key $($key.Index) references unknown icon $($Matches[1])." }
+            }
         } else {
             $assetFolder = if ($item.Id -eq "star-citizen-cockpit") { "Ship_Controls" } else { "Personal_Controls" }
             $assetName = if ($item.Id -eq "star-citizen-cockpit") { $shipArtwork[[int]$key.Index] } else { $personalArtwork[[int]$key.Index] }
