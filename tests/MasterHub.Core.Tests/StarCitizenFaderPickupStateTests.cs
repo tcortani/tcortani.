@@ -38,7 +38,7 @@ public sealed class StarCitizenFaderPickupStateTests
         Assert.Null(state.Observe(8));
         Assert.True(state.IsEngaged);
         Assert.Null(state.Observe(8));
-        Assert.Equal(1, state.Observe(35));
+        Assert.Equal(1, state.Observe(25));
     }
 
     [Fact]
