@@ -48,3 +48,8 @@ Leave unassigned until their hardware semantics and useful functions are verifie
 ## Important caveat
 
 This is an opportunity analysis, not a final binding chart. Actual hardware resolution, SDK behavior, in-game bindings, and user preferences must be tested.
+
+
+### Personal-key decision still needing reconciliation
+
+The checked-in Personal Controls profile currently assigns the final two positions to Jump and Prone. The earlier agreed design direction was to use Equipment and Gadget 2 instead. Treat the checked-in mapping as not yet reconciled with that decision; do not assume the repository's current labels are the final approved personal layout. The exact in-game actions and user's exported bindings must be checked before changing them.
