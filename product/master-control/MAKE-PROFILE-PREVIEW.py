@@ -1,11 +1,6 @@
 from pathlib import Path
 import argparse
-import gzip
-import io
 import json
-import re
-
-import cairosvg
 from PIL import Image, ImageDraw, ImageFont
 
 
@@ -32,24 +27,15 @@ def centered(draw, box, value, face, fill):
 
 
 def load_icons(path: Path):
-    raw = gzip.decompress(path.read_bytes()).decode("utf-8")
-    icons = {}
-    for line in raw.splitlines():
-        parts = line.split("|", 2)
-        if len(parts) == 3 and re.fullmatch(r"[a-z0-9-]+", parts[0]):
-            icons[parts[0]] = parts[2]
-    return icons
+    return {p.stem: p for p in path.glob("*.png")}
 
 
-def icon_bitmap(name: str, body: str, size: int):
-    pad = 24.0 * 12 / 100
-    view_size = 24 + 2 * pad
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" '
-           f'viewBox="{-pad:.2f} {-pad:.2f} {view_size:.2f} {view_size:.2f}" '
-           f'fill="none" stroke="#ffffff" stroke-width="2" '
-           f'stroke-linecap="round" stroke-linejoin="round">{body}</svg>')
-    png = cairosvg.svg2png(bytestring=svg.encode(), output_width=size, output_height=size)
-    return Image.open(io.BytesIO(png)).convert("RGBA")
+def icon_bitmap(name: str, icons, size: int):
+    path = icons.get(name)
+    if path is None:
+        raise KeyError(f"Missing production-rendered Lucide icon: {name}")
+    with Image.open(path) as source:
+        return source.convert("RGBA").resize((size, size), Image.Resampling.LANCZOS)
 
 
 def render_profile(profile, assets_root: Path, icons, output: Path):
@@ -93,7 +79,7 @@ def render_profile(profile, assets_root: Path, icons, output: Path):
                 name = image_path.split(":", 1)[1]
                 if name not in icons:
                     raise KeyError(f'{profile["Id"]} key {index+1}: missing Lucide icon {name}')
-                glyph = icon_bitmap(name, icons[name], key_size)
+                glyph = icon_bitmap(name, icons, key_size)
                 tile.alpha_composite(glyph, (0, 0))
             # Match the app's default Hotkey title and configured subtitle.
             title_text = "⌨"
@@ -154,7 +140,7 @@ def main():
     parser.add_argument("profiles_dir", type=Path)
     parser.add_argument("assets_root", type=Path)
     parser.add_argument("output_dir", type=Path)
-    parser.add_argument("icon_library", type=Path)
+    parser.add_argument("icon_cache_dir", type=Path)
     args = parser.parse_args()
 
     files = sorted(args.profiles_dir.glob("*.json"))
@@ -162,7 +148,7 @@ def main():
         raise SystemExit(f"Expected 11 profiles, found {len(files)}")
     profiles = [json.loads(path.read_text(encoding="utf-8")) for path in files]
     profiles.sort(key=lambda p: p["Name"])
-    icons = load_icons(args.icon_library)
+    icons = load_icons(args.icon_cache_dir)
     for profile in profiles:
         if len(profile.get("Keys", [])) != 15:
             raise SystemExit(f'{profile["Name"]}: expected 15 keys')
