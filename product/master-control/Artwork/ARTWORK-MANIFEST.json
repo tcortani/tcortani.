@@ -876,8 +876,8 @@
           "currentImage": "masterhub-asset:StarCitizen/Personal_Controls/01_INTERACT.png",
           "proposedAsset": "masterhub-asset:StarCitizen/personal-controls/01_F.png",
           "artworkRequired": true,
-          "legacyImageFromOriginalBuild": true,
-          "currentImageDisposition": "legacy-original-build-do-not-reuse-without-explicit-design-approval"
+          "legacyImageFromOriginalBuild": false,
+          "currentImageDisposition": "replaced-by-new-generated-artwork"
         },
         {
           "physicalKey": 2,
