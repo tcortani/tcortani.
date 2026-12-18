@@ -11,6 +11,7 @@ This document records source-verified findings. A requirement is not marked comp
 
 - The artwork manifest declares 11 profiles, 165 physical key positions, and 165 newly required assets.
 - The manifest explicitly records `legacyArtworkReuseApproved: 0`.
+- Cross-checking all 11 current profile JSON files against all 165 manifest entries found **0/165** profile image references mapped to the new proposed asset paths. The current 165 slots consist of 30 old custom image references, 134 Lucide placeholders, and one reserved key with no image.
 - The 30 `legacyImageFromOriginalBuild: true` entries are provenance markers identifying old image references. They are not reuse approvals.
 - All 11 inspected profile definitions contain 15 keys, 5 sliders, 3 knobs, and a dial configuration.
 - The product uses five physical faders (Fader 5), while the approved behavior is six discrete power levels across each fader's travel: levels 0–5 with five transitions. Six levels must not be mistaken for six physical sliders.
