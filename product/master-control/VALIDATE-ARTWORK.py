@@ -111,7 +111,10 @@ def main() -> None:
                 fail(f"{profile_id} key {index}: generic Lucide placeholder remains")
 
             relative = asset_ref[len(PREFIX):]
-            asset_path = args.assets_root / Path(relative)
+            asset_root = args.assets_root.resolve()
+            asset_path = (asset_root / Path(relative)).resolve()
+            if asset_root not in asset_path.parents:
+                fail(f"asset path escapes the production asset root: {asset_ref}")
             if not asset_path.is_file():
                 fail(f"missing production artwork: {asset_path}")
             width, height = png_dimensions(asset_path)
@@ -124,7 +127,20 @@ def main() -> None:
     if len(seen_assets) != EXPECTED_ASSETS or completed != EXPECTED_ASSETS:
         fail(f"validated {completed} assets; expected exactly 165")
 
-    print("PASS: 11 profiles, 165 unique manifest mappings, 165 present 72x72 PNGs, zero legacy reuse.")
+    asset_root = args.assets_root.resolve()
+    all_pngs = {path.resolve() for path in asset_root.rglob("*.png")}
+    if len(all_pngs) != EXPECTED_ASSETS:
+        fail(f"asset tree contains {len(all_pngs)} PNG files; expected exactly 165")
+    expected_paths = {
+        (asset_root / Path(token[len(PREFIX):])).resolve()
+        for token in seen_assets
+    }
+    if all_pngs != expected_paths:
+        fail("asset tree contains unreferenced PNGs or is missing manifest-mapped files")
+    if any(asset_root.rglob("*.zip")):
+        fail("legacy artwork archives are not allowed in the production asset tree")
+
+    print("PASS: 11 profiles, 165 unique manifest mappings, 165 present 72x72 PNGs, zero legacy reuse or extra assets.")
 
 
 if __name__ == "__main__":
