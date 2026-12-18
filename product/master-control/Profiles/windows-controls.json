@@ -253,7 +253,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "lucide:github",
+      "ImagePath": "lucide:git-branch",
       "ImageFitMode": "Contain"
     },
     {
@@ -641,7 +641,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "lucide:github",
+          "ImagePath": "lucide:git-branch",
           "ImageFitMode": "Contain"
         },
         {
