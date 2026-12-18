@@ -160,8 +160,9 @@ foreach ($profileId in @("star-citizen-cockpit", "personal-controls")) {
     $artworkKeys = @($profileData.Keys | Where-Object { [string]$_.ImagePath -like "masterhub-asset:StarCitizen/*" })
     if ($artworkKeys.Count -ne 15) { throw "$profileId must retain all 15 packaged artwork references." }
     foreach ($key in $artworkKeys) {
-        if (-not [string]::IsNullOrWhiteSpace([string]$key.CustomSubtitle)) {
-            throw "$profileId key $($key.Index) duplicates the label already embedded in its artwork."
+        if (-not [string]::IsNullOrEmpty([string]$key.CustomTitle) -or
+            -not [string]::IsNullOrEmpty([string]$key.CustomSubtitle)) {
+            throw "$profileId key $($key.Index) must suppress both text overlays because its artwork already contains the title and label."
         }
     }
 }
