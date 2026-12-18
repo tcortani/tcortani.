@@ -142,22 +142,30 @@ public static partial class ButtonImageRenderer
             canvas.DrawRoundRect(frame.Shape, tintPaint);
         }
 
-        // Live telemetry updates only the small state glyph; the authored key art remains intact.
+        // Live telemetry adds a clearly legible neon state badge without replacing the authored key art.
         if (!string.IsNullOrWhiteSpace(telemetryOverlayIconPath))
         {
-            using SKBitmap? stateIcon = LoadKeyPicture(telemetryOverlayIconPath, false, renderW, renderH, "Contain", 100, 0, 0);
+            SKColor accent = SKColor.TryParse(textColorHex, out var parsedAccent)
+                ? parsedAccent
+                : new SKColor(0x00, 0xA8, 0xFF);
+            string accentHex = $"#{accent.Red:X2}{accent.Green:X2}{accent.Blue:X2}";
+            IconRef? iconRef = IconRef.Parse(telemetryOverlayIconPath);
+            using SKBitmap? stateIcon = iconRef is { Kind: IconRefKind.Lucide } builtInIcon
+                ? IconLibrary.Shared.Render(builtInIcon.Value, accentHex, 96, paddingPercent: 12)
+                : LoadKeyPicture(telemetryOverlayIconPath, false, renderW, renderH, "Contain", 100, 0, 0);
+
             if (stateIcon != null)
             {
-                SKColor accent = SKColor.TryParse(textColorHex, out var parsedAccent)
-                    ? parsedAccent
-                    : new SKColor(0x00, 0xA8, 0xFF);
-                float cx = renderW - 24f;
-                float cy = 24f;
-                using var badgeFill = new SKPaint { Color = new SKColor(0x02, 0x06, 0x0D, 0xD8), IsAntialias = true };
-                using var badgeStroke = new SKPaint { Color = accent, Style = SKPaintStyle.Stroke, StrokeWidth = 2f, IsAntialias = true };
-                canvas.DrawCircle(cx, cy, 19f, badgeFill);
-                canvas.DrawCircle(cx, cy, 19f, badgeStroke);
-                var iconRect = new SKRect(cx - 13f, cy - 13f, cx + 13f, cy + 13f);
+                float cx = renderW - 38f;
+                float cy = 38f;
+                const float badgeRadius = 30f;
+                using var badgeFill = new SKPaint { Color = new SKColor(0x02, 0x06, 0x0D, 0xEE), IsAntialias = true };
+                using var badgeGlow = new SKPaint { Color = new SKColor(accent.Red, accent.Green, accent.Blue, 0x55), Style = SKPaintStyle.Stroke, StrokeWidth = 7f, IsAntialias = true };
+                using var badgeStroke = new SKPaint { Color = accent, Style = SKPaintStyle.Stroke, StrokeWidth = 3f, IsAntialias = true };
+                canvas.DrawCircle(cx, cy, badgeRadius, badgeGlow);
+                canvas.DrawCircle(cx, cy, badgeRadius, badgeFill);
+                canvas.DrawCircle(cx, cy, badgeRadius, badgeStroke);
+                var iconRect = new SKRect(cx - 22f, cy - 22f, cx + 22f, cy + 22f);
                 using var iconPaint = new SKPaint { IsAntialias = true, IsDither = true };
                 canvas.DrawBitmap(stateIcon, iconRect, new SKSamplingOptions(SKFilterMode.Linear, SKMipmapMode.Linear), iconPaint);
             }
