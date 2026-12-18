@@ -88,3 +88,18 @@ A proposed feature should be accepted only if it improves gameplay utility, reli
 
 ### Cost-aware implementation
 Everything in P0 can be researched and prototyped with the existing MasterHUB, existing PC, user-exported XML, and local captures. No additional controller, screen, or subscription is required.
+
+
+## Dec. 18 telemetry update: revised priority
+
+The December 18 reports that telemetry was re-enabled on a newer PTU patch mean the correct P0 is no longer “assume the PTU endpoint is unavailable.” It is **runtime capability negotiation and schema discovery**. The newest build may expose more fields/actions and may support remote access with a game passphrase. The old disabled-build matrix remains historically useful but is not current for the latest patch report. [S47][S48][S45]
+
+### Additional competitor gap
+
+VerseMFD already covers much of the general external-MFD space: modular page builder, telemetry/action panels, automatic context pages, seat-aware action filtering, and broad screen/module support. Hardpoint covers per-ship dashboards, game actions and fleet status. MasterControl should differentiate on reliable MasterHUB hardware integration, the 15 IPS keys' persistent art, fader/knob/roller handling, profile UX and gamepad/keyboard fallback—not spend months rebuilding a generic tablet dashboard. [S43][S44][S49]
+
+### New P0/P1 decisions
+- **P0:** Probe current 5.0 telemetry endpoint, authenticate with the passphrase only if the game requires it, scan schema at runtime, and enumerate actions from the running service.
+- **P0:** If LAN access is enabled, keep it private; do not expose plaintext game gRPC to the internet. Use a local authenticated/encrypted proxy for any remote client.
+- **P1:** Evaluate the Hardpoint schema/replay architecture and VerseMFD module model as references; no dependency until build compatibility and licensing are proven.
+- **P1:** Build an offline binding visualization/test utility inspired by HotasHelper, using the user's XML locally.
