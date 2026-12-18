@@ -24,7 +24,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/01_INTERACT.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/01_F.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -43,7 +43,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/02_INVENTORY.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/02_I.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -62,7 +62,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/03_MOBIGLAS.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/03_F1.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -81,7 +81,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/04_STARMAP.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/04_F2.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -100,7 +100,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/05_COMMS.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/05_F11.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -119,7 +119,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/06_CHAT.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/06_F12.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -138,7 +138,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/07_SIDEARM.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/07_3.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -157,7 +157,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/08_PRIMARY.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/08_1.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -176,7 +176,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/09_SECONDARY.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/09_2.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -195,7 +195,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/10_GADGET.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/10_4.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -214,7 +214,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/11_GRENADE.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/11_G.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -233,7 +233,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/12_RELOAD.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/12_R.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -252,7 +252,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/13_FLASHLIGHT.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/13_T.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -271,7 +271,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/14_JUMP.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/14_SPACE.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     },
@@ -290,7 +290,7 @@
       "FontFamily": "Segoe UI",
       "FontSize": 0,
       "IsBold": true,
-      "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/15_PRONE.png",
+      "ImagePath": "masterhub-asset:StarCitizen/personal-controls/15_CTRL.png",
       "ImageFitMode": "Contain",
       "SubtitleColorHex": "#FFAA00"
     }
@@ -412,7 +412,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/01_INTERACT.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/01_F.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -431,7 +431,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/02_INVENTORY.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/02_I.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -450,7 +450,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/03_MOBIGLAS.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/03_F1.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -469,7 +469,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/04_STARMAP.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/04_F2.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -488,7 +488,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/05_COMMS.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/05_F11.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -507,7 +507,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/06_CHAT.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/06_F12.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -526,7 +526,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/07_SIDEARM.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/07_3.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -545,7 +545,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/08_PRIMARY.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/08_1.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -564,7 +564,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/09_SECONDARY.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/09_2.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -583,7 +583,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/10_GADGET.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/10_4.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -602,7 +602,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/11_GRENADE.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/11_G.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -621,7 +621,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/12_RELOAD.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/12_R.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -640,7 +640,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/13_FLASHLIGHT.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/13_T.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -659,7 +659,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/14_JUMP.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/14_SPACE.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         },
@@ -678,7 +678,7 @@
           "FontFamily": "Segoe UI",
           "FontSize": 0,
           "IsBold": true,
-          "ImagePath": "masterhub-asset:StarCitizen/Personal_Controls/15_PRONE.png",
+          "ImagePath": "masterhub-asset:StarCitizen/personal-controls/15_CTRL.png",
           "ImageFitMode": "Contain",
           "SubtitleColorHex": "#FFAA00"
         }
