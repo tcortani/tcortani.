@@ -1,6 +1,6 @@
 # Star Citizen MasterHUB layout
 
-The two Star Citizen profiles each have 15 LCD keys with bundled Lucide vector icons, labels, and coordinated colors. Ship Controls remains the Star Citizen Home/default profile; Windows Controls is the active desktop runtime layout whenever Star Citizen is not foreground. The icon library is packaged with MasterHub; no separate image files are required.
+All eleven shipped profiles (ten Star Citizen profiles plus Windows Controls) have 15 LCD keys with readable labels and icons. Ship Controls and Personal Controls additionally use the custom 30-PNG artwork set; the other profiles use bundled Lucide vector icons. Ship Controls remains the Star Citizen Home/default profile; Windows Controls is the active desktop runtime layout whenever Star Citizen is not foreground. The icon library is packaged with MasterHub; no separate image files are required.
 
 ## Visual design and legibility
 
@@ -9,11 +9,16 @@ The two Star Citizen profiles each have 15 LCD keys with bundled Lucide vector i
 - Every key uses a distinct bundled Lucide vector symbol and a readable label. The icon and label remain legible on the LCD; the accent is reserved for the functional subtitle.
 - The fader indicators retain their own functional colors. The three-knob rings, circular dial, and base lightbar use hardware-supported lighting controls; the two-roller module has no RGB lighting and therefore has no color controls.
 
-## Profiles
+## Star Citizen profiles
 
-- **Ship Controls** (`star-citizen-cockpit`): ship and cockpit actions.
-- **Personal Controls** (`personal-controls`): on-foot and general in-game actions.
-- Pressing the rotary dial switches between the two Star Citizen profiles.
+- **Ship Controls** (`star-citizen-cockpit`): spacecraft cockpit and flight systems; Star Citizen Home/default profile.
+- **Personal Controls** (`personal-controls`): on-foot movement, equipment, and weapons.
+- **Ground Rover**, **Speeder Bike**, and **Racing Vehicle**: ground transport and racing.
+- **Industrial Mining**, **Cargo Logistics**, **Ground Combat**, and **Medical Ground**: specialist vehicle roles.
+- **Power Suit**: powered-suit operation.
+- **Windows Controls** is the separate desktop startup/fallback profile.
+
+The main dial previews/selects the active vehicle/profile and cycles Command Bridge pages. Knob 1 previews/confirms the job; Knob 2 previews/confirms a station within that job. Knob 3 remains unassigned until a safe, verified operational function is available.
 
 For adding other game, home-computer, or family layouts, see the [customization guide](../CUSTOMIZING-PROFILES.md). It explains how to change button and dial artwork, create profiles, link apps for automatic switching, and package images with a profile.
 
@@ -77,7 +82,7 @@ Personal Controls leaves all five faders unassigned. These hotkeys must match th
 
 ## Knobs and rollers
 
-All three knobs remain unassigned. Both rollers remain unassigned, as requested.
+Knob 1 previews/confirms the selected job and Knob 2 previews/confirms a crew station within that job. The same knob press confirms its own pending choice; previews time out rather than silently applying. Knob 3 and both rollers remain unassigned until a distinct, safe, verified function is available.
 
 ## Rotary dial and circular HUD
 
