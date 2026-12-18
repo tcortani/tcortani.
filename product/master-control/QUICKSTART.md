@@ -66,7 +66,7 @@ Engines and Shields remain on their dedicated LCD keys, not faders. These faders
 
 **Windows Controls** faders are assigned to master output, microphone input, foreground-app volume, other-app audio, and Spotify volume. The Spotify fader only affects Spotify when it has an active audio session.
 
-**Personal Controls** leaves all five faders unassigned until their required in-game bindings and analog behavior are confirmed. Vehicle profiles also leave faders unassigned until there is a validated vehicle-specific use.
+**Personal Controls** uses Fader 1 for Optic Zoom (wheel), Fader 2 for Weapon Zeroing (Page Up/Down), leaves Fader 3 blank, uses Fader 4 for Movement Speed (wheel), and marks Fader 5 Look Sensitivity as unbound. Confirm these candidate actions against your installed game bindings before relying on them. Vehicle profiles also leave faders unassigned until there is a validated vehicle-specific use.
 
 Knob 1 previews/confirms the selected job and Knob 2 previews/confirms a crew station. Knob 3 and both rollers remain unassigned until a distinct, safe, verified function is available.
 
