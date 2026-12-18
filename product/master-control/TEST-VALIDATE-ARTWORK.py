@@ -173,6 +173,19 @@ class ArtworkValidatorNegativeTests(unittest.TestCase):
             m.write_text(json.dumps(data))
         self.run_validator(mutate, "manifest has 14 keys")
 
+
+    def test_accepts_additional_user_created_profile(self) -> None:
+        def mutate(m, p, a):
+            custom = {"Id": "my-custom-profile", "Keys": [], "Pages": []}
+            (p / "my-custom-profile.json").write_text(json.dumps(custom), encoding="utf-8")
+        self.run_validator(mutate)
+
+    def test_rejects_custom_profile_shadowing_shipped_identity(self) -> None:
+        def mutate(m, p, a):
+            custom = {"Id": "profile-00", "Keys": [], "Pages": []}
+            (p / "custom-copy.json").write_text(json.dumps(custom), encoding="utf-8")
+        self.run_validator(mutate, "shadows a shipped profile identity")
+
     def test_rejects_legacy_reuse(self) -> None:
         def mutate(m, p, a):
             data = json.loads(m.read_text())
