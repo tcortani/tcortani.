@@ -1,0 +1,76 @@
+# Master Control — New-Version Audit
+
+**Branch:** `design/profile-visual-system`  
+**Pull request:** #6 (draft; open; unmerged)  
+**Audit status:** In progress  
+**Release status:** Not install-ready
+
+This document records source-verified findings. A requirement is not marked complete merely because a manifest entry, comment, or source-level assertion exists.
+
+## Product baseline verified
+
+- The artwork manifest declares 11 profiles, 165 physical key positions, and 165 newly required assets.
+- The manifest explicitly records `legacyArtworkReuseApproved: 0`.
+- The 30 `legacyImageFromOriginalBuild: true` entries are provenance markers identifying old image references. They are not reuse approvals.
+- All 11 inspected profile definitions contain 15 keys, 5 sliders, 3 knobs, and a dial configuration.
+- The physical product documentation describes a Fader 5 module. The current profile schema also has five slider entries. The user-facing requirement mentions six power-level bars; this needs reconciliation as a display/UI requirement versus physical fader count. Do not invent a sixth physical input.
+- Windows Controls currently has five desktop slider assignments. The Ship Controls profile has five pilot-related assignments. Other Star Citizen profile files currently store five unassigned slider targets; role-selection code applies profile/role configuration dynamically.
+
+## Confirmed legacy artwork/package carryovers
+
+| Classification | File | Finding | Required correction |
+|---|---|---|---|
+| REPLACE | `.github/workflows/master-control-build.yml` | Expands `Master-Control-Artwork-Source.zip`; requires exactly 30 PNGs at extraction and staging. | Replace with manifest-driven 165-asset validation and staging. |
+| REPLACE | `product/master-control/INSTALL-PROFILES.ps1` | Requires the old archive, exactly 30 images and 30 checksums, and only Ship Controls / Personal Controls folders; recolors those old sets at install time. | Replace with the current 165-asset package and per-profile authored artwork. |
+| REPLACE | `product/master-control/TEST-INSTALL-PROFILES.ps1` | Requires 30 images/checksums and validates neon recoloring only for Ship Controls and Personal Controls. | Validate all 165 manifest mappings and image properties. |
+| REPLACE | `product/master-control/TEST-INSTALLER-SMOKE.ps1` | Expects exactly 30 installed PNGs and checks that 30 remain after uninstall. | Validate the full new asset set and correct uninstall preservation semantics. |
+| REWORK | `product/master-control/MAKE-ARTWORK-CONTACT-SHEET.py` | Contact-sheet tool exists for the old source artwork structure. | Make previews derive from the new manifest and all 11 profile directories. |
+| REWORK | `product/master-control/Artwork/ARTWORK-MANIFEST.json` | Correctly requires 165 new assets, but the profile JSONs and packaging still point to the old asset source / old package convention. | Make manifest paths, profile image references, asset directory, and package layout agree. |
+
+## Control behavior inspected
+
+### Already present in source; still requires tests and device verification
+
+- Main dial rotation previews selectable Star Citizen profiles while the game is foregrounded.
+- Main dial press confirms the pending profile selection and restores the Command Bridge display.
+- Knob 1 previews jobs; its press confirms.
+- Knob 2 previews stations; its press confirms.
+- Role selections are stored per vehicle profile; the coordinator notes that crew station cannot safely be inferred from the current telemetry feed.
+- Role selector previews time out and return to Command Bridge.
+- Five Star Citizen faders have an OFF threshold, engage hysteresis, and a fresh pickup baseline after re-engagement/profile transitions.
+- Telemetry service reads the local Star Citizen gRPC endpoint; the UI subscribes and dispatches updates, clears telemetry icon overrides when live telemetry is lost, and restores configured artwork.
+
+These are source observations, not proof of physical hardware operation.
+
+### Confirmed gap / unresolved requirement
+
+- Knob 3 is explicitly left to generic configured behavior and has no Star Citizen contextual precision assignment in the inspected input handler. The current prompt requires a contextual precision-control role. The exact parameter/function mapping must be reconciled with the user's approved control design before assigning it; do not guess.
+- The current device/profile model has five physical sliders, while the request refers to six power-level bars. Determine whether the sixth is a display-only indicator or an additional software control. Do not invent a sixth physical fader.
+- The role-specific fader catalog and dynamic configuration must be checked against every profile/job/station combination before changing saved slider mappings.
+
+## Visual and telemetry notes
+
+- The key icon resolver still uses Lucide glyphs for transient telemetry state indicators (for example gear, VTOL, nav, engine, and shield state). These are not automatically equivalent to generic placeholder key artwork. Preserve or replace them based on their actual runtime role, not by indiscriminately deleting the icon library.
+- The telemetry accumulator independently tracks vehicle, weapons, actor, and game sections and expires stale sections after three seconds. Unit tests and live integration still need to verify partial updates, stale transitions, reconnects, and UI recovery.
+- Profile-specific themes and full application visual consistency have not yet been validated across all screens.
+
+## Work remaining
+
+1. Replace all 30-image assumptions in build, installer, clean-install, and smoke-test paths.
+2. Establish the final physical asset directory and filename convention; generate and integrate 165 new PNGs.
+3. Update all profile image references without changing key actions or assignments.
+4. Validate every key image, profile accent, and UI rendering path.
+5. Resolve the six-bars-versus-five-faders distinction without inventing hardware.
+6. Define and implement the approved Knob 3 contextual precision mapping.
+7. Audit all role-specific fader mappings, including disengage/re-engage behavior.
+8. Test telemetry parsing, freshness, reconnection, and display restoration.
+9. Run full .NET build, test suite, Windows packaging, clean-install, upgrade, and uninstall smoke tests.
+10. Perform independent release review.
+
+## Evidence and limitations
+
+- Source files were inspected through the GitHub connector on `design/profile-visual-system`.
+- No physical Creator Kit, Star Citizen session, or local Windows installation was available for this audit.
+- No claim of physical hardware verification is made.
+- No merge or installation was performed.
+- Artwork completion remains **0/165 verified new production assets** until actual new image files are present, mapped, packaged, and validated.
