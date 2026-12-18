@@ -68,3 +68,16 @@ Star Citizen Commander advertises 140 actions, 319 icons, automatic pages, live 
 - Use explicit action-state transitions (unknown, unavailable, inactive, active, pending, error).
 - Do not rely on two-state toggles alone for multi-step game values.
 - On the dial, preview the pending selection, show the exact target, and confirm by click; return to the prior telemetry view only after confirmation/cancel timeout.
+
+
+## New modular cockpit framework: VerseMFD
+
+VerseMFD is a newly announced free MFD framework from the VerseGuide community. It describes a drag-and-drop panel builder for values, actions, custom elements and logic blocks; MFDs with multiple pages; automatic page switching based on being seated/on foot/flying/mining; seat-aware disabling/hiding of actions; and a module system for VIRPIL, Stream Deck, Corsair iCUE/XENEON EDGE, OBS, ASUS ROG Azoth, FleetYards and VerseGuide Desktop. Its website lists 70+ layouts and 12 themes; the launch post mentions example themes and an icon library. It is currently a new release/beta, and no Cooler Master MasterHUB module is listed. [S43][S44]
+
+**Implication:** VerseMFD is the strongest newly discovered competitor for the general MFD/dashboard layer. MasterControl should not duplicate a complete multi-screen MFD designer unless we have a clear differentiator. Our defensible niche is the exact MasterHUB tactile surface, persistent smart-key art, physical fader/knob semantics, and a coherent control profile system. A future VerseMFD module could be evaluated, but its own app license and module API need review before code reuse.
+
+## New companion and telemetry projects
+
+- **Hardpoint:** Apache-2.0 dashboard and companion app with per-ship dashboards, action buttons through telemetry API, companion screens, and fleet/CIC status. It offers a good reference for schema-driven state, reconnect/replay, and explicit data-sharing permissions. The repo's last push predates the latest telemetry re-enable report, so compatibility is not confirmed. [S49][S50]
+- **MFD DIY:** a no-code browser MFD builder is still labelled in development and sample data is marked DEMO DATA. Do not depend on it until a working release and live telemetry test exist. [S56]
+- **Hardpoint/other community rigs:** a Dec. 13 player project describes MFD pages on any screen, Stream Deck keys with live values, automatic flight/on-foot/turret switching, voice callouts and MOZA force-feedback scripting. This is a useful demonstration of the expanding ecosystem, but its actual repo/license and current build compatibility need verification before integration. [S52]
