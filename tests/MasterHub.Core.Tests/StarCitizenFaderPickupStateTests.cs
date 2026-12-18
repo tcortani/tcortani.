@@ -82,7 +82,10 @@ public sealed class StarCitizenFaderPickupStateTests
     public void FullTravelProvidesExactlySixLevelsAndFiveTransitions()
     {
         var state = new StarCitizenFaderPickupState();
+        // The OFF zone disengages the control. Re-engage at the minimum active
+        // threshold to establish level 0, then verify all five transitions.
         Assert.Null(state.Observe(0));
+        Assert.Null(state.Observe(8));
         Assert.Equal(1, state.Observe(20));
         Assert.Equal(1, state.Observe(40));
         Assert.Equal(1, state.Observe(60));
