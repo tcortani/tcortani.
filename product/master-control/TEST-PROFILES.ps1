@@ -16,8 +16,10 @@ $keyActionSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/Vi
 $smartProfileViewModelSource = Get-Content (Join-Path $engineRoot "src/MasterHub.Avalonia/ViewModels/Pages/ProfilesPageViewModel.Smart.cs") -Raw
 $installerProfileSource = Get-Content (Join-Path $root "INSTALL-PROFILES.ps1") -Raw
 if (-not $installerProfileSource.Contains("MasterControlArtworkColorizer") -or
-    -not $installerProfileSource.Contains('Recolor($image.FullName, 0, 168, 255)') -or
-    -not $installerProfileSource.Contains('Recolor($image.FullName, 255, 170, 0)') -or
+    -not $installerProfileSource.Contains('Set-ProfileArtworkTheme $shipImages "star-citizen-cockpit" 0 168 255') -or
+    -not $installerProfileSource.Contains('Set-ProfileArtworkTheme $personalImages "personal-controls" 255 170 0') -or
+    -not $installerProfileSource.Contains('shadeFactors') -or
+    -not $installerProfileSource.Contains('Sort-Object Name') -or
     -not $installerProfileSource.Contains("SHA256SUMS.txt") -or -not $installerProfileSource.Contains("Get-FileHash")) {
     throw "The installed Ship Controls and Personal Controls artwork must be recolored to their approved neon themes."
 }
